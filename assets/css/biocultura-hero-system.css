@@ -341,8 +341,8 @@ body[data-hero-theme="water"] .bio-banner-hero .water-hero-image { background-im
 body[data-hero-theme="air"] .bio-banner-hero .water-hero-image { background-image:url('/images/ar-vivo.webp') !important; }
 body[data-hero-theme="soil"] .bio-banner-hero .water-hero-image { background-image:url('/images/solo-vivo.webp') !important; }
 body[data-hero-theme="biodiversity"] .bio-banner-hero .water-hero-image { background-image:url('/images/biodiversidade-teia-viva.webp') !important; }
-body[data-hero-theme="calendar"] .bio-banner-hero .regen-hero-image { background-image:url('/images/calendario_regeneracao.webp') !important; }
-html[lang="en"] body[data-hero-theme="calendar"] .bio-banner-hero .regen-hero-image { background-image:url('/images/regeneration-calendar-en-v1.webp') !important; }
+body[data-hero-theme="calendar"] .bio-banner-hero .regen-hero-image { background-image:url('/images/topo/calendario_regeneracao.webp') !important; }
+html[lang="en"] body[data-hero-theme="calendar"] .bio-banner-hero .regen-hero-image { background-image:url('/images/topo/regeneration-calendar-en-v1.webp') !important; }
 body[data-hero-theme="wine"] .bio-banner-hero .water-hero-image { background-image:url('/images/enologia-terroir-abstrato.webp') !important; }
 body[data-hero-theme="energy"] .bio-banner-hero .water-hero-image { background-image:url('/images/energia-consciente.webp') !important; }
 body[data-hero-theme="renewables"] .bio-banner-hero .water-hero-image { background-image:url('/images/renovaveis-territorio.webp') !important; }
@@ -985,48 +985,67 @@ html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > :is(.hero-
     box-shadow: 0 12px 30px rgba(27, 48, 36, .12) !important;
 }
 
-/* Frase de leitura por baixo: texto simples e contido, a puxar o conteúdo para cima. */
+/* Texto de apresentação por baixo: mais forte e na tinta do tema, para não se confundir com a legenda da
+   fotografia; alinhado à esquerda com o menu e os títulos da página. */
 html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-hero-followup {
     display: block;
     min-height: 0 !important;
     margin: 0 0 .4rem !important;
-    padding: .2rem 0 .9rem !important;
+    padding: .85rem 0 .9rem !important;
 }
 html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-hero-followup :is(.hero-reading-bridge, .vineyard-reading-bridge, .hero-guide) {
     display: block !important;
     box-sizing: border-box;
     width: 100% !important;
-    max-width: 68rem !important;
+    max-width: 62rem !important;
     margin: 0 !important;
-    padding: 0 clamp(1.6rem, 3.4vw, 3.2rem) !important;
+    padding: 0 !important;
 }
 html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-hero-followup :is(.hero-reading-bridge, .vineyard-reading-bridge, .hero-guide) p {
     max-width: 100% !important;
     margin: 0 !important;
+    color: var(--suave-tinta) !important;
+    -webkit-text-fill-color: var(--suave-tinta) !important;
+    font: 600 1.1rem/1.6 "Source Sans Pro", Helvetica, sans-serif !important;
+    letter-spacing: 0 !important;
+    text-align: left !important;
+}
+/* Um segundo parágrafo (nota de dados, ligações relacionadas) fica em texto normal. */
+html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-hero-followup :is(.hero-reading-bridge, .vineyard-reading-bridge, .hero-guide) p ~ p {
+    margin-top: .5rem !important;
     color: var(--suave-rotulo) !important;
     -webkit-text-fill-color: var(--suave-rotulo) !important;
-    font: 400 1.05rem/1.65 "Source Sans Pro", Helvetica, sans-serif !important;
-    letter-spacing: 0 !important;
+    font: 400 .98rem/1.6 "Source Sans Pro", Helvetica, sans-serif !important;
 }
 
-/* Crédito da fotografia: uma linha fina logo por baixo da barra, alinhada à direita. Ocupa o seu próprio
-   espaço, para o texto de apresentação poder usar a largura toda sem lhe passar por cima. */
+/* Legenda da fotografia: itálico suave, encostada ao círculo e alinhada pela sua direita, numa linha ou, se for
+   longa, em duas equilibradas. Ocupa o seu próprio espaço, por isso nunca passa por cima do texto. */
 html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > .hero-credito {
     position: static !important;
     grid-column: 1;
     grid-row: 4;
-    width: 100% !important;
-    margin: .45rem 0 0 !important;
+    justify-self: end;
+    box-sizing: border-box;
+    width: auto !important;
+    max-width: min(40rem, 100%);
+    margin: .4rem clamp(1rem, 2.4vw, 2.2rem) 0 0 !important;
     text-align: right !important;
 }
 html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero:has(.hero-credito:not(:empty)) + * {
     margin-top: 0 !important;
 }
-@media screen and (min-width: 901px) {
-    html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > .hero-credito .foto-credito-solo .credito {
-        display: inline !important;
-        margin: 0 0 0 .3em !important;
-    }
+html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > .hero-credito .foto-credito-solo:not(#s3) {
+    max-width: 100% !important;
+    color: #6b756e !important;
+    -webkit-text-fill-color: #6b756e !important;
+    font-style: italic !important;
+    line-height: 1.45 !important;
+    text-align: right !important;
+    text-wrap: balance;
+}
+html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > .hero-credito .foto-credito-solo:not(#s3) .credito {
+    display: inline !important;
+    margin: 0 0 0 .3em !important;
 }
 
 @media screen and (max-width: 1100px) {
@@ -1063,16 +1082,20 @@ html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero:has(.hero-cr
         margin: 0 !important;
     }
     html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > .hero-credito {
-        margin: .7rem 0 0 !important;
+        justify-self: stretch;
+        max-width: 100%;
+        margin: .6rem 0 0 !important;
         text-align: center !important;
     }
-    html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > .hero-credito .foto-credito-solo {
-        max-width: 100% !important;
+    html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > .hero-credito .foto-credito-solo:not(#s3) {
         text-align: center !important;
     }
     html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-hero-followup :is(.hero-reading-bridge, .vineyard-reading-bridge, .hero-guide) {
         max-width: 100% !important;
-        padding: 0 .4rem !important;
+    }
+    html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-hero-followup :is(.hero-reading-bridge, .vineyard-reading-bridge, .hero-guide) p:first-child {
+        font-size: 1.02rem !important;
+        line-height: 1.55 !important;
     }
 }
 
@@ -1154,3 +1177,16 @@ html body[data-hero-theme="calendar"]:not(#s1):not(#s2) #main .calendar-local-he
         margin: 0 auto !important;
     }
 }
+
+/* Ao mudar de página, a barra e o círculo não saem do sítio: só a cor, o título e a fotografia se dissolvem
+   nos novos. A transição entre páginas é ligada em biocultura-sidebar.css. */
+html body #main .bio-banner-hero > :first-child { view-transition-name: bio-topo-barra; }
+html body #main .bio-banner-hero > :nth-child(2):not(.hero-credito) { view-transition-name: bio-topo-circulo; }
+::view-transition-group(bio-topo-barra), ::view-transition-group(bio-topo-circulo) { animation: none; }
+::view-transition-old(bio-topo-barra), ::view-transition-new(bio-topo-barra),
+::view-transition-old(bio-topo-circulo), ::view-transition-new(bio-topo-circulo) {
+    height: 100%;
+    animation-duration: .28s;
+    animation-timing-function: ease;
+}
+::view-transition-group(bio-topo-circulo) { z-index: 2; }

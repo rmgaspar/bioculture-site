@@ -397,8 +397,13 @@
     /* Mantém todas as páginas no mesmo sistema editorial, incluindo páginas
        antigas que ainda não declaram explicitamente esta folha de estilos. */
     const heroSystem = document.querySelector('link[href*="biocultura-hero-system.css"]') || document.createElement("link");
+    /* Mexer no href de uma folha já carregada obriga o navegador a voltar a aplicá-la: o topo pisca. */
+    function useCurrentHeroStylesheet(link) {
+        const href = "/assets/css/biocultura-hero-system.css?v=46";
+        if (!(link.getAttribute("href") || "").endsWith(href)) link.setAttribute("href", href);
+    }
     heroSystem.rel = "stylesheet";
-    heroSystem.href = "/assets/css/biocultura-hero-system.css?v=45";
+    useCurrentHeroStylesheet(heroSystem);
     heroSystem.dataset.bioculturaHeroSystem = "true";
     if (!heroSystem.parentNode) document.head.appendChild(heroSystem);
 
@@ -408,7 +413,7 @@
     function normalizeHeroStylesheet() {
         const links = Array.from(document.querySelectorAll('link[href*="biocultura-hero-system.css"]'));
         const canonical = links[0] || heroSystem;
-        canonical.href = "/assets/css/biocultura-hero-system.css?v=45";
+        useCurrentHeroStylesheet(canonical);
         canonical.dataset.bioculturaHeroSystem = "true";
         links.slice(1).forEach((link) => link.remove());
     }
@@ -498,6 +503,36 @@
     } else {
         bootBioCultureShell();
     }
+
+    /* A fotografia do círculo da página seguinte é pedida antes do clique (ao passar ou tocar numa ligação e,
+       para as secções do menu, com o navegador parado). Assim já está guardada quando a página abre e o topo
+       não pisca. Quem pede poupança de dados fica de fora. */
+    function warmHeroImages() {
+        const connection = navigator.connection;
+        if (connection && (connection.saveData || /2g/.test(connection.effectiveType || ""))) return;
+        const asked = new Set();
+        let list = null;
+        const images = () => list || (list = window.fetch("/config/imagens-topo.json?v=1")
+            .then((response) => response.ok ? response.json() : {})
+            .then((data) => Object.entries(data.paginas || {}))
+            .catch(() => []));
+        const address = (path) => path.replace(/\.html$/, "").replace(/(^|\/)index$/, "$1");
+        function warm(link) {
+            if (!link || link.origin !== location.origin || address(link.pathname) === address(location.pathname)) return;
+            images().then((entries) => {
+                const target = address(link.pathname);
+                const found = entries.find(([page]) => page === "index.html" ? target === "/" : target.endsWith("/" + address(page)));
+                if (!found || asked.has(found[1])) return;
+                asked.add(found[1]);
+                new Image().src = found[1];
+            });
+        }
+        const onIntent = (event) => warm(event.target.closest?.("a[href]"));
+        ["pointerover", "focusin", "touchstart"].forEach((type) => document.addEventListener(type, onIntent, { passive: true }));
+        const idle = window.requestIdleCallback || ((task) => window.setTimeout(task, 1200));
+        window.addEventListener("load", () => idle(() => document.querySelectorAll("#sidebar a[href]").forEach(warm)), { once: true });
+    }
+    warmHeroImages();
 
     // Menu em ecrãs até 1280 px: botão e gaveta lateral (ver biocultura-mobile-nav.js).
     if (!document.querySelector('script[src*="biocultura-mobile-nav.js"]')) {

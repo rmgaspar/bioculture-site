@@ -36,6 +36,13 @@
                 prose.before(caixa);
                 caixa.append(prose, figura(f, L));
             }
+            // Crédito do topo já escrito em português pela construção do site (para nada se mexer ao abrir a página):
+            // só se volta a escrever quando a língua é outra.
+            document.querySelectorAll(`[data-foto-slot="${id}"] > .foto-credito-solo[data-estatico]`).forEach((p) => {
+                if (L === "pt") return;
+                p.innerHTML = figura(f, L).querySelector("figcaption").innerHTML;
+                p.removeAttribute("data-estatico");
+            });
             // Modo espaço: <div data-foto-slot="id"> no HTML recebe a figura.
             document.querySelectorAll(`[data-foto-slot="${id}"]:empty`).forEach((slot) => {
                 if (slot.hasAttribute("data-credito-apenas")) {

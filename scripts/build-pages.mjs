@@ -3,6 +3,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { prerenderSidebar } from "./prerender-sidebar.mjs";
 import { limparEnderecos } from "./clean-urls.mjs";
+import { prerenderTopo } from "./prerender-topo.mjs";
 import { avisosDoMapa } from "./consultas-mapa-estado.mjs";
 
 // Research must validate before preparing any public output.
@@ -81,6 +82,7 @@ for (const entry of publicEntries) {
 await writeFile(path.join(output, ".nojekyll"), "");
 await writeFile(path.join(output, "sitemap.xml"), await sitemap());
 await prerenderSidebar(output);
+await prerenderTopo(output);
 await limparEnderecos(output);
 await transformDirectory(output);
 if ((await readdir(output)).includes("catalogo")) {
