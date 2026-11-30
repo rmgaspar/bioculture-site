@@ -874,3 +874,283 @@ html body :is(.destaque-credito, .chapters-creditos):not(#u) { margin-top:.6rem 
 @media screen and (max-width:900px) {
     html body[data-hero-theme] #main .bio-hero-followup :is(.hero-reading-bridge,.vineyard-reading-bridge,.hero-guide):not(#u) p { color:color-mix(in srgb,var(--hero-accent) 72%,#1d2922) !important; font:italic 400 1.1rem/1.5 Georgia,"Times New Roman",serif !important; }
 }
+
+/* ===== Topo suave (versão em vigor) =====
+   Barra clara derivada da cor do tema, título discreto e imagem redonda pequena, para o conteúdo ganhar destaque.
+   Substitui o aspeto dos banners escuros definidos acima. Os dois :not(#s…) servem só para ganhar a essas
+   regras antigas, que usam até dois níveis de ID. A barra cresce com o texto: nunca fixar a altura. */
+html body[data-hero-theme]:not(#s1) {
+    --suave-tinta: var(--bio-banner-panel);
+    --suave-fundo: color-mix(in srgb, var(--bio-banner-panel) 6%, #fff);
+    --suave-fundo-fim: color-mix(in srgb, var(--bio-banner-panel) 10%, #fff);
+    --suave-linha: color-mix(in srgb, var(--bio-banner-panel) 12%, #fff);
+    --suave-segunda: color-mix(in srgb, var(--bio-banner-panel) 64%, #fff);
+    --suave-rotulo: color-mix(in srgb, var(--bio-banner-panel) 76%, #fff);
+    --suave-barra: 208px;
+    --suave-circulo: 252px;
+}
+
+html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: calc((var(--suave-circulo) - var(--suave-barra)) / 2) auto calc((var(--suave-circulo) - var(--suave-barra)) / 2) auto;
+    gap: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 0 .9rem !important;
+    padding: 0 !important;
+}
+
+/* A barra: tom muito claro, cantos suaves, sem o prolongamento escuro. */
+html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > :is(.water-hero-copy, .regen-hero-copy, .header-left),
+html body[data-hero-theme]:not(#s1):not(#s2) #main .hero.bio-banner-hero > div:first-child {
+    grid-column: 1;
+    grid-row: 2;
+    left: 0 !important;
+    width: 100% !important;
+    min-height: var(--suave-barra) !important;
+    height: auto !important;
+    padding: 1.4rem calc(var(--suave-circulo) + 3.5rem) 1.4rem clamp(1.6rem, 3.4vw, 3.2rem) !important;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center !important;
+    box-sizing: border-box;
+    border: 1px solid var(--suave-linha) !important;
+    border-radius: 22px !important;
+    background: linear-gradient(100deg, var(--suave-fundo) 0%, var(--suave-fundo) 55%, var(--suave-fundo-fim) 100%) !important;
+    color: var(--suave-tinta) !important;
+}
+html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > :is(.water-hero-copy, .regen-hero-copy, .header-left)::after,
+html body[data-hero-theme]:not(#s1):not(#s2) #main .hero.bio-banner-hero > div:first-child::after {
+    display: none !important;
+}
+
+/* Rótulo dentro da barra, por cima do título. */
+html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero :is(.eyebrow, .category-label) {
+    position: static !important;
+    max-width: 100% !important;
+    margin: 0 0 .85rem !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    color: var(--suave-rotulo) !important;
+    font-size: .68rem !important;
+    line-height: 1.5 !important;
+    letter-spacing: .22em !important;
+}
+
+/* Título: claro de ler, sem peso a mais. */
+html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero h1 {
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    color: var(--suave-tinta) !important;
+    font-size: clamp(1.9rem, 2.7vw, 2.65rem) !important;
+    font-weight: 600 !important;
+    letter-spacing: -.025em !important;
+    line-height: 1.12 !important;
+}
+html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero h1 em {
+    width: auto !important;
+    max-width: 100% !important;
+    color: var(--suave-segunda) !important;
+    font-weight: 400 !important;
+}
+/* Se um subtítulo ficar dentro da barra, acompanha a mesma discrição. */
+html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero :is(.lead, .hero-intro, .hero-copy, .hero-lead, .regen-hero-copy > p) {
+    max-width: 38rem !important;
+    margin: .8rem 0 0 !important;
+    color: var(--suave-rotulo) !important;
+    font-size: .95rem !important;
+    line-height: 1.6 !important;
+}
+
+/* Imagem redonda pequena, a sair ligeiramente da barra. */
+html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > :is(.hero-image, .water-hero-image, .regen-hero-image, .observatory-visual, .water-orbit, .air-orbit, .soil-orbit, .life-orbit, .grape-stage, .energy-orbit, .territory-orbit, .ore-orbit, .digital-orbit, .field-mark, .living-mark) {
+    position: relative !important;
+    grid-column: 1;
+    grid-row: 1 / 4;
+    justify-self: end;
+    align-self: center;
+    margin: 0 clamp(1rem, 2.4vw, 2.2rem) 0 0 !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: var(--suave-circulo) !important;
+    height: var(--suave-circulo) !important;
+    transform: none !important;
+    box-sizing: border-box;
+    border: 5px solid #fff !important;
+    box-shadow: 0 12px 30px rgba(27, 48, 36, .12) !important;
+}
+
+/* Frase de leitura por baixo: texto simples e contido, a puxar o conteúdo para cima. */
+html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-hero-followup {
+    display: block;
+    min-height: 0 !important;
+    margin: 0 0 .4rem !important;
+    padding: .2rem 0 .9rem !important;
+}
+html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-hero-followup :is(.hero-reading-bridge, .vineyard-reading-bridge, .hero-guide) {
+    display: block !important;
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 68rem !important;
+    margin: 0 !important;
+    padding: 0 clamp(1.6rem, 3.4vw, 3.2rem) !important;
+}
+html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-hero-followup :is(.hero-reading-bridge, .vineyard-reading-bridge, .hero-guide) p {
+    max-width: 100% !important;
+    margin: 0 !important;
+    color: var(--suave-rotulo) !important;
+    -webkit-text-fill-color: var(--suave-rotulo) !important;
+    font: 400 1.05rem/1.65 "Source Sans Pro", Helvetica, sans-serif !important;
+    letter-spacing: 0 !important;
+}
+
+/* Crédito da fotografia: uma linha fina logo por baixo da barra, alinhada à direita. Ocupa o seu próprio
+   espaço, para o texto de apresentação poder usar a largura toda sem lhe passar por cima. */
+html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > .hero-credito {
+    position: static !important;
+    grid-column: 1;
+    grid-row: 4;
+    width: 100% !important;
+    margin: .45rem 0 0 !important;
+    text-align: right !important;
+}
+html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero:has(.hero-credito:not(:empty)) + * {
+    margin-top: 0 !important;
+}
+@media screen and (min-width: 901px) {
+    html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > .hero-credito .foto-credito-solo .credito {
+        display: inline !important;
+        margin: 0 0 0 .3em !important;
+    }
+}
+
+@media screen and (max-width: 1100px) {
+    html body[data-hero-theme]:not(#s1) {
+        --suave-barra: 200px;
+        --suave-circulo: 210px;
+    }
+}
+
+/* Telemóvel e tablet estreito: título na barra, círculo pequeno centrado por baixo e crédito a seguir.
+   A grelha reserva o espaço de cada peça, mesmo quando o título ou o crédito têm mais linhas. */
+@media screen and (max-width: 900px) {
+    html body[data-hero-theme]:not(#s1) {
+        --suave-barra: 190px;
+        --suave-circulo: 138px;
+    }
+    html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero {
+        grid-template-rows: auto 42px calc(var(--suave-circulo) - 42px) auto;
+        margin-bottom: 1.4rem !important;
+    }
+    html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > :is(.water-hero-copy, .regen-hero-copy, .header-left),
+    html body[data-hero-theme]:not(#s1):not(#s2) #main .hero.bio-banner-hero > div:first-child {
+        grid-column: 1;
+        grid-row: 1 / 3;
+        padding: 1.4rem 1.4rem 3.4rem !important;
+        border-radius: 18px !important;
+    }
+    html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero h1 {
+        font-size: clamp(1.75rem, 7.4vw, 2.4rem) !important;
+    }
+    html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > :is(.hero-image, .water-hero-image, .regen-hero-image, .observatory-visual, .water-orbit, .air-orbit, .soil-orbit, .life-orbit, .grape-stage, .energy-orbit, .territory-orbit, .ore-orbit, .digital-orbit, .field-mark, .living-mark) {
+        grid-row: 2 / 4;
+        justify-self: center;
+        margin: 0 !important;
+    }
+    html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > .hero-credito {
+        margin: .7rem 0 0 !important;
+        text-align: center !important;
+    }
+    html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > .hero-credito .foto-credito-solo {
+        max-width: 100% !important;
+        text-align: center !important;
+    }
+    html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-hero-followup :is(.hero-reading-bridge, .vineyard-reading-bridge, .hero-guide) {
+        max-width: 100% !important;
+        padding: 0 .4rem !important;
+    }
+}
+
+/* Calendário mensal: mesma barra clara atrás do texto; o painel funcional mantém-se ao lado. */
+html body[data-hero-theme="calendar"]:not(#s1):not(#s2) #main .hero.calendar-local-hero {
+    min-height: 0 !important;
+    margin-top: 0 !important;
+    padding: 0 !important;
+}
+html body[data-hero-theme="calendar"]:not(#s1):not(#s2) #main .hero.calendar-local-hero::before {
+    display: none !important;
+}
+html body[data-hero-theme="calendar"]:not(#s1):not(#s2) #main .calendar-local-hero .calendar-banner-copy {
+    align-items: flex-start !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: var(--suave-barra) !important;
+    margin: 0 !important;
+    padding: 1.6rem clamp(1.6rem, 3vw, 2.8rem) !important;
+    box-sizing: border-box;
+    border: 1px solid var(--suave-linha) !important;
+    border-radius: 22px !important;
+    background: linear-gradient(100deg, var(--suave-fundo) 0%, var(--suave-fundo) 55%, var(--suave-fundo-fim) 100%) !important;
+    box-shadow: none !important;
+    text-align: left !important;
+}
+/* O resumo do solo tinha margens negativas para compensar o recuo da faixa antiga; agora alinha com a barra. */
+html body[data-hero-theme="calendar"]:not(#s1):not(#s2) #main .calendar-local-hero .calendar-local-context {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+html body[data-hero-theme="calendar"]:not(#s1):not(#s2) #main .calendar-local-hero .calendar-banner-copy .category-label {
+    position: static !important;
+    margin: 0 0 .85rem !important;
+    white-space: normal !important;
+    color: var(--suave-rotulo) !important;
+    letter-spacing: .22em !important;
+}
+html body[data-hero-theme="calendar"]:not(#s1):not(#s2) #main .calendar-local-hero .calendar-banner-copy h1 {
+    max-width: 100% !important;
+    margin: 0 0 .8rem !important;
+    color: var(--suave-tinta) !important;
+    font-size: clamp(1.9rem, 2.7vw, 2.65rem) !important;
+    font-weight: 600 !important;
+    letter-spacing: -.025em !important;
+    line-height: 1.12 !important;
+    text-align: left !important;
+}
+html body[data-hero-theme="calendar"]:not(#s1):not(#s2) #main .calendar-local-hero .calendar-banner-copy h1 em {
+    color: var(--suave-segunda) !important;
+    font-weight: 400 !important;
+}
+html body[data-hero-theme="calendar"]:not(#s1):not(#s2) #main .calendar-local-hero .calendar-banner-copy .hero-intro {
+    max-width: 40rem !important;
+    margin: 0 !important;
+    color: var(--suave-rotulo) !important;
+    font-size: .95rem !important;
+    line-height: 1.6 !important;
+    text-align: left !important;
+}
+html body[data-hero-theme="calendar"]:not(#s1):not(#s2) #main .calendar-local-hero .calendar-panel {
+    min-height: 0 !important;
+    margin-top: 0 !important;
+    transform: none !important;
+}
+@media screen and (max-width: 900px) {
+    html body[data-hero-theme="calendar"]:not(#s1):not(#s2) #main .calendar-local-hero .calendar-banner-copy {
+        padding: 1.4rem !important;
+        border-radius: 18px !important;
+    }
+    html body[data-hero-theme="calendar"]:not(#s1):not(#s2) #main .calendar-local-hero .calendar-banner-copy h1 {
+        font-size: clamp(1.75rem, 7.4vw, 2.4rem) !important;
+    }
+    html body[data-hero-theme="calendar"]:not(#s1):not(#s2) #main .calendar-local-hero .calendar-panel {
+        margin: 0 auto !important;
+    }
+}

@@ -398,7 +398,7 @@
        antigas que ainda não declaram explicitamente esta folha de estilos. */
     const heroSystem = document.querySelector('link[href*="biocultura-hero-system.css"]') || document.createElement("link");
     heroSystem.rel = "stylesheet";
-    heroSystem.href = "/assets/css/biocultura-hero-system.css?v=44";
+    heroSystem.href = "/assets/css/biocultura-hero-system.css?v=45";
     heroSystem.dataset.bioculturaHeroSystem = "true";
     if (!heroSystem.parentNode) document.head.appendChild(heroSystem);
 
@@ -408,7 +408,7 @@
     function normalizeHeroStylesheet() {
         const links = Array.from(document.querySelectorAll('link[href*="biocultura-hero-system.css"]'));
         const canonical = links[0] || heroSystem;
-        canonical.href = "/assets/css/biocultura-hero-system.css?v=44";
+        canonical.href = "/assets/css/biocultura-hero-system.css?v=45";
         canonical.dataset.bioculturaHeroSystem = "true";
         links.slice(1).forEach((link) => link.remove());
     }
@@ -953,7 +953,7 @@
                 .then((response) => response.ok ? response.json() : {})
                 .catch(() => ({}));
             fullLoading = Promise.all([
-                read(`/assets/lang/auto/${lang}.json?v=154`),
+                read(`/assets/lang/auto/${lang}.json?v=155`),
                 read(`/assets/lang/${lang}.json?v=27`),
                 read(`/assets/lang/display/${lang}.json?v=38`),
             ]).then(([auto, structured, display]) => {
