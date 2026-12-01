@@ -887,7 +887,7 @@ html body[data-hero-theme]:not(#s1) {
     --suave-segunda: color-mix(in srgb, var(--bio-banner-panel) 64%, #fff);
     --suave-rotulo: color-mix(in srgb, var(--bio-banner-panel) 76%, #fff);
     --suave-barra: 208px;
-    --suave-circulo: 252px;
+    --suave-circulo: 276px;
 }
 
 html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero {
@@ -984,7 +984,7 @@ html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero :is(.lead, .
     line-height: 1.6 !important;
 }
 
-/* Imagem redonda pequena, a sair ligeiramente da barra. */
+/* Imagem redonda, a sair ligeiramente da barra, com o aro de uma objetiva (ver «Aro objetiva», mais abaixo). */
 html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > :is(.hero-image, .water-hero-image, .regen-hero-image, .observatory-visual, .water-orbit, .air-orbit, .soil-orbit, .life-orbit, .grape-stage, .energy-orbit, .territory-orbit, .ore-orbit, .digital-orbit, .field-mark, .living-mark) {
     position: relative !important;
     grid-column: 1;
@@ -1000,8 +1000,74 @@ html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > :is(.hero-
     height: var(--suave-circulo) !important;
     transform: none !important;
     box-sizing: border-box;
-    border: 5px solid #fff !important;
-    box-shadow: 0 12px 30px rgba(27, 48, 36, .12) !important;
+    border: 0 !important;
+}
+
+/* ===== Aro objetiva =====
+   O aro de uma grande angular a focar o lugar: anéis concêntricos no tom do tema, reflexos no vidro e gravações
+   (inscrição em cima, escala de focagem em baixo). Todas as medidas são proporcionais ao círculo: --lente-u é
+   1/252 do seu diâmetro, a mesma base das gravações. */
+html body[data-hero-theme]:not(#s1):not(#s2):not(#s3) #main .bio-banner-hero > :nth-child(2):not(.hero-credito) {
+    --lente-u: calc(var(--suave-circulo) / 252);
+    --lente-aro: calc(var(--lente-u) * 20);
+    /* no vidro, junto à margem, o escurecimento de uma lente; por fora, a sombra */
+    box-shadow:
+        inset 0 0 0 calc(var(--lente-aro) + var(--lente-u)) rgba(6, 9, 7, .5),
+        inset 0 0 calc(var(--lente-u) * 24) calc(var(--lente-aro) + var(--lente-u) * 2) rgba(6, 9, 7, .46),
+        0 16px 32px rgba(14, 22, 17, .26) !important;
+}
+html body[data-hero-theme]:not(#s1):not(#s2):not(#s3) #main .bio-banner-hero > :nth-child(2):not(.hero-credito)::before,
+html body[data-hero-theme]:not(#s1):not(#s2):not(#s3) #main .bio-banner-hero > :nth-child(2):not(.hero-credito)::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    animation: none !important;
+    pointer-events: none;
+}
+/* o corpo: gravações, friso exterior metálico, dois sulcos e o lábio interior, com a luz a rodar no metal */
+html body[data-hero-theme]:not(#s1):not(#s2):not(#s3) #main .bio-banner-hero > :nth-child(2):not(.hero-credito)::before {
+    background:
+        var(--lente-gravacao) center / 100% 100% no-repeat,
+        radial-gradient(farthest-side,
+            transparent calc(100% - var(--lente-aro)),
+            rgba(0, 0, 0, .92) calc(100% - var(--lente-aro) + var(--lente-u) * .5), rgba(0, 0, 0, .92) calc(100% - var(--lente-aro) + var(--lente-u) * 2.2),
+            rgba(255, 255, 255, .3) calc(100% - var(--lente-aro) + var(--lente-u) * 2.8), rgba(255, 255, 255, .3) calc(100% - var(--lente-aro) + var(--lente-u) * 3.6),
+            transparent calc(100% - var(--lente-aro) + var(--lente-u) * 4.2),
+            transparent calc(100% - var(--lente-u) * 6.4),
+            rgba(0, 0, 0, .7) calc(100% - var(--lente-u) * 5.8), rgba(0, 0, 0, .7) calc(100% - var(--lente-u) * 4.8),
+            rgba(255, 255, 255, .16) calc(100% - var(--lente-u) * 4.2), transparent calc(100% - var(--lente-u) * 3.4),
+            transparent calc(100% - var(--lente-u) * 2.6),
+            rgba(238, 243, 240, .62) calc(100% - var(--lente-u) * 1.7), rgba(238, 243, 240, .3) 100%),
+        conic-gradient(from 205deg,
+            color-mix(in srgb, var(--bio-banner-panel) 62%, #050706),
+            color-mix(in srgb, var(--bio-banner-panel) 50%, #7c857f) 10%,
+            color-mix(in srgb, var(--bio-banner-panel) 48%, #050706) 23%,
+            color-mix(in srgb, var(--bio-banner-panel) 66%, #070a08) 47%,
+            color-mix(in srgb, var(--bio-banner-panel) 46%, #98a19b) 61%,
+            color-mix(in srgb, var(--bio-banner-panel) 48%, #050706) 75%,
+            color-mix(in srgb, var(--bio-banner-panel) 62%, #050706)) !important;
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--lente-aro) - .6px), #000 calc(100% - var(--lente-aro) + .4px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - var(--lente-aro) - .6px), #000 calc(100% - var(--lente-aro) + .4px));
+}
+/* o vidro: um reflexo claro em arco em cima à esquerda e outro, ténue e frio, em baixo à direita */
+html body[data-hero-theme]:not(#s1):not(#s2):not(#s3) #main .bio-banner-hero > :nth-child(2):not(.hero-credito)::after {
+    inset: calc(var(--lente-aro) + var(--lente-u) * 5) !important;
+    background: conic-gradient(from 250deg,
+        transparent 0, rgba(255, 255, 255, .62) 13%, transparent 27%,
+        transparent 48%, rgba(170, 214, 255, .34) 60%, transparent 71%, transparent 100%) !important;
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--lente-u) * 13), rgba(0, 0, 0, .35) calc(100% - var(--lente-u) * 7), #000 calc(100% - var(--lente-u) * 3.5), transparent 100%);
+    mask: radial-gradient(farthest-side, transparent calc(100% - var(--lente-u) * 13), rgba(0, 0, 0, .35) calc(100% - var(--lente-u) * 7), #000 calc(100% - var(--lente-u) * 3.5), transparent 100%);
 }
 
 /* Texto de apresentação por baixo: mais forte e na tinta do tema, para não se confundir com a legenda da
@@ -1070,7 +1136,7 @@ html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > .hero-cred
 @media screen and (max-width: 1100px) {
     html body[data-hero-theme]:not(#s1) {
         --suave-barra: 200px;
-        --suave-circulo: 210px;
+        --suave-circulo: 228px;
     }
 }
 
@@ -1079,7 +1145,7 @@ html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > .hero-cred
 @media screen and (max-width: 900px) {
     html body[data-hero-theme]:not(#s1) {
         --suave-barra: 190px;
-        --suave-circulo: 138px;
+        --suave-circulo: 152px;
     }
     html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero {
         grid-template-rows: auto 42px calc(var(--suave-circulo) - 42px) auto;
@@ -1246,3 +1312,14 @@ html body #main .bio-banner-hero > :first-child :is(.eyebrow, .category-label) {
     animation-timing-function: ease;
     animation-fill-mode: both;
 }
+
+/* gravacoes:inicio (gerado por scripts/topo/gravacoes.py — não editar à mão) */
+html body[data-hero-theme] {
+    --lente-gravacao: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20xmlns%3Axlink%3D%22http%3A//www.w3.org/1999/xlink%22%20viewBox%3D%220%200%20252%20252%22%20width%3D%22504%22%20height%3D%22504%22%20font-family%3D%22Helvetica%20Neue%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%3E%3Cpath%20id%3D%22t%22%20d%3D%22M%2013.20%20126%20A%20112.80%20112.80%200%200%201%20238.80%20126%22%20fill%3D%22none%22/%3E%3Ctext%20font-size%3D%226.6%22%20font-weight%3D%22600%22%20letter-spacing%3D%221.15%22%20fill%3D%22%23eef2ef%22%3E%3CtextPath%20href%3D%22%23t%22%20xlink%3Ahref%3D%22%23t%22%20startOffset%3D%2250%25%22%20text-anchor%3D%22middle%22%3EbioCulture%C2%A0%20%C2%B7%20%C2%A0WIDE%20ANGLE%C2%A0%2024%20mm%C2%A0%201%3A2.8%3C/textPath%3E%3C/text%3E%3Ctext%20x%3D%2232.80%22%20y%3D%22193.71%22%20transform%3D%22rotate%2854.00%2032.80%20193.71%29%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-size%3D%226.6%22%20font-weight%3D%22600%22%20fill%3D%22%23eef2ef%22%3E%E2%88%9E%3C/text%3E%3Ctext%20x%3D%2258.29%22%20y%3D%22219.20%22%20transform%3D%22rotate%2836.00%2058.29%20219.20%29%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-size%3D%226.6%22%20font-weight%3D%22600%22%20fill%3D%22%23eef2ef%22%3E5%3C/text%3E%3Ctext%20x%3D%2290.40%22%20y%3D%22235.56%22%20transform%3D%22rotate%2818.00%2090.40%20235.56%29%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-size%3D%226.6%22%20font-weight%3D%22600%22%20fill%3D%22%23eef2ef%22%3E2%3C/text%3E%3Ctext%20x%3D%22126.00%22%20y%3D%22241.20%22%20transform%3D%22rotate%280.00%20126.00%20241.20%29%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-size%3D%226.6%22%20font-weight%3D%22600%22%20fill%3D%22%23e2a066%22%3E1%3C/text%3E%3Ctext%20x%3D%22161.60%22%20y%3D%22235.56%22%20transform%3D%22rotate%28-18.00%20161.60%20235.56%29%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-size%3D%226.6%22%20font-weight%3D%22600%22%20fill%3D%22%23eef2ef%22%3E0.7%3C/text%3E%3Ctext%20x%3D%22193.71%22%20y%3D%22219.20%22%20transform%3D%22rotate%28-36.00%20193.71%20219.20%29%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-size%3D%226.6%22%20font-weight%3D%22600%22%20fill%3D%22%23eef2ef%22%3E0.5%3C/text%3E%3Ctext%20x%3D%22219.20%22%20y%3D%22193.71%22%20transform%3D%22rotate%28-54.00%20219.20%20193.71%29%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-size%3D%226.6%22%20font-weight%3D%22600%22%20fill%3D%22%23eef2ef%22%3E0.3%3C/text%3E%3Cline%20x1%3D%2246.80%22%20y1%3D%22205.20%22%20x2%3D%2242.28%22%20y2%3D%22209.72%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%220.9%22/%3E%3Cline%20x1%3D%2252.09%22%20y1%3D%22212.53%22%20x2%3D%2250.27%22%20y2%3D%22214.66%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%220.6%22/%3E%3Cline%20x1%3D%2239.47%22%20y1%3D%22199.91%22%20x2%3D%2237.34%22%20y2%3D%22201.73%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%220.6%22/%3E%3Cline%20x1%3D%2275.15%22%20y1%3D%22225.79%22%20x2%3D%2272.25%22%20y2%3D%22231.50%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%220.9%22/%3E%3Cline%20x1%3D%2282.45%22%20y1%3D%22231.14%22%20x2%3D%2281.38%22%20y2%3D%22233.72%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%220.6%22/%3E%3Cline%20x1%3D%2266.54%22%20y1%3D%22223.03%22%20x2%3D%2265.08%22%20y2%3D%22225.42%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%220.6%22/%3E%3Cline%20x1%3D%22108.48%22%20y1%3D%22236.62%22%20x2%3D%22107.48%22%20y2%3D%22242.94%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%220.9%22/%3E%3Cline%20x1%3D%22117.07%22%20y1%3D%22239.45%22%20x2%3D%22116.85%22%20y2%3D%22242.24%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%220.6%22/%3E%3Cline%20x1%3D%2299.43%22%20y1%3D%22236.66%22%20x2%3D%2298.78%22%20y2%3D%22239.38%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%220.6%22/%3E%3Cline%20x1%3D%22143.52%22%20y1%3D%22236.62%22%20x2%3D%22144.52%22%20y2%3D%22242.94%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%220.9%22/%3E%3Cline%20x1%3D%22152.57%22%20y1%3D%22236.66%22%20x2%3D%22153.22%22%20y2%3D%22239.38%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%220.6%22/%3E%3Cline%20x1%3D%22134.93%22%20y1%3D%22239.45%22%20x2%3D%22135.15%22%20y2%3D%22242.24%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%220.6%22/%3E%3Cline%20x1%3D%22176.85%22%20y1%3D%22225.79%22%20x2%3D%22179.75%22%20y2%3D%22231.50%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%220.9%22/%3E%3Cline%20x1%3D%22185.46%22%20y1%3D%22223.03%22%20x2%3D%22186.92%22%20y2%3D%22225.42%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%220.6%22/%3E%3Cline%20x1%3D%22169.55%22%20y1%3D%22231.14%22%20x2%3D%22170.62%22%20y2%3D%22233.72%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%220.6%22/%3E%3Cline%20x1%3D%22205.20%22%20y1%3D%22205.20%22%20x2%3D%22209.72%22%20y2%3D%22209.72%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%220.9%22/%3E%3Cline%20x1%3D%22212.53%22%20y1%3D%22199.91%22%20x2%3D%22214.66%22%20y2%3D%22201.73%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%220.6%22/%3E%3Cline%20x1%3D%22199.91%22%20y1%3D%22212.53%22%20x2%3D%22201.73%22%20y2%3D%22214.66%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%220.6%22/%3E%3Ctext%20x%3D%22228.64%22%20y%3D%22178.30%22%20transform%3D%22rotate%28-63.00%20228.64%20178.30%29%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-size%3D%225.8%22%20font-weight%3D%22600%22%20fill%3D%22rgba%28238%2C242%2C239%2C.55%29%22%3Em%3C/text%3E%3C/svg%3E");
+}
+@media screen and (max-width: 900px) {
+    html body[data-hero-theme] {
+        --lente-gravacao: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20xmlns%3Axlink%3D%22http%3A//www.w3.org/1999/xlink%22%20viewBox%3D%220%200%20252%20252%22%20width%3D%22504%22%20height%3D%22504%22%20font-family%3D%22Helvetica%20Neue%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%3E%3Ccircle%20cx%3D%22126.00%22%20cy%3D%22241.50%22%20r%3D%224%22%20fill%3D%22%23e2a066%22/%3E%3Cline%20x1%3D%22149.08%22%20y1%3D%22234.57%22%20x2%3D%22150.95%22%20y2%3D%22243.38%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22102.92%22%20y1%3D%22234.57%22%20x2%3D%22101.05%22%20y2%3D%22243.38%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22167.58%22%20y1%3D%22228.92%22%20x2%3D%22170.95%22%20y2%3D%22237.26%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%2284.42%22%20y1%3D%22228.92%22%20x2%3D%2281.05%22%20y2%3D%22237.26%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22184.82%22%20y1%3D%22220.13%22%20x2%3D%22189.59%22%20y2%3D%22227.77%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%2267.18%22%20y1%3D%22220.13%22%20x2%3D%2262.41%22%20y2%3D%22227.77%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%2270.00%22%20y1%3D%2229.01%22%20x2%3D%2266.50%22%20y2%3D%2222.94%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%2291.39%22%20y1%3D%2219.48%22%20x2%3D%2289.23%22%20y2%3D%2212.82%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22114.29%22%20y1%3D%2214.61%22%20x2%3D%22113.56%22%20y2%3D%227.65%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22137.71%22%20y1%3D%2214.61%22%20x2%3D%22138.44%22%20y2%3D%227.65%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22160.61%22%20y1%3D%2219.48%22%20x2%3D%22162.77%22%20y2%3D%2212.82%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22182.00%22%20y1%3D%2229.01%22%20x2%3D%22185.50%22%20y2%3D%2222.94%22%20stroke%3D%22rgba%28238%2C242%2C239%2C.55%29%22%20stroke-width%3D%222%22/%3E%3C/svg%3E");
+    }
+}
+/* gravacoes:fim */
