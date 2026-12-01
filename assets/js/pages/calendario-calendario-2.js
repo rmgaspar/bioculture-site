@@ -246,6 +246,8 @@
                     month = viewedDate.getMonth(),
                     today = new Date();
                 document.getElementById("calendar-title").textContent = `${isEn() ? monthsEn[month] : months[month]} ${year}`;
+                const painelMes = document.querySelector(".calendar-panel");
+                if (painelMes) painelMes.dataset.mes = String(month);
                 document.getElementById("selected-month-label").textContent = isEn() ? monthsEn[month] : months[month];
                 const first = new Date(year, month, 1),
                     last = new Date(year, month + 1, 0),
@@ -358,19 +360,22 @@
                 const en = isEn();
                 /* Uma cor de contexto por tipo de trabalho (definida em calendario-calendario-sobrio.css): sementes âmbar, plantas verde, colheita terracota, árvores verde-azulado, terra argila. */
                 const TOM = { packet: "amber", stages: "green", basket: "terra", prune: "teal", graft: "teal", weed: "green", tools: "clay" };
-                const icone = (chave) => `<svg class="nm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WEEK_ICONS[chave] || WEEK_ICONS.tools}</svg>`;
+                const ROTULO = {
+                    prune: en ? "Pruning" : "Poda", graft: en ? "Grafting" : "Enxertia", weed: en ? "Weeds" : "Infestantes",
+                    tools: en ? "Soil" : "Solo", basket: en ? "Field" : "Campo",
+                };
                 const culturas = (campo) => cropsFor(campo, month).slice(0, 3).map(([id, item]) =>
                     `<a href="/calendario/horticola-detalhe.html?id=${encodeURIComponent(id)}">${escapeHtml(item.nome)}</a>`
                 ).join("");
                 const grupos = [["packet", en ? "Sow" : "Semear", "sementeira"], ["stages", en ? "Plant" : "Plantar", "plantacao_ou_transplante"], ["basket", en ? "Harvest" : "Colher", "colheita"]];
                 const horta = grupos.map(([chave, nome, campo]) => {
                     const itens = culturas(campo);
-                    return itens ? `<li class="nm-linha" data-tom="${TOM[chave] || "teal"}">${icone(chave)}<span class="nm-verbo">${nome}</span><span class="nm-itens">${itens}</span></li>` : "";
+                    return itens ? `<li class="nm-linha" data-tom="${TOM[chave] || "teal"}"><span class="nm-verbo">${nome}</span><span class="nm-itens">${itens}</span></li>` : "";
                 }).join("");
                 const campo = window.BioCulturaSeasonal.fieldTasks(campoDB, month).slice(0, 3).map((task) => {
                     const href = campoHref(task), titulo = escapeHtml(en ? task.titulo_en : task.titulo);
                     const chave = CAMPO_ICON[task.id] || "tools";
-                    return `<li class="nm-linha nm-campo" data-tom="${TOM[chave] || "teal"}">${icone(chave)}<span class="nm-itens">${href ? `<a href="${escapeHtml(href)}">${titulo}</a>` : titulo}</span></li>`;
+                    return `<li class="nm-linha nm-campo" data-tom="${TOM[chave] || "teal"}"><span class="nm-verbo">${ROTULO[chave] || ROTULO.tools}</span><span class="nm-itens">${href ? `<a href="${escapeHtml(href)}">${titulo}</a>` : titulo}</span></li>`;
                 }).join("");
                 if (!horta && !campo) return `<strong>${seasonFor(month).name}:</strong> ${seasonFor(month).note}`;
                 return `<p class="nm-titulo">${en ? "This month" : "Neste mês"}</p><ul class="nm-lista">${horta}${campo}</ul>`;
