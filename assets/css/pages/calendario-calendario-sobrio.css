@@ -256,7 +256,7 @@ html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .source-links a { t
 
 /* ---------- Ecrãs estreitos: uma coluna, sem as linhas verticais ---------- */
 @media (max-width: 900px) {
-    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-panel { padding: 1.4rem 0 0 !important; border-left: 0 !important; border-top: 1px solid var(--c-linha) !important; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .hero.calendar-local-hero .calendar-panel { padding: 1.4rem 0 0 !important; border-left: 0 !important; border-top: 1px solid var(--c-linha) !important; }
     html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .action-card, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .campo-item, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .principle, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #moon .evidence-grid article { padding: 1.2rem 0 !important; border-left: 0 !important; border-top: 1px solid var(--c-linha) !important; }
     html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .action-card + .action-card, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .campo-item + .campo-item, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .principle:not(:nth-child(3n+1)), html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #moon .evidence-grid article + article { padding-left: 0 !important; border-left: 0 !important; }
     html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tabs { display: grid !important; grid-template-columns: 1fr 1fr; }
@@ -280,3 +280,52 @@ html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab[aria-select
 
 /* Números e etiquetas dos cartões: alinhados à esquerda com o texto. */
 html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main :is(#season-grid article, #knowledge-grid article, #water-output article, #soil-tests article, #place-result article, .week-task) > :is(span, .task-number) { display: block; text-align: left !important; justify-self: start; }
+
+/* =====  Menos espaço em branco  ===== */
+
+/* Técnicas em destaque: duas colunas que se compensam, em vez de linhas que esperam pela coluna mais comprida. */
+@media (min-width: 1000px) {
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-grid { display: block !important; column-count: 2; column-gap: 3rem; column-fill: balance; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-card { display: block !important; break-inside: avoid; page-break-inside: avoid; margin: 0 0 2.6rem !important; width: auto !important; }
+}
+
+/* Quatro sinais: o gráfico e as práticas lado a lado (alturas parecidas); os factos em duas colunas por baixo. */
+@media (min-width: 1000px) {
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-grelha { display: grid !important; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) !important; grid-template-rows: auto auto auto; gap: 0 3rem !important; align-items: start; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-dados { display: contents !important; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-dados > .ft-rotulo { grid-column: 1; grid-row: 1; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-dados > .ft-fig { grid-column: 1; grid-row: 2; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-pratica { grid-column: 2; grid-row: 1 / span 2; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-factos { grid-column: 1 / -1; grid-row: 3; display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 3rem; margin-top: 1.4rem !important; }
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-factos li { margin: 0 !important; padding: .9rem 0 !important; }
+
+/* Cabeçalhos das secções do mundo: o rótulo por cima do título, tudo alinhado à esquerda. */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo .section-head { display: block !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo .section-head > div { margin: .5rem 0 0 !important; max-width: 56rem; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo .section-head .eyebrow { display: block; width: auto !important; }
+
+/* Intervalos que sobravam entre blocos. */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .section-nav { margin-bottom: 1.2rem !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #acoes.section-heading { margin-top: 1.2rem !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-nota { margin-bottom: 1.2rem !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .principles { margin-top: 1rem !important; }
+
+/* Linhas de texto com um comprimento confortável. */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .safe-box { max-width: 62rem; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main :is(.moon-note, .principles) p { max-width: 62rem; }
+
+/* Cinco testes de campo: três em cima e dois em baixo a ocupar a linha toda, sem um espaço vazio no fim. */
+@media (min-width: 1000px) {
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #soil-tests { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #soil-tests > article:nth-child(-n+3) { grid-column: span 2; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #soil-tests > article:nth-child(n+4) { grid-column: span 3; }
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo details.protocol { margin: .6rem 0 .4rem !important; }
+
+/* Sem o mini-banner do topo: só o título e o texto, alinhados à esquerda com o resto da página. */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .hero.calendar-local-hero .calendar-banner-copy {
+    min-height: 0 !important; margin: 0 0 1.5rem !important; padding: 0 !important;
+    border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .hero.calendar-local-hero .calendar-banner-copy .hero-intro { max-width: 44rem !important; }
