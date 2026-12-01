@@ -288,16 +288,7 @@
                 alternar.textContent = isEn() ? (completo ? "Show fewer weeks" : "Show the whole month") : (completo ? "Ver menos semanas" : "Ver o mês completo");
                 alternar.setAttribute("aria-expanded", String(completo));
                 renderConditions();
-                const sowing = cropsFor("sementeira", month).slice(0, 3);
-                document.getElementById("calendar-suggestion").innerHTML = sowing.length
-                    ? `<strong>Boa altura para semear:</strong> ${
-                        sowing.map(([id, item]) =>
-                            `<a href="/calendario/horticola-detalhe.html?id=${
-                                encodeURIComponent(id)
-                            }">${escapeHtml(item.nome)}</a>`
-                        ).join(", ")
-                    }`
-                    : `<strong>${seasonFor(month).name}:</strong> ${seasonFor(month).note}`;
+                document.getElementById("calendar-suggestion").innerHTML = nesteMesHtml(month);
                 renderActions();
                 renderWeekPlan();
                 renderPractices();
@@ -359,6 +350,30 @@
                     note.textContent = "";
                     note.classList.remove("visible");
                 }
+            }
+
+            /* «Neste mês», no painel do calendário: o que semear, plantar e colher (três culturas de cada) e os trabalhos de campo
+               do mês, cada um com o seu desenho (os mesmos da lista «Agora no terreno»). */
+            function nesteMesHtml(month) {
+                const en = isEn();
+                /* Uma cor de contexto por tipo de trabalho (definida em calendario-calendario-sobrio.css): sementes âmbar, plantas verde, colheita terracota, árvores verde-azulado, terra argila. */
+                const TOM = { packet: "amber", stages: "green", basket: "terra", prune: "teal", graft: "teal", weed: "green", tools: "clay" };
+                const icone = (chave) => `<svg class="nm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WEEK_ICONS[chave] || WEEK_ICONS.tools}</svg>`;
+                const culturas = (campo) => cropsFor(campo, month).slice(0, 3).map(([id, item]) =>
+                    `<a href="/calendario/horticola-detalhe.html?id=${encodeURIComponent(id)}">${escapeHtml(item.nome)}</a>`
+                ).join("");
+                const grupos = [["packet", en ? "Sow" : "Semear", "sementeira"], ["stages", en ? "Plant" : "Plantar", "plantacao_ou_transplante"], ["basket", en ? "Harvest" : "Colher", "colheita"]];
+                const horta = grupos.map(([chave, nome, campo]) => {
+                    const itens = culturas(campo);
+                    return itens ? `<li class="nm-linha" data-tom="${TOM[chave] || "teal"}">${icone(chave)}<span class="nm-verbo">${nome}</span><span class="nm-itens">${itens}</span></li>` : "";
+                }).join("");
+                const campo = window.BioCulturaSeasonal.fieldTasks(campoDB, month).slice(0, 3).map((task) => {
+                    const href = campoHref(task), titulo = escapeHtml(en ? task.titulo_en : task.titulo);
+                    const chave = CAMPO_ICON[task.id] || "tools";
+                    return `<li class="nm-linha nm-campo" data-tom="${TOM[chave] || "teal"}">${icone(chave)}<span class="nm-itens">${href ? `<a href="${escapeHtml(href)}">${titulo}</a>` : titulo}</span></li>`;
+                }).join("");
+                if (!horta && !campo) return `<strong>${seasonFor(month).name}:</strong> ${seasonFor(month).note}`;
+                return `<p class="nm-titulo">${en ? "This month" : "Neste mês"}</p><ul class="nm-lista">${horta}${campo}</ul>`;
             }
 
             /* Poda, enxertia, azeitona, vindima e terra: o que cabe neste mês (data/trabalhos-campo.json). */
@@ -753,7 +768,7 @@
                     }`
                     : "Portugal";
                 document.getElementById("local-profile").innerHTML = [["Solo", bio.solo || "-"], [
-                    "pH indicativo",
+                    isEn() ? "Indicative pH" : "pH indicativo",
                     bio.ph_solo || "-",
                 ], ["Textura", bio.textura || "-"]].map(([label, value]) =>
                     `<div class="profile-chip"><span>${label}</span><strong>${

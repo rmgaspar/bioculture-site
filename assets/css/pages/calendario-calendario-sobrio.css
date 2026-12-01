@@ -329,3 +329,86 @@ html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .hero.calendar-loca
     border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
 }
 html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .hero.calendar-local-hero .calendar-banner-copy .hero-intro { max-width: 44rem !important; }
+
+/* =====  Topo: rótulo único, mês ao nível do título, fotografia do solo e «Neste mês»  ===== */
+
+/* O rótulo «Calendário agrícola» do painel passou para o rótulo da página, em cima; o mês sobe e fica ao nível da
+   primeira linha do título (mesmo tipo, tamanho e entrelinha). */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-title > span { display: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-head { align-items: flex-start !important; margin-bottom: .8rem !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-title strong {
+    display: block; margin: 0 !important; font-size: clamp(1.9rem, 2.7vw, 2.65rem) !important; font-weight: 600 !important;
+    line-height: 1.12 !important; letter-spacing: -.025em !important; color: var(--c-acento-escuro) !important;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-season { display: inline-block; margin-top: .35rem; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .month-nav { align-self: flex-start; margin-top: .4rem; }
+
+/* Coluna da esquerda: a fotografia ocupa o que sobra até ao fim do painel (sem vazio em baixo). */
+@media (min-width: 1000px) {
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .hero.calendar-local-hero { align-items: stretch !important; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-left-column { display: flex !important; flex-direction: column; }
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-solo-foto { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 13rem; margin-top: 1.2rem; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-solo-foto > figure.foto { display: flex !important; flex-direction: column; flex: 1 1 auto; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-solo-foto > figure.foto img {
+    flex: 1 1 0; min-height: 0; width: 100% !important; height: 100% !important; max-height: none !important; aspect-ratio: auto !important;
+    object-fit: cover !important; object-position: 50% 58%; border-radius: 2px !important; box-shadow: none !important;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-solo-foto > figure.foto figcaption {
+    margin: .5rem 0 0 !important; padding: 0 !important; color: #6b756e !important; font-style: italic !important; font-size: 12px !important; line-height: 1.45 !important; text-align: left !important;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-solo-foto > figure.foto figcaption .credito { display: inline !important; margin-left: .3em; }
+@media (max-width: 999px) { html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-solo-foto { min-height: 0; } html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-solo-foto > figure.foto img { flex: none; height: 14rem !important; } }
+
+/* «Neste mês»: o que fazer agora, com um desenho para cada trabalho. */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-suggestion { margin-top: 1.2rem !important; padding-top: 1.1rem !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .nm-titulo { margin: 0 0 .5rem; color: var(--c-ténue); font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .nm-lista { margin: 0; padding: 0; list-style: none; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .nm-linha { display: grid; grid-template-columns: 1.5rem 4.7rem minmax(0, 1fr); align-items: center; gap: 0 .75rem; margin: 0; padding: .6rem 0; border-top: 1px solid #ecf0ed; list-style: none; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .nm-linha:first-child { border-top: 0; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .nm-linha::before, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .nm-linha::marker { content: none; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .nm-ico { width: 1.4rem; height: 1.4rem; color: var(--c-acento); }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .nm-verbo { color: var(--c-tinta); font-weight: 700; font-size: .95rem; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .nm-itens { color: var(--c-suave); line-height: 1.45; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .nm-campo .nm-itens { grid-column: 2 / -1; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .nm-itens a { color: var(--c-tinta) !important; font-weight: 600; text-decoration: none !important; border-bottom: 1px solid #c4cfc7 !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .nm-itens a:hover { color: var(--c-acento) !important; border-bottom-color: var(--c-acento) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .nm-itens a + a::before { content: "·"; display: inline-block; margin: 0 .5em; color: var(--c-ténue); border: 0; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .nm-itens a + a { border-bottom: 1px solid #c4cfc7; }
+
+/* Acertos do topo: verbos sem sublinhado e menos espaço entre o texto de abertura e a orientação local. */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-suggestion .nm-verbo, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-suggestion .nm-itens { text-decoration: none !important; border: 0 !important; background: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-suggestion .nm-verbo { color: var(--c-tinta) !important; font-weight: 700 !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-suggestion .nm-itens { color: var(--c-suave) !important; font-weight: 400 !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-suggestion .nm-itens a { border-bottom: 1px solid #c4cfc7 !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .hero.calendar-local-hero .calendar-banner-copy { margin-bottom: 1.1rem !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-local-context { margin-top: 0 !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-local-hero .calendar-banner-copy .category-label { bottom: calc(100% + var(--suave-rotulo-folga) - 1px) !important; }
+
+/* =====  Cores de contexto: discretas, só no desenho, na etiqueta e numa barra curta  ===== */
+html body.calendario-sobrio {
+    --tom-amber: #a8730d; --tom-amber-texto: #855a08;
+    --tom-green: #4c7a34; --tom-green-texto: #3b6228;
+    --tom-terra: #b0532c; --tom-terra-texto: #96431f;
+    --tom-teal: #3f7373;  --tom-teal-texto: #2e5a5a;
+    --tom-clay: #a66f50;  --tom-clay-texto: #865539;
+    --tom-blue: #2f6f9e;  --tom-blue-texto: #25597f;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main [data-tom="amber"] { --tom: var(--tom-amber); --tom-texto: var(--tom-amber-texto); }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main [data-tom="green"] { --tom: var(--tom-green); --tom-texto: var(--tom-green-texto); }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main [data-tom="terra"] { --tom: var(--tom-terra); --tom-texto: var(--tom-terra-texto); }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main [data-tom="teal"]  { --tom: var(--tom-teal);  --tom-texto: var(--tom-teal-texto); }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main [data-tom="clay"]  { --tom: var(--tom-clay);  --tom-texto: var(--tom-clay-texto); }
+
+/* «Neste mês»: o desenho e o verbo na cor do assunto; os trabalhos de campo só com o desenho colorido. */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .nm-linha .nm-ico { color: var(--tom, var(--c-acento)) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-suggestion .nm-linha .nm-verbo { color: var(--tom-texto, var(--c-tinta)) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .nm-linha .nm-itens a { border-bottom-color: color-mix(in srgb, var(--tom, #8aa090) 45%, #fff) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .nm-linha .nm-itens a:hover { color: var(--tom-texto) !important; border-bottom-color: var(--tom) !important; }
+
+/* Solo, pH e textura: uma barra curta e a etiqueta na cor de cada um (argila, azul, âmbar). */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .profile-chip:nth-child(1) { --tom: var(--tom-clay);  --tom-texto: var(--tom-clay-texto); }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .profile-chip:nth-child(2) { --tom: var(--tom-blue);  --tom-texto: var(--tom-blue-texto); }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .profile-chip:nth-child(3) { --tom: var(--tom-amber); --tom-texto: var(--tom-amber-texto); }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .profile-chip::before { content: "" !important; position: static !important; inset: auto !important; transform: none !important; -webkit-mask: none !important; mask: none !important; opacity: 1 !important; box-shadow: none !important; display: block !important; width: 1.7rem; height: 3px; margin: 0 0 .6rem; border-radius: 2px; background: var(--tom) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .profile-chip span { color: var(--tom-texto) !important; }
