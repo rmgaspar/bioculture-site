@@ -926,16 +926,35 @@ html body[data-hero-theme]:not(#s1):not(#s2) #main .hero.bio-banner-hero > div:f
     display: none !important;
 }
 
-/* Rótulo dentro da barra, por cima do título. */
-html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero :is(.eyebrow, .category-label) {
-    position: static !important;
-    max-width: 100% !important;
-    margin: 0 0 .85rem !important;
+/* Rótulo da página: fora da barra, por cima dela e alinhado à esquerda com o texto e o menu. Com a barra
+   lateral à vista, fica centrado à altura do logótipo (centro a 51px do topo): por isso a barra começa sempre
+   a 90px, seja qual for a margem que a página trazia. */
+html body[data-hero-theme]:not(#s1):not(#s2) {
+    --suave-barra-topo: 90px;
+    --suave-rotulo-folga: 32px;
+}
+html body[data-hero-theme]:not(#s1):not(#s2) #main > .inner:has(.bio-banner-hero) {
+    padding-top: calc(var(--suave-barra-topo) - (var(--suave-circulo) - var(--suave-barra)) / 2) !important;
+}
+/* Algumas páginas davam margem própria à secção que envolve o topo, o que o empurrava para baixo. */
+html body[data-hero-theme]:not(#s1):not(#s2) #main > .inner > section:first-child:has(> .bio-banner-hero:first-child) {
+    padding-top: 0 !important;
+}
+html body[data-hero-theme]:not(#s1):not(#s2) #main .bio-banner-hero > :first-child :is(.eyebrow, .category-label) {
+    position: absolute !important;
+    top: auto !important;
+    bottom: calc(100% + var(--suave-rotulo-folga)) !important;
+    left: -1px !important;
+    display: block !important;
+    width: calc(100% + 2px);
+    max-width: none !important;
+    margin: 0 !important;
     overflow: visible !important;
     white-space: normal !important;
+    text-align: left !important;
     color: var(--suave-rotulo) !important;
     font-size: .68rem !important;
-    line-height: 1.5 !important;
+    line-height: 16px !important;
     letter-spacing: .22em !important;
 }
 
@@ -1131,11 +1150,18 @@ html body[data-hero-theme="calendar"]:not(#s1):not(#s2) #main .calendar-local-he
     margin-left: 0 !important;
     margin-right: 0 !important;
 }
+html body[data-hero-theme="calendar"]:not(#s1):not(#s2) #main > .inner:has(.calendar-local-hero) {
+    padding-top: var(--suave-barra-topo) !important;
+}
 html body[data-hero-theme="calendar"]:not(#s1):not(#s2) #main .calendar-local-hero .calendar-banner-copy .category-label {
-    position: static !important;
-    margin: 0 0 .85rem !important;
+    position: absolute !important;
+    top: auto !important;
+    bottom: calc(100% + var(--suave-rotulo-folga)) !important;
+    left: -1px !important;
+    margin: 0 !important;
     white-space: normal !important;
     color: var(--suave-rotulo) !important;
+    line-height: 16px !important;
     letter-spacing: .22em !important;
 }
 html body[data-hero-theme="calendar"]:not(#s1):not(#s2) #main .calendar-local-hero .calendar-banner-copy h1 {
@@ -1182,11 +1208,41 @@ html body[data-hero-theme="calendar"]:not(#s1):not(#s2) #main .calendar-local-he
    nos novos. A transição entre páginas é ligada em biocultura-sidebar.css. */
 html body #main .bio-banner-hero > :first-child { view-transition-name: bio-topo-barra; }
 html body #main .bio-banner-hero > :nth-child(2):not(.hero-credito) { view-transition-name: bio-topo-circulo; }
-::view-transition-group(bio-topo-barra), ::view-transition-group(bio-topo-circulo) { animation: none; }
+/* Só se desliga o movimento (animation-name). O atalho «animation: none» desligava também o fill-mode, que as
+   imagens herdam: acabada a dissolução, a antiga voltava a aparecer durante um fotograma. */
+::view-transition-group(bio-topo-barra), ::view-transition-group(bio-topo-circulo) { animation-name: none; }
 ::view-transition-old(bio-topo-barra), ::view-transition-new(bio-topo-barra),
 ::view-transition-old(bio-topo-circulo), ::view-transition-new(bio-topo-circulo) {
     height: 100%;
     animation-duration: .28s;
     animation-timing-function: ease;
+    animation-fill-mode: both;
 }
 ::view-transition-group(bio-topo-circulo) { z-index: 2; }
+
+/* Sem barra lateral à vista não há logótipo para alinhar: o rótulo fica mais junto da barra. */
+@media screen and (max-width: 1280px) {
+    html body[data-hero-theme]:not(#s1):not(#s2) {
+        --suave-barra-topo: 58px;
+        --suave-rotulo-folga: 13px;
+    }
+}
+/* No telemóvel um rótulo comprido pode ocupar duas linhas: cresce para cima, por isso há mais espaço. */
+@media screen and (max-width: 900px) {
+    html body[data-hero-theme]:not(#s1):not(#s2) {
+        --suave-barra-topo: 62px;
+        --suave-rotulo-folga: 12px;
+    }
+    html body[data-hero-theme]:not(#s1):not(#s2) #main > .inner:has(.bio-banner-hero) {
+        padding-top: var(--suave-barra-topo) !important;
+    }
+}
+
+/* Na passagem entre páginas o rótulo também fica no sítio e só se dissolve no novo. */
+html body #main .bio-banner-hero > :first-child :is(.eyebrow, .category-label) { view-transition-name: bio-topo-rotulo; }
+::view-transition-group(bio-topo-rotulo) { animation-name: none; }
+::view-transition-old(bio-topo-rotulo), ::view-transition-new(bio-topo-rotulo) {
+    animation-duration: .28s;
+    animation-timing-function: ease;
+    animation-fill-mode: both;
+}

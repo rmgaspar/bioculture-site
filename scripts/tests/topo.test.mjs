@@ -48,4 +48,6 @@ const exemplo = '<html><head><link rel="stylesheet" href="/assets/css/main.css?v
 const pronto = pedirCedo(prepararTopo(exemplo, {}, { 'Água.': 'Water.' }), '/images/topo/agua.webp');
 assert(pronto.indexOf('as="image"') < pronto.indexOf('rel="stylesheet"'), 'a imagem é pedida antes das folhas de estilos');
 assert(pronto.includes('rel="expect"') && pronto.indexOf('Water.') < pronto.indexOf('id="bio-topo-fim"'), 'a tradução do topo corre antes de ele ser mostrado');
+const logotipo = /class="bio-brand-mark" src="([^"]+)"/.exec(ler('sidebar-content.html'))?.[1];
+assert(logotipo && pronto.includes(`href="${logotipo}" as="image"`), 'o logótipo da barra lateral é pedido cedo, com o mesmo endereço');
 console.log(`Topos validados em ${comBanner} páginas: completos no primeiro desenho.`);

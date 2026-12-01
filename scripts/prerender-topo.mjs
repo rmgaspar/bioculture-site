@@ -22,12 +22,16 @@ const LETRAS = [
   "/assets/webfonts/fa-solid-900.woff2",
 ];
 
+// O mesmo endereço que está em sidebar-content.html.
+const LOGOTIPO = "/images/bioculture-header-mark.png?v=3";
+
 // Vem antes das folhas de estilos: sem isto o navegador só descobre estes ficheiros depois de as ler,
 // e a letra troca (o texto salta uma linha) e o círculo aparece vazio.
 export function pedirCedo(html, imagem) {
   if (!html.includes("/assets/css/main.css")) return html;
   const ligacoes = [
     ...LETRAS.map((href) => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin>`),
+    `<link rel="preload" href="${LOGOTIPO}" as="image" fetchpriority="high">`,
     ...(imagem ? [`<link rel="preload" href="${imagem}" as="image" fetchpriority="high">`] : []),
   ].join("");
   return html.replace(/<link\b(?=[^>]*rel="stylesheet")|<link\b(?=[^>]*href="\/assets\/css\/)/, (inicio) => ligacoes + inicio);
