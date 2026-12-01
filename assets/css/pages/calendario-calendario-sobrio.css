@@ -1,0 +1,282 @@
+/* Calendário sóbrio: o conteúdo primeiro, sem blocos de cor nem cantos redondos.
+   Só nesta página (body.calendario-sobrio). A cor fica para ligações, estados ativos e pequenos marcadores.
+   Carregar depois de todas as outras folhas da página. */
+
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) {
+    --c-tinta: #1c2a21;
+    --c-suave: #56635b;
+    --c-ténue: #87928b;
+    --c-linha: #dde4df;
+    --c-acento: #2b6a3d;
+    --c-acento-escuro: #173c25;
+}
+
+/* ---------- Painel do mês ---------- */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .hero.calendar-local-hero .calendar-panel {
+    min-height: 0 !important; margin: 0 !important; padding: 0 0 0 clamp(1.4rem, 2.6vw, 2.6rem) !important;
+    transform: none !important; border: 0 !important; border-left: 1px solid var(--c-linha) !important; border-radius: 0 !important;
+    background: none !important; box-shadow: none !important;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-head { align-items: flex-end; margin-bottom: 1.1rem; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-title span { color: var(--c-ténue) !important; letter-spacing: .2em; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-title strong { color: var(--c-tinta) !important; font-size: clamp(1.7rem, 2.1vw, 2.15rem) !important; font-weight: 600 !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-season { color: var(--c-acento) !important; font-weight: 600; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .month-nav button {
+    width: auto !important; height: auto !important; padding: .2em .5em !important; border: 0 !important; border-radius: 0 !important;
+    background: none !important; box-shadow: none !important; color: var(--c-suave) !important; font-size: 1.5rem !important; line-height: 1 !important;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .month-nav button:hover { color: var(--c-acento) !important; }
+
+/* tempo e lua: duas linhas de texto, sem caixas */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-conditions { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 !important; margin: 0 0 1.1rem !important; border-top: 1px solid var(--c-linha); border-bottom: 1px solid var(--c-linha); }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .condition-chip {
+    min-height: 0 !important; padding: .85rem 0 .85rem 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .condition-chip + .condition-chip { padding-left: 1.1rem !important; border-left: 0 !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .condition-chip strong { color: var(--c-tinta) !important; font-size: 1rem !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .condition-chip small { color: var(--c-ténue) !important; }
+
+/* dias: só números; hoje a negrito com um traço por baixo; marcas pequenas */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-weekdays span { color: var(--c-ténue) !important; font-weight: 600; letter-spacing: .14em; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-days { gap: .15rem !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-day {
+    border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: var(--c-tinta) !important;
+    font-weight: 500; aspect-ratio: auto !important; min-height: 2.9rem; position: relative;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-day.outside { color: #b4bdb7 !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-day:hover { color: var(--c-acento) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-day.today { background: none !important; color: var(--c-acento-escuro) !important; font-weight: 800; box-shadow: inset 0 -3px 0 var(--c-acento) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-toggle {
+    width: auto !important; height: auto !important; min-height: 0 !important; margin: .9rem 0 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+    background: none !important; box-shadow: none !important; color: var(--c-acento) !important; font-size: .78rem !important; letter-spacing: .1em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-suggestion {
+    margin: 1.1rem 0 0 !important; padding: 1rem 0 0 !important; border: 0 !important; border-top: 1px solid var(--c-linha) !important; border-radius: 0 !important; background: none !important; color: var(--c-suave) !important;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-suggestion a,
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-suggestion span:not(:first-child) {
+    padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: var(--c-acento-escuro) !important; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* ---------- Orientação local ---------- */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .location-line { color: var(--c-ténue) !important; letter-spacing: .12em; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .location-line strong {
+    padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; color: var(--c-acento-escuro) !important; letter-spacing: .12em;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .local-profile { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 0 !important; margin-top: .6rem !important; border: 0 !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .profile-chip { padding: 1rem 1.2rem 1rem 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .profile-chip + .profile-chip { padding-left: 1.2rem !important; border-left: 0 !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .profile-chip :is(i, svg, img, .ico-cartao) { display: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .profile-chip span { color: var(--c-ténue) !important; letter-spacing: .14em; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .profile-chip strong { color: var(--c-tinta) !important; font-size: 1.2rem !important; font-weight: 600 !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .soil-caveat { color: var(--c-suave) !important; }
+
+/* ---------- Agora no terreno ---------- */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .action-grid { gap: 0 !important; border-top: 1px solid var(--c-linha); }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .action-card {
+    padding: 1.6rem 1.6rem 1.2rem 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .action-card + .action-card { padding-left: 1.6rem !important; border-left: 1px solid var(--c-linha) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .action-card-head { padding: 0 0 .9rem !important; border: 0 !important; background: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .action-card-head :is(span, small, .label) { color: var(--c-acento) !important; letter-spacing: .16em; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .action-card h3 { color: var(--c-tinta) !important; font-size: 1.5rem !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .crop-list { gap: 0 !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .crop-link {
+    padding: .6rem 0 !important; border: 0 !important; border-top: 1px solid var(--c-linha) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .crop-link:hover { background: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .crop-link:hover strong { color: var(--c-acento) !important; text-decoration: underline; text-underline-offset: 3px; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .crop-link img { border-radius: 3px !important; box-shadow: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .crop-link strong { color: var(--c-tinta) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .crop-link span { color: var(--c-ténue) !important; }
+
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .campo-mes-lista { gap: 0 !important; border-top: 1px solid var(--c-linha); }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .campo-item {
+    padding: 1.2rem 1.6rem 1.2rem 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .campo-item + .campo-item { padding-left: 1.6rem !important; border-left: 1px solid var(--c-linha) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .campo-icon { display: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .profile-chip::before, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .profile-chip::after { display: none !important; content: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .profile-chip { display: block !important; }
+
+/* ---------- Catálogos (cultivo e pragas) ---------- */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .catalog-toolbar input,
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .catalog-toolbar select,
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main :is(.atlas-toolbar, .place-controls, .water-controls) :is(input, select) {
+    border: 0 !important; border-bottom: 1px solid #b9c4bc !important; border-radius: 0 !important; background-color: transparent !important; box-shadow: none !important; padding-left: 0 !important;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .catalog-grid { gap: 1.6rem 1.4rem !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .catalog-card {
+    border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; transform: none !important;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .catalog-card > :is(img, span) { border-radius: 2px !important; overflow: hidden; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .catalog-card img { border-radius: 2px !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .catalog-card-body { padding: .7rem 0 0 !important; background: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .catalog-card-body small { color: var(--c-acento) !important; letter-spacing: .14em; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .catalog-card-body h3 { color: var(--c-tinta) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .catalog-card-body p { color: var(--c-ténue) !important; font-style: italic; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .catalog-card:hover h3 { color: var(--c-acento) !important; text-decoration: underline; text-underline-offset: 3px; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main :is(.btn-clean, .quiet-button, .catalog-more button, .load-more, .link-button) {
+    width: auto !important; min-height: 0 !important; padding: .2rem 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+    color: var(--c-acento) !important; font-size: .78rem !important; letter-spacing: .1em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px;
+}
+
+/* ---------- Plano da semana ---------- */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .week-plan { gap: 0 1.8rem !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .week-task {
+    padding: 1.2rem 0 1.4rem !important; border: 0 !important; border-top: 1px solid var(--c-linha) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .week-icon { display: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .task-number {
+    position: static !important; width: auto !important; height: auto !important; margin: 0 0 .4rem !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+    color: var(--c-acento) !important; font-weight: 700; letter-spacing: .12em; font-size: .78rem !important;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .week-task h3 { color: var(--c-tinta) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .week-foto img, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .week-foto figure { border-radius: 2px !important; box-shadow: none !important; }
+
+/* ---------- Técnicas em destaque ---------- */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-grid { gap: 3rem 2.2rem !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-card {
+    padding: 1.4rem 0 0 !important; border: 0 !important; border-top: 1px solid var(--c-linha) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-card .tec-galeria, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-card figure { border-radius: 2px !important; box-shadow: none !important; background: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-card img { border-radius: 2px !important; box-shadow: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-body { padding: 1rem 0 0 !important; background: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-meta { color: var(--c-acento) !important; letter-spacing: .14em; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-body h3 { color: var(--c-tinta) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-steps-label { color: var(--c-ténue) !important; letter-spacing: .16em; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-steps { counter-reset: passo; list-style: none !important; padding-left: 0 !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-steps li { position: relative; padding-left: 1.9rem !important; margin: .55rem 0 !important; counter-increment: passo; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-steps li::before {
+    content: counter(passo) !important; position: absolute !important; left: 0 !important; top: .05em !important; width: auto !important; height: auto !important; border: 0 !important; border-radius: 0 !important;
+    background: none !important; box-shadow: none !important; color: var(--c-acento) !important; font-weight: 700; font-size: .85em;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-body .practice-quando, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-body .practice-quando b { color: var(--c-tinta); }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-body .practice-quando b { text-transform: uppercase; letter-spacing: .12em; font-size: .72em; color: var(--c-acento); margin-right: .4em; }
+
+/* ---------- Vigilância e avisos ---------- */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main :is(.vig-bloco .empty, .empty) { padding: .8rem 0 !important; border: 0 !important; border-top: 1px solid var(--c-linha) !important; border-bottom: 1px solid var(--c-linha) !important; border-radius: 0 !important; background: none !important; color: var(--c-suave) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .safe-box { padding: .2rem 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; color: var(--c-suave) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .safe-box strong { color: var(--c-tinta) !important; }
+
+/* ---------- Quatro sinais (clima, água, solo, floresta) ---------- */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tabs { gap: 0 !important; border-top: 1px solid var(--c-linha); border-bottom: 1px solid var(--c-linha); }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab {
+    padding: 1.1rem 1.4rem 1.1rem 0 !important; border: 0 !important; border-top: 2px solid transparent !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: var(--c-tinta) !important; text-align: left !important; margin-top: -1px;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab + .ft-tab { padding-left: 1.4rem !important; border-left: 1px solid var(--c-linha) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab[aria-selected="true"], html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab.active, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab.is-active { border-top-color: var(--c-acento) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab * { color: inherit !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab .ft-n { color: var(--c-ténue) !important; letter-spacing: .14em; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab .ft-v { color: var(--c-acento-escuro) !important; font-size: 1.9rem !important; font-weight: 600 !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab .ft-k { color: var(--c-suave) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab[aria-selected="true"] .ft-v, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab.active .ft-v, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab.is-active .ft-v { color: var(--c-acento) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-painel { padding: 1.6rem 0 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-painel :is(.ft-dados > *, .ft-pratica > *, li, article, figure, .ft-card) { border-radius: 0 !important; box-shadow: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-painel :is(.ft-dados > div, .ft-dados > p, .ft-dados > figure, .ft-dados > article, .ft-grafico, .ft-fato, .ft-pratica li) { background: none !important; border: 0 !important; border-top: 1px solid var(--c-linha) !important; padding-left: 0 !important; padding-right: 0 !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-painel :is(.ft-titulo, h3) { color: var(--c-tinta) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-painel :is(a, .ft-links a) { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; color: var(--c-acento) !important; text-decoration: underline; text-underline-offset: 3px; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-pratica li::before, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-pratica .ft-ok, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-pratica svg { color: var(--c-acento) !important; background: none !important; border-radius: 0 !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-painel .ft-pratica b, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-painel .ft-pratica strong { color: var(--c-acento-escuro) !important; }
+
+/* ---------- Princípios ---------- */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .principles { padding: 2.4rem 0 0 !important; border: 0 !important; border-top: 1px solid var(--c-linha) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .principle-grid { gap: 0 !important; border-top: 1px solid var(--c-linha); }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .principle { padding: 1.5rem 1.6rem 1.5rem 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .principle:not(:nth-child(3n+1)) { padding-left: 1.6rem !important; border-left: 1px solid var(--c-linha) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .principle:nth-child(n+4) { border-top: 1px solid var(--c-linha) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .principle :is(.ico-cartao, i, svg, .icon) { display: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .principle h3 { color: var(--c-tinta) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .moon-note { gap: 1.6rem !important; padding: 1.4rem 0 !important; border: 0 !important; border-top: 1px solid var(--c-linha) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .moon-note :is(.weather-badge, .moon-large) { display: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .moon-note h3 { color: var(--c-tinta) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .moon-note a, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .source-links a, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .principles a { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; color: var(--c-acento) !important; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- O mundo: blocos de secção ---------- */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo .section-block { padding: 2.4rem 0 0 !important; border: 0 !important; border-top: 1px solid var(--c-linha) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo .section-head .eyebrow { color: var(--c-acento) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo :is(.place-result header, #place-result header) { padding: 0 1.6rem 0 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo #place-result > div { gap: 0 !important; border-top: 1px solid var(--c-linha); }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo :is(#place-result article, #season-grid article, #water-output article, #soil-tests article, #knowledge-grid article, #moon .evidence-grid article) {
+    border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; padding: 1.3rem 1.4rem 1.3rem 0 !important; border-top: 1px solid var(--c-linha) !important;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo :is(#place-result article, #season-grid article, #water-output article, #soil-tests article, #knowledge-grid article, #moon .evidence-grid article) :is(h3, strong, b) { color: var(--c-tinta) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo :is(#place-result article, #season-grid article, #water-output article, #soil-tests article, #knowledge-grid article) > span:first-child { color: var(--c-acento) !important; background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; width: auto !important; height: auto !important; letter-spacing: .14em; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo :is(#place-result article, #season-grid article, #water-output article, #soil-tests article, #knowledge-grid article)::before, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo #knowledge-grid article > :is(i, svg) { display: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo :is(#place-result article, #knowledge-grid article) svg { display: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo #soil-tests article details, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo #soil-tests article details > div, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo #water-output article small { background: none !important; border: 0 !important; border-radius: 0 !important; padding-left: 0 !important; color: var(--c-suave) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo #soil-tests article summary, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo details.protocol > summary, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo :is(#soil-tests, #water-output) button {
+    width: auto !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: var(--c-acento) !important; font-size: .78rem !important; letter-spacing: .1em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo .water-studio h2, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo .water-studio p { color: inherit !important; }
+
+/* meses e modos: separadores de texto, sem cápsulas */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo :is(.month-ribbon, .atlas-mode) { gap: 0 !important; border-bottom: 1px solid var(--c-linha); }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo :is(.month-ribbon, .atlas-mode) button {
+    width: auto !important; min-width: 0 !important; height: auto !important; padding: .7rem 1.1rem .7rem 0 !important; margin-right: .2rem; border: 0 !important; border-bottom: 2px solid transparent !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+    color: var(--c-suave) !important; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .76rem !important; margin-bottom: -1px;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo :is(.month-ribbon, .atlas-mode) button:hover { color: var(--c-acento) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo :is(.month-ribbon, .atlas-mode) button.active { color: var(--c-acento-escuro) !important; border-bottom-color: var(--c-acento) !important; background: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo .atlas-card { border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo .atlas-card img { border-radius: 2px !important; }
+
+/* ---------- Lua, tradição e evidência (deixa de ser um bloco escuro) ---------- */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #moon.moon-lab { display: block !important; padding: 2.4rem 0 0 !important; border: 0 !important; border-top: 1px solid var(--c-linha) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: var(--c-tinta) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #moon .moon-orbit { display: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #moon :is(h2, h3, b, strong) { color: var(--c-tinta) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #moon :is(p, small, li) { color: var(--c-suave) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #moon :is(.eyebrow, .category-label, span) { color: var(--c-acento) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #moon .evidence-grid { gap: 0 !important; border-top: 0 !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #moon .evidence-grid article + article { padding-left: 1.4rem !important; border-left: 1px solid var(--c-linha) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #moon .evidence-grid article :is(svg, i) { display: none !important; }
+
+/* ---------- Estados ativos: o site força texto branco nestes botões; sem fundo, o texto tem de ficar escuro ---------- */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main :is(.ft-tab, .month-ribbon button, .atlas-mode button, .calendar-toggle, .calendar-day, .month-nav button, .btn-clean, .quiet-button, .link-button),
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main :is(.ft-tab, .month-ribbon button, .atlas-mode button, .calendar-toggle, .calendar-day, .month-nav button, .btn-clean, .quiet-button, .link-button):is(:hover, :focus-visible, .active, [aria-selected="true"], [aria-pressed="true"]) {
+    -webkit-text-fill-color: currentColor !important; background: none !important; background-color: transparent !important; box-shadow: none !important;
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab[aria-selected="true"] { border-top-color: var(--c-acento) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab[aria-selected="true"] .ft-v { color: var(--c-acento) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab:hover .ft-v { color: var(--c-acento) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-pratica li { padding-left: 0 !important; list-style: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-pratica li::before, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-pratica li::after { display: none !important; content: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #moon .evidence-grid article::before, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #moon .evidence-grid article::after { display: none !important; content: none !important; }
+
+/* ---------- Notícias ---------- */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-latest-grid { gap: 1.8rem 1.4rem !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-latest-grid > a { border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-latest-grid .news-media, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-latest-grid .news-media img { border-radius: 2px !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-latest-grid > a > :not(.news-media) { padding-left: 0 !important; padding-right: 0 !important; background: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-latest-grid > a:hover h3, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-latest-grid > a:hover strong { color: var(--c-acento) !important; }
+
+/* ---------- Fontes ---------- */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .source-links { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; border: 0 !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .source-links a { text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; }
+
+/* ---------- Ecrãs estreitos: uma coluna, sem as linhas verticais ---------- */
+@media (max-width: 900px) {
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-panel { padding: 1.4rem 0 0 !important; border-left: 0 !important; border-top: 1px solid var(--c-linha) !important; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .action-card, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .campo-item, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .principle, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #moon .evidence-grid article { padding: 1.2rem 0 !important; border-left: 0 !important; border-top: 1px solid var(--c-linha) !important; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .action-card + .action-card, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .campo-item + .campo-item, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .principle:not(:nth-child(3n+1)), html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #moon .evidence-grid article + article { padding-left: 0 !important; border-left: 0 !important; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tabs { display: grid !important; grid-template-columns: 1fr 1fr; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab + .ft-tab { padding-left: 0 !important; border-left: 0 !important; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab:nth-child(even) { padding-left: 1rem !important; border-left: 1px solid var(--c-linha) !important; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .local-profile { grid-template-columns: 1fr 1fr 1fr !important; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .profile-chip { padding: .8rem .6rem .8rem 0 !important; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .profile-chip + .profile-chip { padding-left: .8rem !important; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .calendar-conditions { grid-template-columns: 1fr !important; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .condition-chip + .condition-chip { padding-left: 0 !important; border-left: 0 !important; border-top: 1px solid var(--c-linha) !important; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main #mundo :is(.month-ribbon) { flex-wrap: wrap; }
+}
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab *, html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab:is([aria-selected="true"], :hover) * { -webkit-text-fill-color: currentColor !important; text-shadow: none !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab[aria-selected="true"] .ft-n { color: var(--c-ténue) !important; }
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .ft-tab[aria-selected="true"] .ft-k { color: var(--c-suave) !important; }
+
+/* Catálogos em duas colunas no telemóvel: a página deixa de ter fotografias a toda a largura, uma por linha. */
+@media (max-width: 900px) {
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main :is(.catalog-grid, .atlas-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 1.2rem .9rem !important; }
+}
+
+/* Números e etiquetas dos cartões: alinhados à esquerda com o texto. */
+html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main :is(#season-grid article, #knowledge-grid article, #water-output article, #soil-tests article, #place-result article, .week-task) > :is(span, .task-number) { display: block; text-align: left !important; justify-self: start; }
