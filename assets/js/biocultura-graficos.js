@@ -11,7 +11,7 @@
   const SER = ["--s1", "--s2", "--s3", "--s4", "--s5", "--s6", "--s7", "--s8"];
   const root = () => document.querySelector(".agri-report") || document.documentElement;
   /* Fora de um .agri-report (cartões noutras páginas) os tokens não existem: valores por defeito iguais aos do CSS. */
-  const TOKENS = { "--s1": "#2a78d6", "--s2": "#eb6834", "--s3": "#1baf7a", "--s4": "#eda100", "--s5": "#e87ba4", "--s6": "#008300", "--s7": "#4a3aa7", "--s8": "#e34948", "--bar": "#4f7a5e", "--bar-dim": "#b9cbbd", "--ink": "#1c2a22", "--muted": "#626f67", "--surface": "#fcfcfb", "--pos": "#2a78d6", "--neg": "#e34948" };
+  const TOKENS = { "--s1": "#4f7ba8", "--s2": "#c4875c", "--s3": "#5f9a7f", "--s4": "#cfa84e", "--s5": "#c88aa4", "--s6": "#78995a", "--s7": "#7d74ae", "--s8": "#bf6e6a", "--bar": "#4f7a5e", "--bar-dim": "#b9cbbd", "--ink": "#1c2a22", "--muted": "#626f67", "--surface": "#fcfcfb", "--pos": "#4f7ba8", "--neg": "#bf6e6a" };
   const css = (v) => getComputedStyle(root()).getPropertyValue(v).trim() || TOKENS[v] || "";
 
   /* dica flutuante */
