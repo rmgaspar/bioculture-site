@@ -28,7 +28,7 @@
                     rf = c.relatorio_final || {},
                     tr = (pt, en) => (isEn() ? en : pt),
                     nf = (v) => Number(v || 0).toLocaleString(isEn() ? "en-GB" : "pt-PT"),
-                    SOL = "#eda100", WIN = "#2a78d6", PAR = "#eb6834";
+                    SOL = "#cfa84e", WIN = "#4f7ba8", PAR = "#c4875c";
                 const chip = (t) => `<i>${esc(t)}</i>`,
                     dshort = (v) => new Date(v + "T12:00:00").toLocaleDateString(isEn() ? "en-GB" : "pt-PT", { day: "numeric", month: "short" }),
                     hero = [
@@ -59,7 +59,7 @@
                     maxA = Math.max(S.sem_condicionantes_exclusao?.area_ha || 0, W.sem_limite_minimo?.area_ha || 0, 1),
                     funnel = `<article class="zc"><small>${tr("Do possível à proposta", "From possible to proposed")}</small><h3>${tr("A área vai encolhendo à medida que se aplicam critérios", "The area shrinks as criteria are applied")}</h3><h4 style="--tom:${SOL}">${tr("Solar fotovoltaica", "Solar photovoltaic")}</h4>${
                         bar(tr("Sem condicionantes de exclusão", "No exclusion constraints"), S.sem_condicionantes_exclusao?.area_ha, maxA, "#f3d88a")
-                    }${bar(tr("A menos de 20 km de subestação", "Within 20 km of a substation"), S.menos_20km_subestacao?.area_ha, maxA, "#eda100", `${S.menos_20km_subestacao?.percentagem_area_base} %`)
+                    }${bar(tr("A menos de 20 km de subestação", "Within 20 km of a substation"), S.menos_20km_subestacao?.area_ha, maxA, "#cfa84e", `${S.menos_20km_subestacao?.percentagem_area_base} %`)
                     }${bar(tr("Proposta: a menos de 10 km", "Proposal: within 10 km"), solar.area_ha, maxA, "#b87f00", `${solar.percentagem_area_base} %`)
                     }<h4 style="--tom:${WIN}">${tr("Eólica terrestre", "Onshore wind")}</h4>${
                         bar(tr("Sem limite mínimo de área", "No minimum area"), W.sem_limite_minimo?.area_ha, maxA, "#a9c8ee")
@@ -72,7 +72,7 @@
                     sc = classShare(S.distribuicao_dimensao_menos_10km, solar.area_ha),
                     wc = classShare(W.distribuicao_dimensao, wind.area_ha),
                     tones = ["#7a4d00", "#c98a00", "#f0c04a", "#f6dc93", "#fbefc9"],
-                    tonesW = ["#16406f", "#2a78d6", "#6ea4e3", "#a9c8ee", "#d8e6f6"],
+                    tonesW = ["#16406f", "#4f7ba8", "#6ea4e3", "#a9c8ee", "#d8e6f6"],
                     stack = (rows, ts) => `<div class="zs">${rows.map((r, i) => `<span style="width:${r.pct}%;background:${ts[i]}" title="${esc(r.classe)}: ${nf(Math.round(r.pct))} % · ${nf(r.poligonos)} ${tr("polígonos", "polygons")}"><b>${r.pct >= 9 ? Math.round(r.pct) + " %" : ""}</b></span>`).join("")}</div><ul class="zs-leg">${
                         rows.map((r, i) => `<li><i style="background:${ts[i]}"></i>${esc(r.classe)} <em>${nf(r.poligonos)} ${tr("polígonos", "polygons")}</em></li>`).join("")}</ul>`,
                     big = (rows, total) => rows[0] ? tr(`${nf(rows[0].poligonos)} polígonos de ${rows[0].classe} concentram ${Math.round(rows[0].pct)} % da área.`, `${nf(rows[0].poligonos)} polygons of ${rows[0].classe} hold ${Math.round(rows[0].pct)}% of the area.`) : "",
@@ -103,7 +103,7 @@
             const SCOPE_EN = { "Nacional": "National", "Nacional — Portugal continental": "National — mainland Portugal", "Transfronteiriço": "Cross-border", "Transfronteiriço — Zamora (Espanha)": "Cross-border — Zamora (Spain)" };
             const stateTxt = (v) => (isEn() ? STATE_EN[v] || v : v);
             /* Mini-gráficos coloridos (mesma paleta e regras do relatório de Produção agrícola). */
-            const PALETTE = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4"];
+            const PALETTE = ["#4f7ba8", "#c4875c", "#5f9a7f", "#cfa84e", "#c88aa4"];
             const num = (v) => Number(v || 0).toLocaleString(isEn() ? "en-GB" : "pt-PT");
             const miniStack = (parts) => {
                 const total = parts.reduce((a, p) => a + p.v, 0) || 1;
@@ -194,14 +194,14 @@
                         : open ? tr(`Há ${open} ${open === 1 ? "consulta aberta" : "consultas abertas"} nos nossos dados, mas os prazos já passaram: confirmar no Participa.pt.`, `${open} ${open === 1 ? "consultation is" : "consultations are"} open in our data, but the deadlines have passed: check Participa.pt.`)
                         : tr("Não há nenhuma consulta de renováveis aberta neste momento.", "No renewables consultation is open right now."),
                     cards = [
-                        ["#1baf7a", nowNf(open), tr(open === 1 ? "consulta aberta agora" : "consultas abertas agora", open === 1 ? "consultation open now" : "consultations open now"),
+                        ["#5f9a7f", nowNf(open), tr(open === 1 ? "consulta aberta agora" : "consultas abertas agora", open === 1 ? "consultation open now" : "consultations open now"),
                             next ? tr(`A próxima fecha a ${nowDm(next.fim)}`, `The next closes ${nowDm(next.fim)}`) : tr("A seguir pelo «Seguir» do Participa", "Follow them with Participa's “Follow”")],
-                        ["#eda100", nowNf(pending), tr("em análise", "under review"), tr("Prazo terminado, a aguardar decisão (2026)", "Closed, awaiting decision (2026)")],
-                        ["#eb6834", nowNf(partSum), tr("participações nestas consultas", "submissions in these consultations"),
+                        ["#cfa84e", nowNf(pending), tr("em análise", "under review"), tr("Prazo terminado, a aguardar decisão (2026)", "Closed, awaiting decision (2026)")],
+                        ["#c4875c", nowNf(partSum), tr("participações nestas consultas", "submissions in these consultations"),
                             fNow.participacoes_mediana ? tr(`Mediana de ${nowNf(fNow.participacoes_mediana)} por projeto em ${fNow.ano}`, `Median of ${nowNf(fNow.participacoes_mediana)} per project in ${fNow.ano}`) : ""],
                     ],
                     barMax = Math.max(...top.map((x) => x.participacoes), 1),
-                    chartRows = top.map((x) => `<div class="zb"><span class="zb-l" title="${esc(x.titulo)}">${esc(cut(shortTitle(x.titulo), 60))}</span><span class="zb-t"><i style="width:${Math.max(x.participacoes / barMax * 100, 1)}%;background:${/aberta/i.test(x.estado_consulta) ? "#1baf7a" : "#eda100"}"></i></span><span class="zb-v">${nowNf(x.participacoes)}</span></div>`).join(""),
+                    chartRows = top.map((x) => `<div class="zb"><span class="zb-l" title="${esc(x.titulo)}">${esc(cut(shortTitle(x.titulo), 60))}</span><span class="zb-t"><i style="width:${Math.max(x.participacoes / barMax * 100, 1)}%;background:${/aberta/i.test(x.estado_consulta) ? "#5f9a7f" : "#cfa84e"}"></i></span><span class="zb-v">${nowNf(x.participacoes)}</span></div>`).join(""),
                     openRows = openList.map((x) => {
                         const start = new Date(x.inicio + "T12:00:00"), end = new Date(x.fim + "T12:00:00"),
                             done = Math.min(Math.max((today - start) / Math.max(end - start, 1), 0), 1) * 100, left = Math.max(days(x.fim), 0);
@@ -209,7 +209,7 @@
                     }).join("");
                 el("participa-now").innerHTML = `<div class="now-head"><small>${tr("Estado das consultas", "State of the consultations")}${meta.instantaneo_em ? ` · ${tr("dados do Participa.pt a", "Participa.pt data as of")} ${nowDm(meta.instantaneo_em)}` : ""}</small><h3>${esc(lead)}</h3></div><div class="now-figures nf3">${
                     cards.map((x) => `<span class="nowcard" style="--tom:${x[0]}"><strong>${x[1]}</strong><b>${x[2]}</b><em>${x[3]}</em></span>`).join("")
-                }</div><div class="now-grid"><div class="part-chart"><h4>${tr("Participações por consulta", "Submissions per consultation")}</h4>${chartRows}<div class="mlegend"><span><i style="background:#1baf7a"></i>${tr("Abertas", "Open")}</span><span><i style="background:#eda100"></i>${tr("Em análise", "Under review")}</span></div>${
+                }</div><div class="now-grid"><div class="part-chart"><h4>${tr("Participações por consulta", "Submissions per consultation")}</h4>${chartRows}<div class="mlegend"><span><i style="background:#5f9a7f"></i>${tr("Abertas", "Open")}</span><span><i style="background:#cfa84e"></i>${tr("Em análise", "Under review")}</span></div>${
                     topTwo.length === 2 && topShare ? `<p class="now-insight">${tr(`Só duas consultas, «${shortTitle(topTwo[0].titulo)}» e «${shortTitle(topTwo[1].titulo)}», reúnem ${topShare} % de todas as participações.`, `Just two consultations, “${shortTitle(topTwo[0].titulo)}” and “${shortTitle(topTwo[1].titulo)}”, account for ${topShare}% of all submissions.`)}</p>` : ""
                 }</div><div class="now-open"><h4>${tr("Prazos a decorrer", "Deadlines running")}</h4>${
                     openRows ? `<ul>${openRows}</ul><p class="now-hint">${tr("A barra mostra quanto do prazo já passou.", "The bar shows how much of the period has passed.")}</p>` : `<p>${tr("Nenhuma consulta aberta. Usa «Seguir» na ficha do projeto no Participa.pt para seres avisado quando abrir outra.", "None open. Use “Follow” on the project's Participa page to be told when another opens.")}</p>`
@@ -348,7 +348,7 @@
                         share = f.participacoes_total ? Math.round(f.participacoes_maxima / f.participacoes_total * 100) : 0,
                         times = f.participacoes_mediana ? Math.round(f.participacoes_maxima / f.participacoes_mediana) : 0,
                         nf = (v) => Number(v).toLocaleString(isEn() ? "en-GB" : "pt-PT"),
-                        TONE = { concordancia: "#1baf7a", discordancia: "#eb6834", outros: "#c3c8bd" },
+                        TONE = { concordancia: "#5f9a7f", discordancia: "#c4875c", outros: "#c3c8bd" },
                         TONE_L = { concordancia: tr("Concordância", "Agreement"), discordancia: tr("Discordância", "Disagreement"), outros: tr("Outras", "Other") },
                         compare = miniBars([
                             { l: tr("Mediana dos projetos", "Median of projects"), v: f.participacoes_mediana, c: PALETTE[2] },
@@ -365,8 +365,8 @@
                         legend = `<div class="vs-leg">${["concordancia", "discordancia", "outros"].map((k) => `<span><i style="background:${TONE[k]}"></i>${TONE_L[k]}</span>`).join("")}</div>`,
                         tip = rf?.tipologia_pct || {},
                         tipRows = [
-                            ["discordancia", tr("Discordância", "Disagreement"), "#eb6834"], ["reclamacao", tr("Reclamação", "Complaint"), "#eda100"],
-                            ["sugestao", tr("Sugestão", "Suggestion"), "#2a78d6"], ["concordancia", tr("Concordância", "Agreement"), "#1baf7a"], ["geral", tr("Geral", "General"), "#8f98a3"],
+                            ["discordancia", tr("Discordância", "Disagreement"), "#c4875c"], ["reclamacao", tr("Reclamação", "Complaint"), "#cfa84e"],
+                            ["sugestao", tr("Sugestão", "Suggestion"), "#4f7ba8"], ["concordancia", tr("Concordância", "Agreement"), "#5f9a7f"], ["geral", tr("Geral", "General"), "#8f98a3"],
                         ].filter((x) => tip[x[0]] !== undefined),
                         maxT = Math.max(...(rf?.temas || []).map((t) => t.n), 1),
                         pszaer = rf ? `<article class="voz"><small>${tr("Quando a APA conta tudo", "When APA counts everything")}</small><h3>${

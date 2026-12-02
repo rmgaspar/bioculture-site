@@ -263,7 +263,7 @@
     document.getElementById("av-fontes").innerHTML = D.fontes.map((s) => `<div class="srcc"><h3>${esc(tr(s.nome, s.nome_en))}</h3><p>${tr(s.usa_pt, s.usa_en)}</p><a class="u" href="${s.url}" target="_blank" rel="noopener">${s.url}</a></div>`).join("");
 
     /* ---------- barras empilhadas (direto + não-CO₂) ---------- */
-    const COR_D = css("--s2") || "#eb6834", COR_N = "#f4c4b0";
+    const COR_D = css("--s2") || "#c4875c", COR_N = "#f4c4b0";
     function pilhas(el, rows, unidade) {
       const max = Math.max(...rows.map((r) => r.total));
       el.className = "chart hbars stk2";
@@ -290,8 +290,8 @@
     const lin = (id, vals, yf, tf, cor, nome) => line(document.getElementById(id), {
       x: anos, series: [{ n: nome, c: cor, v: anos.map((y) => vals(y)) }], zero: true, yf, tf: (se, i) => tf(se.v[i]), aria: nome, table: true, tableEvery: 5
     });
-    lin("av-pt-abs", (y) => ar(y) / 1000, (v) => fmt(v, 0), (v) => fmt(v, 2) + " Mt", css("--s2") || "#eb6834", tr("Transporte aéreo (Mt CO₂)", "Air transport (Mt CO₂)"));
-    lin("av-pt-pct", (y) => quota(y), (v) => fmt(v, 0) + "%", (v) => fmt(v, 1) + "%", css("--s1") || "#2a78d6", tr("Quota no total (%)", "Share of the total (%)"));
+    lin("av-pt-abs", (y) => ar(y) / 1000, (v) => fmt(v, 0), (v) => fmt(v, 2) + " Mt", css("--s2") || "#c4875c", tr("Transporte aéreo (Mt CO₂)", "Air transport (Mt CO₂)"));
+    lin("av-pt-pct", (y) => quota(y), (v) => fmt(v, 0) + "%", (v) => fmt(v, 1) + "%", css("--s1") || "#4f7ba8", tr("Quota no total (%)", "Share of the total (%)"));
 
     /* ---------- voos reais por rota (Eurostat) ---------- */
     const CB = D.combustivel, MED = CL.media, ROT = RT.rotas;
@@ -385,7 +385,7 @@
         rec(tr("Terra", "Land"), tr("Sem dado", "No data"), "",
           tr(`Sem número aberto: a área que os aeroportos portugueses ocupam não está publicada numa fonte que se possa citar. O mais próximo é a área dentro da linha dos 55 dB (${L.area_55_km2} km² em Lisboa e ${P.area_55_km2} km² no Porto), mas essa mede o ruído, não a terra ocupada.`, `No open number: the area the Portuguese airports occupy is not published in a source that can be cited. The closest is the area inside the 55 dB line (${L.area_55_km2} km² in Lisbon and ${P.area_55_km2} km² in Porto), but that measures noise, not the land taken.`), "", [12, 13], true)
       ].join("");
-      const COR_I = "#2a78d6";
+      const COR_I = "#4f7ba8";
       legend(document.getElementById("av-leg-comb"), [{ n: tr("Abastecido para voos ao estrangeiro", "Taken on for flights abroad"), c: COR_D }, { n: tr("Voos dentro do país", "Flights within the country"), c: COR_I }]);
       line(document.getElementById("av-rc-comb"), { x: aC, series: [{ n: tr("Voos ao estrangeiro", "Flights abroad"), c: COR_D, v: aC.map((y) => ktDe(CI.internacional[y])) }, { n: tr("Voos dentro do país", "Flights within the country"), c: COR_I, v: aC.map((y) => ktDe(CI.domestica[y])) }], zero: true, yf: (v) => fmt(v, 0), tf: (se, i) => fmt(se.v[i], 0) + " kt", aria: tr("Querosene fornecido em Portugal", "Jet fuel supplied in Portugal"), table: true, tableEvery: 5 });
       line(document.getElementById("av-rc-nox"), { x: aN, series: [{ n: tr("NOx da aviação (kt)", "Aviation NOx (kt)"), c: COR_D, v: aN.map((y) => NX.aviacao[y]) }], zero: true, yf: (v) => fmt(v, 0), tf: (se, i) => fmt(se.v[i], 1) + " kt", aria: tr("NOx da aviação em Portugal", "Aviation NOx in Portugal"), table: true, tableEvery: 5 });
@@ -406,11 +406,11 @@
     document.getElementById("tp-aviso").innerHTML = tr(
       `<strong>Mas as duas curvas a subir não provam que uma causou a outra</strong>: quaisquer duas séries que crescem ao longo do tempo parecem ligadas. A aviação pesa cerca de <strong>${fmt(qc[2019], 1)}%</strong> do CO₂ mundial (2019, contra ${fmt(qc[1940], 1)}% em 1940) e é responsável por cerca de <strong>4% do aquecimento</strong> até hoje (Klöwer et al., 2021, citado pela Our World in Data). O resto vem sobretudo da queima de combustíveis fósseis em geral. Estes gráficos servem para ver as escalas, não para atribuir causa.`,
       `<strong>But two rising curves do not prove that one caused the other</strong>: any two series that grow over time look linked. Aviation accounts for about <strong>${fmt(qc[2019], 1)}%</strong> of world CO₂ (2019, against ${fmt(qc[1940], 1)}% in 1940) and for about <strong>4% of warming</strong> to date (Klöwer et al., 2021, cited by Our World in Data). The rest comes mostly from burning fossil fuels in general. These charts are for seeing scales, not for assigning cause.`);
-    legend(document.getElementById("tp-leg-a"), [{ n: tr("Partidas de voos", "Flight departures"), c: COR_D }, { n: tr("Passageiros", "Passengers"), c: "#2a78d6" }]);
-    line(document.getElementById("tp-a"), { x: aA, series: [{ n: tr("Partidas de voos", "Flight departures"), c: COR_D, v: idx(mw.partidas) }, { n: tr("Passageiros", "Passengers"), c: "#2a78d6", v: idx(mw.passageiros) }], zero: false, yf: (v) => fmt(v, 0), tf: (se, i) => fmt(se.v[i], 0), aria: tr("Índice de voos e passageiros", "Index of flights and passengers"), table: true, tableEvery: 10 });
+    legend(document.getElementById("tp-leg-a"), [{ n: tr("Partidas de voos", "Flight departures"), c: COR_D }, { n: tr("Passageiros", "Passengers"), c: "#4f7ba8" }]);
+    line(document.getElementById("tp-a"), { x: aA, series: [{ n: tr("Partidas de voos", "Flight departures"), c: COR_D, v: idx(mw.partidas) }, { n: tr("Passageiros", "Passengers"), c: "#4f7ba8", v: idx(mw.passageiros) }], zero: false, yf: (v) => fmt(v, 0), tf: (se, i) => fmt(se.v[i], 0), aria: tr("Índice de voos e passageiros", "Index of flights and passengers"), table: true, tableEvery: 10 });
     line(document.getElementById("tp-b"), { x: aT, series: [{ n: tr("Anomalia (°C)", "Anomaly (°C)"), c: "#a43a32", v: aT.map((y) => tg[y]) }], zero: true, yf: (v) => fmt(v, 1), tf: (se, i) => fmt(se.v[i], 2) + " °C", aria: tr("Temperatura global", "Global temperature"), table: true, tableEvery: 10 });
     line(document.getElementById("tp-c"), { x: aQ, series: [{ n: tr("Quota da aviação (%)", "Aviation share (%)"), c: COR_D, v: aQ.map((y) => qc[y]) }], zero: true, yf: (v) => fmt(v, 1) + "%", tf: (se, i) => fmt(se.v[i], 2) + "%", aria: tr("Quota da aviação no CO₂", "Aviation share of CO₂"), table: true, tableEvery: 10 });
-    line(document.getElementById("tp-d"), { x: aP, series: [{ n: tr("Rotas com passageiros", "Routes with passengers"), c: "#1baf7a", v: aP.map((y) => ptT[y].rotas) }], zero: true, yf: (v) => fmt(v, 0), tf: (se, i) => fmt(se.v[i], 0) + tr(" rotas", " routes"), aria: tr("Rotas em Portugal", "Routes in Portugal"), table: true, tableEvery: 5 });
+    line(document.getElementById("tp-d"), { x: aP, series: [{ n: tr("Rotas com passageiros", "Routes with passengers"), c: "#5f9a7f", v: aP.map((y) => ptT[y].rotas) }], zero: true, yf: (v) => fmt(v, 0), tf: (se, i) => fmt(se.v[i], 0) + tr(" rotas", " routes"), aria: tr("Rotas em Portugal", "Routes in Portugal"), table: true, tableEvery: 5 });
 
     /* ---------- calculadora ---------- */
     const de = document.getElementById("av-de"), para = document.getElementById("av-para"), res = document.getElementById("av-res");

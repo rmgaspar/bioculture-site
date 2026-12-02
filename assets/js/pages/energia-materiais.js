@@ -45,7 +45,7 @@
     const y0 = 2019, y1 = Math.max(...anosDe(tot));
     const anos = anosDe(tot);
     const lin = (id, series, o = {}) => line(document.getElementById(id), Object.assign({ x: o.x || anos, series, zero: true, aria: series.map((s) => s.n).join(", "), table: true, tableEvery: o.tableEvery || 5 }, o));
-    const COR = { a: css("--s2") || "#eb6834", b: css("--s1") || "#2a78d6", c: css("--s3") || "#1baf7a" };
+    const COR = { a: css("--s2") || "#c4875c", b: css("--s1") || "#4f7ba8", c: css("--s3") || "#5f9a7f" };
     const COR_D = COR.a, COR_N = "#f4c4b0";
     const tiles = (arr) => arr.map((t) => `<div class="tile"><span class="v">${t[0]}${t[1] ? `<small>${t[1]}</small>` : ""}</span><span class="k">${t[2]}</span><span class="s">${t[3] || ""}</span></div>`).join("");
     const rec = (dim, valor, unid, txt, nota, fonte, lacuna) => `<article class="rec${lacuna ? " lacuna" : ""}"><small>${dim}</small><strong>${valor}${unid ? `<em>${unid}</em>` : ""}</strong><p>${txt}</p>${nota ? `<p class="rec-nota">${nota}</p>` : ""}${fonte ? `<span class="rec-fonte">${tr("Fonte: ", "Source: ")}${srcLinks(...fonte)}</span>` : ""}</article>`;
