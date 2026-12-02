@@ -21,30 +21,30 @@
     }
 
     const ESTADOS = [
-        [/explora|operacional|operating|operational|ativa|retomada/, "#3f8a4e"],
-        [/constru|desenvolvimento|development|planeado|planned|projeto|expans/, "#c28a1e"],
-        [/contestad|recusad|suspens|disputa|proposto|nao operacional|não operacional|licenci/, "#b0483a"],
-        [/encerrad|fecho|passivo|closed|legacy/, "#7a7f85"],
-        [/direitos|condicionad/, "#4a6fa5"],
+        [/explora|operacional|operating|operational|ativa|retomada/, "#5f8f6c"],
+        [/constru|desenvolvimento|development|planeado|planned|projeto|expans/, "#c9a04e"],
+        [/contestad|recusad|suspens|disputa|proposto|nao operacional|não operacional|licenci/, "#b8665a"],
+        [/encerrad|fecho|passivo|closed|legacy/, "#8b9096"],
+        [/direitos|condicionad/, "#6a8bb0"],
     ];
     const corEstado = (texto) => { const t = norm(texto); const e = ESTADOS.find(([r]) => r.test(t)); return e ? e[1] : "#6b776f"; };
 
     const MINERAIS = [
-        ["lithium", ["litio", "lithium"], "#2f8f8a"], ["gold", ["ouro", "gold"], "#b9922e"], ["copper", ["cobre", "copper"], "#b35a2d"],
-        ["nickel-cobalt", ["niquel e cobalto", "nickel and cobalt", "nickel-cobalt"], "#5f8a4b"], ["iron-bauxite", ["ferro e bauxite", "iron and bauxite", "iron-bauxite"], "#a8473d"],
-        ["rare-earths", ["terras raras", "rare earths"], "#7b5ea7"], ["coal", ["carvao", "coal"], "#55595e"],
+        ["lithium", ["litio", "lithium"], "#5a948f"], ["gold", ["ouro", "gold"], "#c4a45c"], ["copper", ["cobre", "copper"], "#bd7a52"],
+        ["nickel-cobalt", ["niquel e cobalto", "nickel and cobalt", "nickel-cobalt"], "#7a9a66"], ["iron-bauxite", ["ferro e bauxite", "iron and bauxite", "iron-bauxite"], "#b5665c"],
+        ["rare-earths", ["terras raras", "rare earths"], "#8a78ad"], ["coal", ["carvao", "coal"], "#74787d"],
     ];
     const ANIMAIS = [
-        ["cattle", ["bovinos", "cattle"], "#a85a32"], ["dairy", ["leite intensivo", "intensive dairy", "dairy"], "#3f7fb5"],
-        ["pigs", ["suinos", "pigs"], "#c4727f"], ["poultry", ["aves", "poultry"], "#d19a1f"],
+        ["cattle", ["bovinos", "cattle"], "#b87a56"], ["dairy", ["leite intensivo", "intensive dairy", "dairy"], "#6890b5"],
+        ["pigs", ["suinos", "pigs"], "#c98a94"], ["poultry", ["aves", "poultry"], "#cfa855"],
     ];
     const FASES = [
-        ["operar", ["em exploracao", "operacionais", "operacional", "operating", "in operation"], "#3f8a4e"],
-        ["projeto", ["projetos nao operacionais", "em desenvolvimento", "planeado", "projects not operating", "in development"], "#c28a1e"],
-        ["direitos", ["direitos e fases condicionadas", "rights and conditional stages"], "#4a6fa5"],
-        ["fecho", ["passivos e fecho", "legacy and closure"], "#7a7f85"],
+        ["operar", ["em exploracao", "operacionais", "operacional", "operating", "in operation"], "#5f8f6c"],
+        ["projeto", ["projetos nao operacionais", "em desenvolvimento", "planeado", "projects not operating", "in development"], "#c9a04e"],
+        ["direitos", ["direitos e fases condicionadas", "rights and conditional stages"], "#6a8bb0"],
+        ["fecho", ["passivos e fecho", "legacy and closure"], "#8b9096"],
     ];
-    const TECNOLOGIAS = [["solar", ["solar"], "#d19a1f"], ["eolica", ["eolica onshore", "onshore wind", "wind onshore"], "#4a7fb0"], ["offshore", ["eolica offshore", "offshore wind", "wind offshore"], "#2a7f8f"]];
+    const TECNOLOGIAS = [["solar", ["solar"], "#cfa855"], ["eolica", ["eolica onshore", "onshore wind", "wind onshore"], "#6890b5"], ["offshore", ["eolica offshore", "offshore wind", "wind offshore"], "#2a7f8f"]];
     const acha = (tabela, texto) => { const t = norm(texto); return tabela.find(([, nomes2]) => nomes2.some((n) => t === n || t.startsWith(n))) || null; };
 
     // Cada lista: onde está, como se lê a categoria de um cartão e que gráfico e fotografia leva por cima.
