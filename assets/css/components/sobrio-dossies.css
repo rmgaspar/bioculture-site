@@ -1,0 +1,47 @@
+/* Dossiês (COP31, Comporta, Prospeção, Barroso, Finlândia, BUPi, Mongólia, Douro): secções com filete, sem cartões dentro de blocos.
+   Só com body.dossie-sobrio. A cor do tema (--hero-accent) fica em etiquetas, números e ligações. */
+
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) {
+    --d-acento: color-mix(in srgb, var(--hero-accent, #2b6a3d) 82%, #1c2a21);
+    --d-acento-escuro: color-mix(in srgb, var(--hero-accent, #2b6a3d) 48%, #1c2a21);
+    --d-tinta: #1c2a21; --d-suave: #56635b; --d-ténue: #87928b; --d-linha: #dde4df;
+}
+
+/* Cartões, relatórios, notas e blocos de números: filete em cima, sem fundo, sem cantos, sem sombra */
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main :is(.hub-card, .hub-report, .hub-news, .scale-overview > article, .hub-callout, .hub-findings > span, .mg-numeros > div) {
+    background: none !important; border: 0 !important; border-top: 1px solid var(--d-linha) !important; border-radius: 0 !important; box-shadow: none !important;
+    padding-left: 0 !important; padding-right: 0 !important;
+}
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main :is(.hub-grid, .hub-report-grid, .scale-overview, .mg-numeros, .hub-findings) { gap: 0 2.2rem !important; }
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-card-body { padding: 1.1rem 0 1.3rem !important; }
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-card img, html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-card figure img { border-radius: 2px !important; box-shadow: none !important; }
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main :is(.hub-card, .scale-overview > article) > :is(small, .hub-card-body > small) { color: var(--d-acento) !important; }
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-card-body > small, html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .scale-overview > article > small { color: var(--d-acento) !important; letter-spacing: .14em; }
+
+/* Blocos de «o que ficou fechado/por fechar»: o texto primeiro, os números por baixo em colunas */
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .scale-overview > article { padding-top: 1.4rem !important; padding-bottom: 1.6rem !important; }
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .mg-numeros { margin-top: 1.2rem; }
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .mg-numeros > div { padding-top: .8rem !important; }
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .mg-numeros b { color: var(--d-acento-escuro) !important; -webkit-text-fill-color: currentColor !important; font-family: Georgia, "Times New Roman", serif; }
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .mg-numeros span { color: var(--d-suave) !important; }
+
+/* «Três perguntas»: lista de linhas */
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-findings { display: grid !important; gap: 0 !important; }
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-findings > span { padding-top: .85rem !important; padding-bottom: .85rem !important; color: var(--d-tinta) !important; }
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-findings > span::before { display: none !important; content: none !important; }
+
+/* Ligações em cápsula: texto sublinhado */
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main :is(.hub-news a, .hub-report a, .hub-card a:not(:has(img))) { color: var(--d-acento) !important; -webkit-text-fill-color: currentColor !important; text-decoration: underline; text-underline-offset: 4px; background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; box-shadow: none !important; }
+
+/* Fontes: lista com filetes, não cápsulas */
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .sources-callout { padding-top: 1.6rem !important; }
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .source-list { display: grid !important; gap: 0 2.2rem !important; }
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-report-grid { align-items: start !important; }
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .source-list a {
+    display: block !important; padding: .6rem 0 !important; border: 0 !important; border-bottom: 1px solid var(--d-linha) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+    color: var(--d-suave) !important; -webkit-text-fill-color: currentColor !important; font-weight: 600 !important; text-decoration: none; transition: color .15s;
+}
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .source-list a:hover { color: var(--d-acento) !important; background: none !important; }
+
+/* Fotografias dos blocos: cantos discretos, sem sombra */
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .scale-overview figure img { border-radius: 4px !important; box-shadow: none !important; }
