@@ -283,9 +283,10 @@ html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main :is(#season-grid ar
 
 /* =====  Menos espaço em branco  ===== */
 
-/* Técnicas em destaque: duas colunas que se compensam, em vez de linhas que esperam pela coluna mais comprida. */
-@media (min-width: 1000px) {
-    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-grid { display: block !important; column-count: 2; column-gap: 3rem; column-fill: balance; }
+/* Técnicas em destaque: duas colunas que se compensam (os cartões são repartidos em JS para acabarem à mesma altura: balancePractices). */
+@media (min-width: 760px) {
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem !important; row-gap: 0 !important; align-items: start; }
+    html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-col { display: flex; flex-direction: column; min-width: 0; }
     html body.calendario-sobrio:not(#c1):not(#c2):not(#c3) #main .practice-card { display: block !important; break-inside: avoid; page-break-inside: avoid; margin: 0 0 2.6rem !important; width: auto !important; }
 }
 

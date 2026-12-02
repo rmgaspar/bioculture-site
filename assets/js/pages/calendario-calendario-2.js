@@ -555,7 +555,72 @@
                             : ""
                     }</div></article>`;
                 }).join("");
+                balancePractices();
+                setTimeout(balancePractices, 400);
             }
+
+            /* Técnicas em destaque: duas colunas equilibradas. As colunas CSS deixavam uma delas até ~900 px mais curta em alguns meses
+               (e de forma diferente em PT e EN, porque os textos têm alturas diferentes); aqui os cartões são repartidos pelas duas
+               colunas de modo a que acabem à mesma altura, mantendo a ordem de leitura dentro de cada coluna. */
+            function balancePractices() {
+                const grid = document.getElementById("practice-grid");
+                if (!grid) return;
+                const cards = [...grid.querySelectorAll(".practice-card")];
+                // a ordem original (a da relevância no mês) guarda-se no cartão, para a poder repor quando as colunas se desfazem
+                if (cards.every((c) => c.dataset.ordem !== undefined)) cards.sort((a, b) => a.dataset.ordem - b.dataset.ordem);
+                else cards.forEach((c, i) => { c.dataset.ordem = String(i); });
+                const wide = window.matchMedia("(min-width: 760px)").matches;
+                if (!cards.length || !wide || cards.length < 2) {
+                    grid.querySelectorAll(".tec-fig--foto img").forEach((im) => { im.style.aspectRatio = ""; });
+                    if (grid.querySelector(".practice-col")) { cards.forEach((c) => grid.appendChild(c)); grid.querySelectorAll(".practice-col").forEach((c) => c.remove()); }
+                    return;
+                }
+                let cols = [...grid.children].filter((c) => c.classList.contains("practice-col"));
+                if (cols.length !== 2) {
+                    cols = [document.createElement("div"), document.createElement("div")];
+                    cols.forEach((c) => { c.className = "practice-col"; });
+                    cards.forEach((c, i) => cols[i % 2].appendChild(c));
+                    grid.append(...cols);
+                }
+                grid.querySelectorAll(".tec-fig--foto img").forEach((im) => { im.style.aspectRatio = ""; });
+                const alturas = cards.map((c) => c.offsetHeight + (parseFloat(getComputedStyle(c).marginBottom) || 0));
+                const n = cards.length, total = alturas.reduce((a, b) => a + b, 0);
+                let melhor = 0, melhorDif = Infinity;
+                for (let mask = 0; mask < (1 << Math.min(n, 12)); mask++) {
+                    let a = 0;
+                    for (let i = 0; i < n; i++) if (mask & (1 << i)) a += alturas[i];
+                    const dif = Math.abs(total - 2 * a);
+                    if (dif < melhorDif - 1) { melhor = mask; melhorDif = dif; }
+                }
+                // o primeiro cartão fica sempre na coluna da esquerda
+                if (melhor & 1) melhor = (~melhor) & ((1 << n) - 1);
+                const esquerda = cards.filter((_, i) => !(melhor & (1 << i))), direita = cards.filter((_, i) => melhor & (1 << i));
+                const atual = cols.map((c) => [...c.children].map((k) => cards.indexOf(k)).join());
+                if (atual[0] !== esquerda.map((c) => cards.indexOf(c)).join() || atual[1] !== direita.map((c) => cards.indexOf(c)).join()) {
+                    esquerda.forEach((c) => cols[0].appendChild(c));
+                    direita.forEach((c) => cols[1].appendChild(c));
+                }
+                // o que a partilha não resolve (cartões muito altos): as fotografias da coluna mais curta ganham um pouco de altura
+                // e as da mais comprida perdem um pouco, até 140 px e 70 px por fotografia, para as colunas acabarem juntas.
+                const dif = cols[0].offsetHeight - cols[1].offsetHeight;
+                if (Math.abs(dif) > 60) {
+                    const [curta, longa] = dif > 0 ? [cols[1], cols[0]] : [cols[0], cols[1]];
+                    const fotos = (col) => [...col.querySelectorAll(".tec-fig--foto img")];
+                    const falta = Math.abs(dif) / 2;
+                    const mexer = (imgs, sinal, maximo) => {
+                        if (!imgs.length) return;
+                        const por = Math.min(maximo, falta / imgs.length);
+                        imgs.forEach((im) => { const r = im.getBoundingClientRect(); if (r.width > 0) im.style.aspectRatio = `${r.width} / ${Math.max(60, r.height + sinal * por)}`; });
+                    };
+                    mexer(fotos(curta), 1, 140);
+                    mexer(fotos(longa), -1, 70);
+                }
+            }
+            let balancearTimer = 0;
+            const balancearDepois = (ms = 120) => { clearTimeout(balancearTimer); balancearTimer = setTimeout(balancePractices, ms); };
+            window.addEventListener("resize", () => balancearDepois(150));
+            window.addEventListener("load", () => balancearDepois(300));
+            if ("ResizeObserver" in window) new ResizeObserver(() => balancearDepois(200)).observe(document.getElementById("practice-grid"));
 
             const seasonalPests = (month) => window.BioCulturaSeasonal.seasonalPests(pragasDB, month);
             // Etiqueta do cartão: o que é (praga, flora ou fauna invasora) e, a seguir, o subtipo.
