@@ -25,10 +25,19 @@ html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .mg-numeros > div { pad
 html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .mg-numeros b { color: var(--d-acento-escuro) !important; -webkit-text-fill-color: currentColor !important; font-family: Georgia, "Times New Roman", serif; }
 html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .mg-numeros span { color: var(--d-suave) !important; }
 
-/* «Três perguntas»: lista de linhas */
-html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-findings { display: grid !important; gap: 0 !important; }
-html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-findings > span { padding-top: .85rem !important; padding-bottom: .85rem !important; color: var(--d-tinta) !important; }
-html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-findings > span::before { display: none !important; content: none !important; }
+/* «Três perguntas»: uma pergunta por linha, numerada */
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-findings { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; counter-reset: pergunta; margin-top: 1rem !important; }
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-findings > span {
+    display: grid !important; grid-template-columns: 1.8rem minmax(0, 1fr); column-gap: .6rem; padding-top: .95rem !important; padding-bottom: .95rem !important;
+    color: var(--d-tinta) !important; font-family: Georgia, "Times New Roman", serif; font-size: 1.08rem !important; font-weight: 400 !important; line-height: 1.45 !important;
+}
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-findings > span::before {
+    display: block !important; content: counter(pergunta) !important; counter-increment: pergunta; color: var(--d-acento); font-family: Georgia, "Times New Roman", serif; font-size: 1.08rem; font-weight: 700; line-height: 1.45;
+}
+
+/* Menos ar entre o fecho de uma secção e a seguinte */
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .hub-dashboard { padding-bottom: 2.2rem !important; }
+html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main .sources-callout { margin-top: 1.6rem !important; }
 
 /* Ligações em cápsula: texto sublinhado */
 html body.dossie-sobrio:not(#c1):not(#c2):not(#c3) #main :is(.hub-news a, .hub-report a, .hub-card a:not(:has(img))) { color: var(--d-acento) !important; -webkit-text-fill-color: currentColor !important; text-decoration: underline; text-underline-offset: 4px; background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; box-shadow: none !important; }
