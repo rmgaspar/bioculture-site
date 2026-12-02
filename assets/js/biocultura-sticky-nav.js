@@ -31,10 +31,10 @@
         style.id = "bio-nav-fade-style";
         style.textContent =
             "#main .bio-nav-fade{position:sticky;flex:0 0 0!important;width:0;align-self:stretch;overflow:visible;opacity:0;pointer-events:none;z-index:2;transition:opacity .2s ease}" +
-            "#main .bio-nav-fade::before{position:absolute;top:-.8em;bottom:-.8em;width:48px;display:flex;align-items:center;color:#5f7365;font:700 22px/1 system-ui,sans-serif;" +
+            "#main .bio-nav-fade::before{content:'';position:absolute;top:-.8em;bottom:-.8em;width:56px;display:flex;align-items:center;" +
             "background:linear-gradient(var(--bio-fade-dir,to right),rgba(255,255,255,0),#fff 55%)}" +
-            "#main .bio-nav-fade-end{right:0}#main .bio-nav-fade-end::before{content:'\\203A';right:0;justify-content:flex-end;padding-right:8px}" +
-            "#main .bio-nav-fade-start{left:0;--bio-fade-dir:to left}#main .bio-nav-fade-start::before{content:'\\2039';left:0;padding-left:8px}" +
+            "#main .bio-nav-fade-end{right:0}#main .bio-nav-fade-end::before{right:0}" +
+            "#main .bio-nav-fade-start{left:0;--bio-fade-dir:to left}#main .bio-nav-fade-start::before{left:0}" +
             "#main .bio-nav-more-end .bio-nav-fade-end,#main .bio-nav-more-start .bio-nav-fade-start{opacity:1}" +
             "#main .bio-nav-more-end .bio-nav-fade-end::before,#main .bio-nav-more-start .bio-nav-fade-start::before{pointer-events:auto;cursor:pointer}" +
             "#main .bio-nav-more-end .bio-nav-fade-end:hover::before,#main .bio-nav-more-start .bio-nav-fade-start:hover::before{color:#315b43}";
@@ -44,9 +44,20 @@
     const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const navigationBars = document.querySelectorAll("#main .scope-switch, #main .calendar-navigation-bar, #main .home-nav, #main .pressure-nav, #main .section-nav, #main .journey-nav, #main .reading-nav, #main .management-nav, #main .crop-nav");
+    // Só texto: a seta «↓» no fim das ligações já não se usa (as barras são iguais em todo o site). Os textos podem ser
+    // reescritos depois (tradução, dados), por isso a seta é retirada outra vez sempre que reaparece.
+    const tirarSetas = (navigation) => {
+        navigation.querySelectorAll("a:not(.bio-nav-top)").forEach((a) => {
+            const nos = [...a.childNodes].filter((n) => n.nodeType === 3);
+            const ultimo = nos[nos.length - 1];
+            if (ultimo && /\s*↓\s*$/.test(ultimo.nodeValue)) ultimo.nodeValue = ultimo.nodeValue.replace(/\s*↓\s*$/, "");
+        });
+    };
     navigationBars.forEach((navigation) => {
         if (navigation.dataset.bioPinnedReady) return;
         navigation.dataset.bioPinnedReady = "true";
+        tirarSetas(navigation);
+        if ("MutationObserver" in window) new MutationObserver(() => tirarSetas(navigation)).observe(navigation, { childList: true, characterData: true, subtree: true });
         const anchor = document.createElement("div");
         anchor.className = "bio-nav-anchor";
         navigation.before(anchor);
@@ -73,7 +84,8 @@
             const max = navigation.scrollWidth - navigation.clientWidth;
             const gap = parseFloat(getComputedStyle(navigation).columnGap) || 0;
             // Os indicadores não ocupam lugar: anulam o espaço (gap) que o flex lhes daria.
-            fadeStart.style.margin = fadeEnd.style.margin = `0 ${-gap}px`;
+            fadeStart.style.margin = `0 ${-gap}px 0 0`;
+            fadeEnd.style.margin = `0 0 0 ${-gap}px`;
             fadeEnd.style.right = navigation.classList.contains("bio-nav-pinned") && topLink.offsetWidth ? `${topLink.offsetWidth}px` : "0";
             navigation.classList.toggle("bio-nav-more-end", max > 1 && navigation.scrollLeft < max - 2);
             navigation.classList.toggle("bio-nav-more-start", max > 1 && navigation.scrollLeft > 2);
@@ -118,6 +130,31 @@
         const progress = document.createElement("div");
         progress.className = "bio-nav-progress";
         navigation.append(progress);
+
+        // O sublinhado do separador ativo: um único traço na cor do tema, que desliza de um separador para o seguinte.
+        const indicador = document.createElement("span");
+        indicador.className = "bio-nav-ind";
+        indicador.setAttribute("aria-hidden", "true");
+        indicador.dataset.semTransicao = "1";
+        navigation.append(indicador);
+        let indQuadro = 0;
+        const moverIndicador = () => {
+            indQuadro = 0;
+            const ativo = navigation.querySelector("a.bio-nav-active:not(.bio-nav-top):not(.hub-back)");
+            if (!ativo || !ativo.offsetWidth) { indicador.style.opacity = "0"; return; }
+            const cor = getComputedStyle(ativo).getPropertyValue("--hero-accent").trim();
+            indicador.style.background = cor || "";
+            indicador.style.left = `${ativo.offsetLeft}px`;
+            indicador.style.width = `${ativo.offsetWidth}px`;
+            indicador.style.top = `${ativo.offsetTop + ativo.offsetHeight - 3}px`;
+            indicador.style.opacity = "1";
+            if (indicador.dataset.semTransicao) requestAnimationFrame(() => requestAnimationFrame(() => { delete indicador.dataset.semTransicao; }));
+        };
+        const agendarIndicador = () => { if (!indQuadro) indQuadro = requestAnimationFrame(moverIndicador); };
+        if ("MutationObserver" in window) new MutationObserver(agendarIndicador).observe(navigation, { attributes: true, subtree: true, attributeFilter: ["class"] });
+        window.addEventListener("resize", agendarIndicador, { passive: true });
+        window.addEventListener("load", agendarIndicador, { once: true });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(agendarIndicador);
 
         const sections = [...navigation.querySelectorAll('a[href*="#"]')]
             .map((link) => {
