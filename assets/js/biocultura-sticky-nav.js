@@ -21,7 +21,7 @@
     if (!document.getElementById("bio-nav-veil-style")) {
         const style = document.createElement("style");
         style.id = "bio-nav-veil-style";
-        style.textContent = ".bio-nav-veil{position:fixed;top:0;right:0;height:0;background:#fff;pointer-events:none;opacity:0;transition:opacity .15s ease}" +
+        style.textContent = ".bio-nav-veil{position:fixed;top:0;right:0;height:0;background:linear-gradient(to bottom,#fff calc(100% - 22px),#fff calc(100% - 12px),rgba(255,255,255,0));pointer-events:none;opacity:0;transition:opacity .15s ease}" +
             ".bio-nav-veil.is-on{opacity:1}";
         document.head.appendChild(style);
     }
@@ -207,16 +207,16 @@
             const cs = getComputedStyle(pinned), main = document.getElementById("main");
             const z = parseInt(cs.zIndex, 10);
             veil.style.left = `${main ? Math.max(0, main.getBoundingClientRect().left) : 0}px`;
-            veil.style.height = `${Math.ceil(pinned.getBoundingClientRect().bottom)}px`;
+            veil.style.height = `${Math.ceil(pinned.getBoundingClientRect().bottom) + 22}px`; // 22 px por baixo da barra: um espacinho que esbate, para o texto não ficar colado
             veil.style.zIndex = Number.isFinite(z) ? String(z - 1) : "39";
             veil.classList.add("is-on");
         };
 
         // Ao carregar numa ligação da barra, o conteúdo do bloco (não o seu espaço em branco) fica logo por baixo da barra fixa.
-        const FOLGA = 22;
+        const FOLGA = 28;
         const primeiroVisivel = (bloco) => [...bloco.children].find((c) => c.getBoundingClientRect().height > 0 && getComputedStyle(c).position !== "absolute") || bloco;
         const alinhar = (alvo) => {
-            const topo = window.innerWidth <= 760 ? 10 : 28;
+            const topo = window.innerWidth <= 760 ? 10 : 22;
             const delta = primeiroVisivel(alvo).getBoundingClientRect().top - (topo + navigation.getBoundingClientRect().height + FOLGA);
             window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior: "auto" });
         };
@@ -248,7 +248,7 @@
         }
 
         const update = () => {
-            const top = window.innerWidth <= 760 ? 10 : 28;
+            const top = window.innerWidth <= 760 ? 10 : 22;
             const shouldPin = anchor.getBoundingClientRect().top <= top;
             if (shouldPin && !navigation.classList.contains("bio-nav-pinned")) {
                 const rect = navigation.getBoundingClientRect();
