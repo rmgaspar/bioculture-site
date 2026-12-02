@@ -25,7 +25,7 @@
     document.title = "Aviation: the weight of every trip — bioCulture";
   }
   fetch("/sidebar-content.html?v=28").then((r) => (r.ok ? r.text() : "")).then((h) => { const sb = document.getElementById("sidebar"); if (h && sb) sb.innerHTML = h; }).catch(() => {});
-  const barraFixa = () => { const el = document.createElement("script"); el.src = "/assets/js/biocultura-sticky-nav.js?v=20"; document.body.appendChild(el); };
+  const barraFixa = () => { const el = document.createElement("script"); el.src = "/assets/js/biocultura-sticky-nav.js?v=23"; document.body.appendChild(el); };
   let EXCLUIDOS = []; // países retirados das listas (config/paises-excluidos.json); os totais continuam a usar todas as rotas
   const get = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });
 

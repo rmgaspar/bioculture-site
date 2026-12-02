@@ -399,7 +399,7 @@
     const heroSystem = document.querySelector('link[href*="biocultura-hero-system.css"]') || document.createElement("link");
     /* Mexer no href de uma folha já carregada obriga o navegador a voltar a aplicá-la: o topo pisca. */
     function useCurrentHeroStylesheet(link) {
-        const href = "/assets/css/biocultura-hero-system.css?v=48";
+        const href = "/assets/css/biocultura-hero-system.css?v=51";
         if (!(link.getAttribute("href") || "").endsWith(href)) link.setAttribute("href", href);
     }
     heroSystem.rel = "stylesheet";
