@@ -399,7 +399,7 @@
     const heroSystem = document.querySelector('link[href*="biocultura-hero-system.css"]') || document.createElement("link");
     /* Mexer no href de uma folha já carregada obriga o navegador a voltar a aplicá-la: o topo pisca. */
     function useCurrentHeroStylesheet(link) {
-        const href = "/assets/css/biocultura-hero-system.css?v=54";
+        const href = "/assets/css/biocultura-hero-system.css?v=55";
         if (!(link.getAttribute("href") || "").endsWith(href)) link.setAttribute("href", href);
     }
     heroSystem.rel = "stylesheet";
@@ -988,7 +988,7 @@
                 .then((response) => response.ok ? response.json() : {})
                 .catch(() => ({}));
             fullLoading = Promise.all([
-                read(`/assets/lang/auto/${lang}.json?v=155`),
+                read(`/assets/lang/auto/${lang}.json?v=156`),
                 read(`/assets/lang/${lang}.json?v=27`),
                 read(`/assets/lang/display/${lang}.json?v=38`),
             ]).then(([auto, structured, display]) => {
