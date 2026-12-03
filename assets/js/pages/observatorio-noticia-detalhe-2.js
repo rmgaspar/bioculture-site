@@ -117,6 +117,7 @@
                         tipoEl.hidden = !tipoLabel;
 
                         // ---- Edição: lide, pontos-chave, ficha da sessão e série ----
+                        let serieLabel = "";
                         (function editorial() {
                             const eng = lang === "en";
                             const safeE = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -149,9 +150,7 @@
                             if (sr && sr.id) {
                                 const irmaos = noticias.filter((x) => x.serie && x.serie.id === sr.id).sort((a, b) => a.serie.parte - b.serie.parte);
                                 const rom = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
-                                const tag = document.getElementById("serie-tag");
-                                tag.textContent = (eng ? "Series · Part " : "Série · Parte ") + (rom[sr.parte] || sr.parte) + (eng ? " of " : " de ") + (sr.total || irmaos.length);
-                                tag.hidden = false;
+                                serieLabel = (eng ? "Series · Part " : "Série · Parte ") + (rom[sr.parte] || sr.parte) + (eng ? " of " : " de ") + (rom[sr.total || irmaos.length] || sr.total || irmaos.length);
                                 if (irmaos.length > 1) {
                                     document.getElementById("news-serie-titulo").textContent = eng ? "In this series" : "Nesta série";
                                     document.getElementById("news-serie-nome").textContent = (sr.nome && (sr.nome[eng ? "en" : "pt"] || sr.nome.pt)) || "";
@@ -193,7 +192,7 @@
                             ? window.BioCultureI18n.category(n.categoria)
                             : n.categoria;
                         const actualidadeLabel = lang === "en" ? "Current affairs" : "Atualidade";
-                        catEl.innerText = `${actualidadeLabel} - ${(translatedCategory || "Geral")}`.toUpperCase();
+                        catEl.innerText = `${actualidadeLabel} - ${(translatedCategory || "Geral")}${serieLabel ? " - " + serieLabel : ""}`.toUpperCase();
                         if (catColors[n.categoria]) catEl.style.color = catColors[n.categoria];
 
                         let domain = "";
