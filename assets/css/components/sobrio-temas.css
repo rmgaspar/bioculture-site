@@ -60,3 +60,41 @@ html body.tema-sobria:not(#c1):not(#c2):not(#c3) #main :is(.plant, .near, .tile,
 }
 html body.tema-sobria:not(#c1):not(#c2):not(#c3) #main :is(.local-card, div.local) :is(.nearest, .near) { border: 0 !important; }
 html body.tema-sobria:not(#c1):not(#c2):not(#c3) #main div.local .near { border-top: 1px solid var(--c-linha) !important; padding: .8rem 0 !important; }
+
+/* ---------- Indicador de contexto (um só número): uma frase com o número em destaque, não um bloco ---------- */
+html body.tema-sobria:not(#c1):not(#c2):not(#c3) #main .single-value-chart {
+    display: flex !important; flex-direction: column; justify-content: flex-start !important; height: auto !important; min-height: 0 !important; margin: .6rem 0 0 !important;
+    padding: .2rem 0 .2rem 1.4rem !important; border: 0 !important; border-left: 2px solid color-mix(in srgb, var(--hero-accent, #2b6a3d) 45%, #fff) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+}
+html body.tema-sobria:not(#c1):not(#c2):not(#c3) #main .single-value-chart::before { margin-bottom: .5rem !important; color: var(--c-ténue) !important; }
+html body.tema-sobria:not(#c1):not(#c2):not(#c3) #main .single-value-chart .summary-value { color: var(--c-acento-escuro) !important; font-size: clamp(2.4rem, 4vw, 3.4rem) !important; font-family: Georgia, "Times New Roman", serif !important; }
+html body.tema-sobria:not(#c1):not(#c2):not(#c3) #main .single-value-chart p { margin: .35rem 0 0 !important; color: var(--c-suave) !important; font-size: 1rem; }
+html body.tema-sobria:not(#c1):not(#c2):not(#c3) #main .chart-grid { align-items: stretch !important; }
+html body.tema-sobria:not(#c1):not(#c2):not(#c3) #main .chart-card:has(.single-value-chart) { display: flex; flex-direction: column; }
+html body.tema-sobria:not(#c1):not(#c2):not(#c3) #main .chart-card:has(.single-value-chart) .single-value-chart { flex: 1; justify-content: center !important; }
+
+/* ---------- Comparação de dois pontos: do valor de partida ao de chegada, numa escala ---------- */
+.dumbbell { display: grid; gap: .9rem; padding: .4rem 0 .2rem; }
+.dumbbell .db-values { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; column-gap: 1.2rem; }
+.dumbbell .db-values strong { display: block; font: 600 clamp(2.2rem, 3.6vw, 3rem)/1 Georgia, "Times New Roman", serif; font-variant-numeric: tabular-nums; }
+.dumbbell .db-values span { display: block; margin-top: .3rem; color: #87928b; font-size: .72rem; font-weight: 800; letter-spacing: .14em; }
+.dumbbell .db-to { text-align: right; }
+.dumbbell .db-values > div:first-child strong { color: color-mix(in srgb, var(--hero-accent, #2b6a3d) 45%, #fff); }
+.dumbbell .db-values .db-to strong { color: color-mix(in srgb, var(--hero-accent, #2b6a3d) 60%, #1c2a21); }
+.dumbbell .db-delta { display: grid; justify-items: center; gap: .35rem; padding-bottom: .5rem; }
+.dumbbell .db-delta b { color: #56635b; font-size: .8rem; font-weight: 700; letter-spacing: .02em; text-align: center; }
+.dumbbell .db-delta i { display: block; width: 100%; height: 1px; background: #c8d1ca; position: relative; }
+.dumbbell .db-delta i::after { content: ""; position: absolute; right: 0; top: -3px; width: 7px; height: 7px; border-top: 1px solid #c8d1ca; border-right: 1px solid #c8d1ca; transform: rotate(45deg); }
+.dumbbell .db-track { position: relative; height: 18px; margin: .4rem .5rem 0; }
+.dumbbell .db-track::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: #e4e9e5; }
+.dumbbell .db-span { position: absolute; top: 7px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--hero-accent, #2b6a3d) 40%, #fff); }
+.dumbbell .db-dot { position: absolute; top: 1px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; box-sizing: border-box; }
+.dumbbell .db-dot-a { background: #fff; border: 3px solid color-mix(in srgb, var(--hero-accent, #2b6a3d) 45%, #fff); }
+.dumbbell .db-dot-b { background: color-mix(in srgb, var(--hero-accent, #2b6a3d) 60%, #1c2a21); border: 3px solid color-mix(in srgb, var(--hero-accent, #2b6a3d) 60%, #1c2a21); }
+.dumbbell .db-ticks { position: relative; height: 1.2rem; margin: 0 .5rem; }
+.dumbbell .db-ticks span { position: absolute; transform: translateX(-50%); color: #87928b; font-size: .72rem; font-variant-numeric: tabular-nums; }
+.dumbbell .db-ticks span:first-child { transform: none; }
+html[lang="pt"] body.tema-sobria #main .single-value-chart::before { content: "Indicador de contexto" !important; }
+html[lang="en"] body.tema-sobria #main .single-value-chart::before { content: "Context indicator" !important; }
+html body.tema-sobria:not(#c1):not(#c2):not(#c3) #main .chart-title { display: flex !important; justify-content: space-between; align-items: baseline; gap: 1rem; }
+html body.tema-sobria:not(#c1):not(#c2):not(#c3) #main .chart-title > b { color: var(--c-ténue) !important; font-size: .78rem; font-weight: 700; white-space: nowrap; }

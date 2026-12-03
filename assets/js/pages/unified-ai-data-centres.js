@@ -1,5 +1,17 @@
 (function () {
     "use strict";
+    /* Estilo comum dos gráficos de linha: letra do site, grelha discreta, anos na horizontal e sem pontos (aparecem ao passar o cursor). */
+    if (window.Chart) {
+        Chart.defaults.font.family = '"Source Sans Pro", sans-serif';
+        Chart.defaults.font.size = 12;
+        Chart.defaults.color = "#56635b";
+        Chart.defaults.scale.grid.color = "#eef1ee";
+        Chart.defaults.scale.border.display = false;
+        Chart.defaults.scale.ticks.maxRotation = 0;
+        Chart.defaults.scale.ticks.autoSkipPadding = 16;
+        Chart.defaults.elements.point.radius = 0;
+        Chart.defaults.elements.point.hoverRadius = 4;
+    }
     var en = !!window.BioCultureI18n?.isEnglish,
         $ = function (x) {
             return document.getElementById(x);

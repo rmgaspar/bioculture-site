@@ -1,5 +1,17 @@
 (function () {
     "use strict";
+    /* Estilo comum dos gráficos de linha: letra do site, grelha discreta, anos na horizontal e sem pontos (aparecem ao passar o cursor). */
+    if (window.Chart) {
+        Chart.defaults.font.family = '"Source Sans Pro", sans-serif';
+        Chart.defaults.font.size = 12;
+        Chart.defaults.color = "#56635b";
+        Chart.defaults.scale.grid.color = "#eef1ee";
+        Chart.defaults.scale.border.display = false;
+        Chart.defaults.scale.ticks.maxRotation = 0;
+        Chart.defaults.scale.ticks.autoSkipPadding = 16;
+        Chart.defaults.elements.point.radius = 0;
+        Chart.defaults.elements.point.hoverRadius = 4;
+    }
     var D = "/data/",
         EI =
             '<svg aria-hidden="true" class="empty-state-icon" focusable="false" viewBox="0 0 64 64"><circle cx="26" cy="27" r="17"></circle><path d="M9 27h34M26 10c5 5 7 10.6 7 17s-2 12-7 17-7-10.6-7-17 2-12 7-17z"></path><path d="M45 29c7.2 0 13 5.6 13 12.5C58 50 45 60 45 60s-13-10-13-18.5C32 34.6 37.8 29 45 29z"></path><circle cx="45" cy="40.5" r="4.2"></circle></svg>',

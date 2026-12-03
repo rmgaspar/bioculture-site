@@ -1,5 +1,17 @@
 (function () {
     "use strict";
+    /* Estilo comum dos gráficos de linha: letra do site, grelha discreta, anos na horizontal e sem pontos (aparecem ao passar o cursor). */
+    if (window.Chart) {
+        Chart.defaults.font.family = '"Source Sans Pro", sans-serif';
+        Chart.defaults.font.size = 12;
+        Chart.defaults.color = "#56635b";
+        Chart.defaults.scale.grid.color = "#eef1ee";
+        Chart.defaults.scale.border.display = false;
+        Chart.defaults.scale.ticks.maxRotation = 0;
+        Chart.defaults.scale.ticks.autoSkipPadding = 16;
+        Chart.defaults.elements.point.radius = 0;
+        Chart.defaults.elements.point.hoverRadius = 4;
+    }
     var D = "/data/",
         EI =
             '<svg aria-hidden="true" class="empty-state-icon" focusable="false" viewBox="0 0 64 64"><circle cx="26" cy="27" r="17"></circle><path d="M9 27h34M26 10c5 5 7 10.6 7 17s-2 12-7 17-7-10.6-7-17 2-12 7-17z"></path><path d="M45 29c7.2 0 13 5.6 13 12.5C58 50 45 60 45 60s-13-10-13-18.5C32 34.6 37.8 29 45 29z"></path><circle cx="45" cy="40.5" r="4.2"></circle></svg>',
@@ -115,43 +127,32 @@
                     "a degradação reduz produtividade, carbono, infiltração e biodiversidade. Desertificação é uma forma de degradação em zonas secas, não um sinónimo para todos os solos.",
                     "degradation reduces productivity, carbon, infiltration and biodiversity. Desertification is land degradation in drylands, not a synonym for every soil process.",
                 );
-            window.BioCulturaSeries.label(
-                $("soil-degradation-chart"),
-                world.map(function (x) {
-                    return x.year;
-                }),
-            );
-            new Chart($("soil-degradation-chart"), {
-                type: "bar",
-                data: {
-                    labels: world.map(function (x) {
-                        return x.year;
-                    }),
-                    datasets: [
-                        {
-                            data: world.map(function (x) {
-                                return x.value;
-                            }),
-                            backgroundColor: ["#b89b72", "#826747"],
-                        },
-                    ],
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: {
-                                callback: function (v) {
-                                    return v + "%";
-                                },
-                            },
-                        },
+            // Dois períodos oficiais: não há série contínua, por isso em vez de duas barras compara-se o ponto de partida com o de chegada.
+            (function () {
+                var host = $("soil-degradation-chart").parentElement,
+                    a = world[0],
+                    b = world[world.length - 1],
+                    max = Math.ceil(Math.max(a.value, b.value) / 5) * 5 + 5,
+                    pct = function (v) {
+                        return (v / max) * 100;
                     },
-                },
-            });
+                    f1 = function (v) {
+                        return new Intl.NumberFormat(en ? "en-GB" : "pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v);
+                    },
+                    d = Math.round(b.value * 10) / 10 - Math.round(a.value * 10) / 10,
+                    ticks = "";
+                for (var t = 0; t <= max; t += 5) ticks += '<span style="left:' + pct(t) + '%">' + t + "%</span>";
+                host.classList.remove("chart-wrap");
+                host.innerHTML =
+                    '<div class="dumbbell" role="img" aria-label="' +
+                    tr("Proporção de terra degradada: ", "Share of degraded land: ") + a.year + " " + f1(a.value) + "%, " + b.year + " " + f1(b.value) + '%">' +
+                    '<div class="db-values"><div><strong>' + f1(a.value) + "%</strong><span>" + a.year + "</span></div>" +
+                    '<div class="db-delta"><b>' + (d >= 0 ? "+" : "−") + f1(Math.abs(d)) + " " + tr("pontos percentuais", "percentage points") + "</b><i></i></div>" +
+                    '<div class="db-to"><strong>' + f1(b.value) + "%</strong><span>" + b.year + "</span></div></div>" +
+                    '<div class="db-track"><i class="db-span" style="left:' + pct(Math.min(a.value, b.value)) + "%;width:" + pct(Math.abs(d)) + '%"></i>' +
+                    '<b class="db-dot db-dot-a" style="left:' + pct(a.value) + '%"></b><b class="db-dot db-dot-b" style="left:' + pct(b.value) + '%"></b></div>' +
+                    '<div class="db-ticks">' + ticks + "</div></div>";
+            })();
             $("soil-restoration-context").innerHTML =
                 '<strong class="summary-value">1,5</strong><p>' +
                 tr("mil milhões de hectares", "billion hectares") +
