@@ -32,6 +32,7 @@ Uma página nova: acrescenta a(s) classe(s) ao `<body>` e liga as folhas corresp
 - **Estilos inline:** barras e cores postas por JavaScript (`style="background:#…"`) só se anulam com `!important`.
 - **Versões escritas à mão:** `?v=` das folhas e scripts muda em **todos** os HTML (e em scripts que as carregam). O runtime `biocultura-i18n-runtime.js` e 13 scripts de página têm versões escritas no código; o servidor local ignora `?v=`, por isso o erro só se vê no site publicado. Depois de publicar, comparar o ficheiro no ar com o local (`cmp`) e esperar ~130 s pela cache.
 - **Textos novos:** frases novas no HTML precisam de entrada em `assets/lang/auto/en.json` (e subir a versão do dicionário no runtime).
+- **Ligações das barras fixas em inglês:** o `biocultura-sticky-nav.js` retira o « ↓» do fim do texto das ligações. O dicionário tem de ter também a chave **sem a seta** (ex.: «Dos dados à vinha»), senão a ligação fica em português. Testar o inglês com `?lang=en` no endereço (só o cookie não chega: parte do código da página lê o parâmetro).
 - **`-webkit-text-fill-color`:** o site força branco em botões ativos; repor com `currentColor`.
 
 ## Como medir
