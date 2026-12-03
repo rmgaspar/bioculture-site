@@ -269,7 +269,7 @@
                         : ""
                 }${
                     valid(esp.sintese)
-                        ? `<p class="summary">${esc(esp.sintese)}</p>`
+                        ? `<p class="summary">${esc(english() && esp.sintese_en ? esp.sintese_en : esp.sintese)}</p>`
                         : ""
                 }<div class="facts"><div class="fact"><small>Estatuto</small><b>${
                     esc(valid(esp.estatuto) ? esp.estatuto : "—")

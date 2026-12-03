@@ -17,6 +17,21 @@ export function bucket(id) {
 }
 
 const master = JSON.parse(readFileSync('data/especies_master.json', 'utf8'));
+// Síntese em inglês: cada frase portuguesa tem a sua tradução em data/especies-frases-en.json (feita à mão ou por
+// modelo, para as frases formulaicas) ou já está nos dicionários gerais. Quando todas as frases de uma síntese têm
+// tradução, o registo ganha `sintese_en`, e as páginas usam-na em inglês sem carregar dicionários de milhares de frases.
+const phrasesEn = JSON.parse(readFileSync('data/especies-frases-en.json', 'utf8'));
+const dictEn = {
+  ...JSON.parse(readFileSync('assets/lang/auto/en.json', 'utf8')),
+  ...JSON.parse(readFileSync('assets/lang/display/en.json', 'utf8')),
+};
+const splitSentences = (text) => String(text).trim().split(/(?<=\.)\s+(?=[A-ZÀ-Ý])/);
+for (const record of Object.values(master)) {
+  const text = String(record.sintese || '').trim();
+  if (!text || text === '-') continue;
+  const parts = splitSentences(text).map(part => phrasesEn[part.trim()] ?? dictEn[part.trim()]);
+  if (parts.every(part => typeof part === 'string' && part)) record.sintese_en = parts.join(' ');
+}
 const slimFields = ['nome', 'nome_cientifico', 'grupo', 'imagem', 'iucn_global', 'estatuto', 'invasora'];
 const index = {};
 const buckets = Array.from({ length: BUCKETS }, () => ({}));
@@ -47,7 +62,7 @@ for (const [id, x] of Object.entries(master)) {
   const rawEnglish = englishHint.test(sintese) && !ptAccent.test(sintese);
   if (!rawEnglish) portuguese.push(id);
   // In English a record qualifies when its text is already English or every sentence has a translation.
-  if (rawEnglish || sentences(sintese).every(sentence => translated.has(sentence.trim()))) english.push(id);
+  if (rawEnglish || x.sintese_en) english.push(id);
 }
 writeFileSync('data/especies-encontro.json', JSON.stringify({ pt: portuguese, en: english }));
 
