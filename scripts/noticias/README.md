@@ -89,3 +89,17 @@ de detalhe; o histórico não é apagado.
 - A página da notícia mostra «Continuar no bioCulture»: páginas de leitura e de ação ligadas ao tema (`BioCultureNews.relatedPages` e `related()` no runtime). Para ligar um tema a novas páginas, edita `relatedPages`.
 - Notícias de clima sem tema próprio recebem ações de **adaptação** (calor, seca, fogo, cheias, El Niño: cobrir o solo, agrofloresta, captar chuva) ou de **redução de emissões** (fotovoltaico, compostagem, energia consciente), escolhidas em `BioCultureNews.climateKind()` pelas palavras do título; as listas estão em `climateActions`.
 
+
+## Campos editoriais opcionais (página de detalhe)
+
+Além de `titulo`, `resumo_biocultura`, `corpo` e `importa`, cada língua (`pt`, `en`) aceita:
+
+- `lide`: frase de abertura, em letra maior, por baixo do título;
+- `pontos`: lista curta («Em resumo») com os factos principais.
+
+E a notícia aceita, à raiz:
+
+- `serie`: `{id, nome: {pt, en}, parte, total}`. As notícias com o mesmo `id` ficam ligadas entre si («Nesta série») e mostram «Parte I de III» por cima do título;
+- `evento`: `{data (AAAA-MM-DD), hora, formato: {pt, en}, organizador, gravacao}`, para o cartão «A sessão» ao lado do texto.
+
+Escreve-se sempre por palavras próprias, com a fonte original indicada no fim do `corpo`.

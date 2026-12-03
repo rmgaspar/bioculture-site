@@ -116,6 +116,59 @@
                         tipoEl.textContent = tipoLabel;
                         tipoEl.hidden = !tipoLabel;
 
+                        // ---- Edição: lide, pontos-chave, ficha da sessão e série ----
+                        (function editorial() {
+                            const eng = lang === "en";
+                            const safeE = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+                            const lide = content.lide || "";
+                            const lideEl = document.getElementById("lide");
+                            if (lide) { lideEl.textContent = lide; lideEl.hidden = false; }
+                            const pontos = Array.isArray(content.pontos) ? content.pontos : [];
+                            if (pontos.length) {
+                                document.getElementById("pontos-titulo").textContent = eng ? "In brief" : "Em resumo";
+                                document.getElementById("pontos-lista").innerHTML = pontos.map((x) => `<li>${safeE(x)}</li>`).join("");
+                                document.getElementById("pontos").hidden = false;
+                            }
+                            const fmtData = (iso) => { try { return new Date(iso + "T12:00:00").toLocaleDateString(eng ? "en-GB" : "pt-PT", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return iso; } };
+                            const ev = n.evento;
+                            if (ev) {
+                                document.getElementById("evento-titulo").textContent = eng ? "The session" : "A sessão";
+                                const rows = [
+                                    [eng ? "Date" : "Data", fmtData(ev.data)],
+                                    [eng ? "Time" : "Hora", ev.hora],
+                                    [eng ? "Format" : "Formato", ev.formato && (ev.formato[eng ? "en" : "pt"] || ev.formato.pt)],
+                                    [eng ? "Organiser" : "Organização", ev.organizador],
+                                ].filter((r) => r[1]);
+                                document.getElementById("evento-dados").innerHTML = rows.map((r) => `<div><dt>${safeE(r[0])}</dt><dd>${safeE(r[1])}</dd></div>`).join("");
+                                const links = [];
+                                if (ev.gravacao) links.push(`<a href="${safeE(ev.gravacao)}" target="_blank" rel="noopener noreferrer">${eng ? "Recording and slides" : "Gravação e apresentações"} ↗</a>`);
+                                document.getElementById("evento-links").innerHTML = links.join("");
+                                document.getElementById("evento-card").hidden = false;
+                            }
+                            const sr = n.serie;
+                            if (sr && sr.id) {
+                                const irmaos = noticias.filter((x) => x.serie && x.serie.id === sr.id).sort((a, b) => a.serie.parte - b.serie.parte);
+                                const rom = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+                                const tag = document.getElementById("serie-tag");
+                                tag.textContent = (eng ? "Series · Part " : "Série · Parte ") + (rom[sr.parte] || sr.parte) + (eng ? " of " : " de ") + (sr.total || irmaos.length);
+                                tag.hidden = false;
+                                if (irmaos.length > 1) {
+                                    document.getElementById("news-serie-titulo").textContent = eng ? "In this series" : "Nesta série";
+                                    document.getElementById("news-serie-nome").textContent = (sr.nome && (sr.nome[eng ? "en" : "pt"] || sr.nome.pt)) || "";
+                                    document.getElementById("news-serie-lista").innerHTML = irmaos.map((x) => {
+                                        const c = (window.BioCultureI18n?.content(x)) || x[lang] || x.pt;
+                                        const atual = x.id === n.id;
+                                        const t0 = String(c.titulo || "").replace(/^[^:]+:\s*/, ""), t = t0.charAt(0).toUpperCase() + t0.slice(1);
+                                        const when = x.evento ? fmtData(x.evento.data) : (window.BioCultureI18n?.date(x.data) || x.data || "");
+                                        const lab = (eng ? "Part " : "Parte ") + (rom[x.serie.parte] || x.serie.parte);
+                                        const inner = `<span class="serie-parte">${safeE(lab)}</span><span class="serie-titulo">${safeE(t)}</span><span class="serie-data">${safeE(atual ? (eng ? "You are reading this" : "Está a ler esta") : when)}</span>`;
+                                        return `<li${atual ? ' class="atual" aria-current="page"' : ""}>${atual ? inner : `<a href="/observatorio/noticia-detalhe?id=${encodeURIComponent(x.id)}">${inner}</a>`}</li>`;
+                                    }).join("");
+                                    document.getElementById("news-serie").hidden = false;
+                                }
+                            }
+                        })();
+
                         // «Continuar no bioCulture»: leitura do tema e passos práticos ligados a esta notícia.
                         const english = lang === "en";
                         const links = window.BioCultureNews?.related(n) || [];
