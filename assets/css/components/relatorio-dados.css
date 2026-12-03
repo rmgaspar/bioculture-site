@@ -14,8 +14,8 @@
     --bar-dim: #b9cbbd;
     --s1: #4f7ba8; --s2: #c4875c; --s3: #5f9a7f; --s4: #cfa84e;
     --s5: #c88aa4; --s6: #78995a; --s7: #7d74ae; --s8: #bf6e6a;
-    --pos: #4f7ba8;
-    --neg: #bf6e6a;
+    --pos: #b9573d;
+    --neg: #6f9db3;
     --hl: #c4875c;
     --f-display: Georgia, "Times New Roman", serif;
     --f-body: "Source Sans Pro", sans-serif; /* a mesma declaração das restantes páginas */
@@ -265,3 +265,19 @@
 .agri-report .hb.pt .b { outline: 2px solid var(--ink); outline-offset: 1px; }
 
 .agri-report .tscroll.full { max-height: none; }
+
+/* Cor das barras: valor face a uma referência (--a: acima, --b: abaixo, de 0 a 1). Abaixo: azul claro; na referência: neutro; acima: terracota intensa. */
+.agri-report { --c-neutro: #d9dbd2; --c-abaixo: #6f9db3; --c-acima: #b9573d; }
+.agri-report .hb .b, .agri-report .mb:not(.pos):not(.neg), .agri-report .hb.pt .b {
+    background: color-mix(in srgb, var(--c-acima) calc(var(--a, 0) * 100%), color-mix(in srgb, var(--c-abaixo) calc(var(--b, 0) * 100%), var(--c-neutro)));
+}
+.agri-report .hb.dim .b { opacity: .55; }
+.agri-report .hb.pt .b { outline: 0; box-shadow: 0 0 0 1.5px rgba(28, 42, 33, .6); }
+.agri-report .mr.hl .mb { box-shadow: 0 0 0 1.2px rgba(28, 42, 33, .5); }
+.agri-report .eref { display: flex; align-items: center; gap: .6rem; margin-top: .7rem; color: var(--muted, #6b766f); font-size: .74rem; }
+.agri-report .eref i { flex: 0 0 2.6rem; height: 6px; border-radius: 3px; }
+.agri-report .eref i:nth-of-type(1) { background: linear-gradient(90deg, var(--c-abaixo), var(--c-neutro)); }
+.agri-report .eref i:nth-of-type(2) { background: linear-gradient(90deg, var(--c-neutro), var(--c-acima)); }
+.agri-report .findings::before { grid-column: 1 / -1; color: var(--muted, #6b766f); font-size: .8rem; line-height: 1.5; }
+html[lang="pt"] .agri-report .findings::before { content: "Nas barras, a cor compara cada valor com uma referência (o mundo, quando existe; senão a mediana): azul-claro abaixo, terracota acima, tanto mais intensa quanto maior a distância."; }
+html[lang="en"] .agri-report .findings::before { content: "In the bars, colour compares each value with a reference (the world, when there is one; otherwise the median): light blue below, terracotta above, stronger the further away."; }

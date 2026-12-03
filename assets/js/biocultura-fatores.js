@@ -121,7 +121,7 @@
             { l: tr("Alta", "High"), v: desC.alta, t: fmt(desC.alta, 1) + "%", c: "#c4693b" },
             { l: tr("Moderada", "Moderate"), v: desC.moderada, t: fmt(desC.moderada, 1) + "%", c: "#d9a441" },
             { l: tr("Ligeira", "Slight"), v: desC.ligeira, t: fmt(desC.ligeira, 1) + "%", c: "#9fb287" }
-          ], { max: 50, unit: "%", table: [tr("Classe", "Class"), "%"] })
+          ], { max: 50, unit: "%", categorias: true, table: [tr("Classe", "Class"), "%"] })
         }, {
           t: tr("Terra degradada (% da área)", "Degraded land (% of area)"),
           d: tr("Valores declarados por cada país à UNCCD; comparar com cautela entre países.", "Values reported by each country to UNCCD; compare with caution between countries."),

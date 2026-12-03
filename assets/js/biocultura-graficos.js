@@ -11,7 +11,7 @@
   const SER = ["--s1", "--s2", "--s3", "--s4", "--s5", "--s6", "--s7", "--s8"];
   const root = () => document.querySelector(".agri-report") || document.documentElement;
   /* Fora de um .agri-report (cartões noutras páginas) os tokens não existem: valores por defeito iguais aos do CSS. */
-  const TOKENS = { "--s1": "#4f7ba8", "--s2": "#c4875c", "--s3": "#5f9a7f", "--s4": "#cfa84e", "--s5": "#c88aa4", "--s6": "#78995a", "--s7": "#7d74ae", "--s8": "#bf6e6a", "--bar": "#4f7a5e", "--bar-dim": "#b9cbbd", "--ink": "#1c2a22", "--muted": "#626f67", "--surface": "#fcfcfb", "--pos": "#4f7ba8", "--neg": "#bf6e6a" };
+  const TOKENS = { "--s1": "#4f7ba8", "--s2": "#c4875c", "--s3": "#5f9a7f", "--s4": "#cfa84e", "--s5": "#c88aa4", "--s6": "#78995a", "--s7": "#7d74ae", "--s8": "#bf6e6a", "--bar": "#4f7a5e", "--bar-dim": "#b9cbbd", "--ink": "#1c2a22", "--muted": "#626f67", "--surface": "#fcfcfb", "--pos": "#b9573d", "--neg": "#6f9db3" };
   const css = (v) => getComputedStyle(root()).getPropertyValue(v).trim() || TOKENS[v] || "";
 
   /* dica flutuante */
@@ -34,12 +34,31 @@
       "</tr></thead><tbody>" + rows.map((r) => "<tr>" + r.map((c) => `<td>${c}</td>`).join("") + "</tr>").join("") + "</tbody></table></div>";
   }
 
+
+  /* Cor das barras = valor face a uma referência: quanto mais acima, mais intensa e quente; quanto mais abaixo, mais clara e fria.
+     Referência: a indicada (o.ref), a linha «Mundo» se existir, o zero se há negativos, senão a mediana dos valores apresentados. */
+  const REF_MUNDO = /^(mundo|world)(\b|$)/i;
+  function escalaRef(vals, labels, o) {
+    const v = vals.map((x) => (x == null || Number.isNaN(+x) ? NaN : +x)), ok = v.filter(Number.isFinite);
+    let ref, nome;
+    const iw = labels.findIndex((l) => REF_MUNDO.test(String(l)));
+    if (o && o.ref != null) { ref = o.ref; nome = (o.refNome) || tr("valor de referência", "reference value"); }
+    else if (iw >= 0 && Number.isFinite(v[iw])) { ref = v[iw]; nome = tr("média mundial", "world average"); }
+    else if (ok.some((x) => x < 0)) { ref = 0; nome = tr("zero", "zero"); }
+    else { const s = [...ok].sort((a, b) => a - b), n = s.length; ref = n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : 0; nome = tr("mediana dos valores apresentados", "median of the values shown"); }
+    const dev = Math.max(...ok.map((x) => Math.abs(x - ref)), 1e-9);
+    return { ref, dev, nome };
+  }
+  const tomBarra = (x, E) => { const d = (x - E.ref) / E.dev, t = Math.pow(Math.min(1, Math.abs(d)), 0.8).toFixed(3); return d >= 0 ? `--a:${t};--b:0` : `--a:0;--b:${t}`; };
+
   /* barras horizontais: rows = [{l, v, c?, hl?, dim?, tip?, t?}] */
   function hbars(el, rows, o = {}) {
     const max = o.max || Math.max(...rows.map((r) => r.v || 0), 1e-9);
     const f = o.f || ((v) => fmt(v, 1));
+    const E = escalaRef(rows.map((r) => r.v), rows.map((r) => r.l), o);
     el.className = "chart hbars";
-    el.innerHTML = rows.map((r, i) => `<div class="hb${r.hl ? " pt" : ""}${r.dim ? " dim" : ""}" data-i="${i}"><span class="l" title="${esc(r.l)}">${esc(r.l)}</span><span class="tr">${o.ref != null ? `<span class="mref" style="left:${Math.min(100, o.ref / max * 100)}%"></span>` : ""}<span class="b" style="width:${Math.min(100, (r.v || 0) / max * 100)}%${r.c ? `;background:${r.c}` : ""}"></span></span><span class="v">${r.t || f(r.v)}</span></div>`).join("");
+    el.innerHTML = rows.map((r, i) => `<div class="hb${r.hl ? " pt" : ""}${r.dim ? " dim" : ""}" data-i="${i}"><span class="l" title="${esc(r.l)}">${esc(r.l)}</span><span class="tr">${o.ref != null ? `<span class="mref" style="left:${Math.min(100, o.ref / max * 100)}%"></span>` : ""}<span class="b" style="width:${Math.min(100, (r.v || 0) / max * 100)}%;${o.categorias && r.c ? "background:" + r.c : tomBarra(r.v || 0, E)}"></span></span><span class="v">${r.t || f(r.v)}</span></div>`).join("") +
+      (rows.length >= 3 && !o.categorias ? `<div class="eref"><span>${tr("abaixo", "below")}</span><i></i><span>${tr("referência", "reference")}: ${esc(E.nome)}${Number.isFinite(E.ref) ? " (" + f(E.ref) + ")" : ""}</span><i></i><span>${tr("acima", "above")}</span></div>` : "");
     el.querySelectorAll(".hb").forEach((n) => {
       const r = rows[+n.dataset.i];
       n.addEventListener("mousemove", (e) => showTip(e, `<div class="h">${esc(r.l)}</div>` + (r.tip || `<div class="r"><span>${o.unit || ""}</span><b>${r.t || f(r.v)}</b></div>`)));
@@ -114,7 +133,8 @@
   /* mini-gráfico das conclusões: rows = [{l, v, t, hl?, c?}] */
   const miniBars = (rows, o = {}) => {
     const max = o.max || Math.max(...rows.map((r) => Math.abs(r.v)), 1e-9);
-    return `<div class="mini">${rows.map((r, i) => `<div class="mr${r.hl ? " hl" : ""}"><span class="ml">${esc(r.l)}</span><span class="mt">${o.ref != null ? `<span class="mref" style="left:${o.ref / max * 100}%"></span>` : ""}<span class="mb" style="width:${Math.min(100, Math.abs(r.v) / max * 100)}%;background:${r.c || css(SER[i % SER.length])}"></span></span><span class="mv">${r.t}</span></div>`).join("")}</div>`;
+    const E = escalaRef(rows.map((r) => r.v), rows.map((r) => r.l), o);
+    return `<div class="mini" title="${esc(tr("Cor: valor face a ", "Colour: value against ") + E.nome)}">${rows.map((r, i) => `<div class="mr${r.hl ? " hl" : ""}"><span class="ml">${esc(r.l)}</span><span class="mt">${o.ref != null ? `<span class="mref" style="left:${o.ref / max * 100}%"></span>` : ""}<span class="mb" style="width:${Math.min(100, Math.abs(r.v) / max * 100)}%;${tomBarra(r.v, E)}"></span></span><span class="mv">${r.t}</span></div>`).join("")}</div>`;
   };
   const miniStack = (parts) => `<div class="mini"><div class="mstack">${parts.map((p) => `<span style="width:${p.v}%;background:${p.c}" title="${esc(p.l)}: ${fmt(p.v)}%"></span>`).join("")}</div><div class="mlegend">${parts.map((p) => `<span><i style="background:${p.c}"></i>${esc(p.l)} ${fmt(p.v)}%</span>`).join("")}</div></div>`;
 

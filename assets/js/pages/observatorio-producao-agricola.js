@@ -106,11 +106,29 @@ function tableView(el, head, rows){
     rows.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('') + '</tbody></table></div>';
 }
 
+
+/* Cor das barras = valor face a uma referência (mais acima: mais intensa e quente; mais abaixo: mais clara e fria). */
+const REF_MUNDO = /^(mundo|world)(\b|$)/i;
+function escalaRef(vals, labels, o) {
+  const v = vals.map((x) => (x == null || Number.isNaN(+x) ? NaN : +x)), ok = v.filter(Number.isFinite);
+  let ref, nome;
+  const iw = labels.findIndex((l) => REF_MUNDO.test(String(l)));
+  if (o && o.ref != null) { ref = o.ref; nome = o.refNome || tr('valor de referência', 'reference value'); }
+  else if (iw >= 0 && Number.isFinite(v[iw])) { ref = v[iw]; nome = tr('média mundial', 'world average'); }
+  else if (ok.some((x) => x < 0)) { ref = 0; nome = tr('zero', 'zero'); }
+  else { const s = [...ok].sort((a, b) => a - b), n = s.length; ref = n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : 0; nome = tr('mediana dos valores apresentados', 'median of the values shown'); }
+  const dev = Math.max(...ok.map((x) => Math.abs(x - ref)), 1e-9);
+  return { ref, dev, nome };
+}
+const tomBarra = (x, E) => { const d = (x - E.ref) / E.dev, t = Math.pow(Math.min(1, Math.abs(d)), 0.8).toFixed(3); return d >= 0 ? `--a:${t};--b:0` : `--a:0;--b:${t}`; };
+
 /* horizontal bars */
 function hbars(el, rows, o={}){
   const max = o.max || Math.max(...rows.map(r=>r.v||0));
+  const E = escalaRef(rows.map(r=>r.v), rows.map(r=>r.l), o);
   el.className = 'chart hbars';
-  el.innerHTML = rows.map((r,i)=>`<div class="hb${r.hl?' pt':''}${r.dim?' dim':''}" data-i="${i}"><span class="l" title="${r.l}">${r.l}</span><span class="tr"><span class="b" style="width:${(r.v||0)/max*100}%${r.c?`;background:${r.c}`:''}"></span></span><span class="v">${o.f? o.f(r.v): fmt(r.v,1)}</span></div>`).join('');
+  el.innerHTML = rows.map((r,i)=>`<div class="hb${r.hl?' pt':''}${r.dim?' dim':''}" data-i="${i}"><span class="l" title="${r.l}">${r.l}</span><span class="tr"><span class="b" style="width:${(r.v||0)/max*100}%;${tomBarra(r.v||0,E)}"></span></span><span class="v">${o.f? o.f(r.v): fmt(r.v,1)}</span></div>`).join('') +
+    (rows.length>=3 ? `<div class="eref"><span>${tr('abaixo','below')}</span><i></i><span>${tr('referência','reference')}: ${E.nome}${Number.isFinite(E.ref)?' ('+(o.f? o.f(E.ref): fmt(E.ref,1))+')':''}</span><i></i><span>${tr('acima','above')}</span></div>` : '');
   el.querySelectorAll('.hb').forEach(n=>{
     const r = rows[+n.dataset.i];
     n.addEventListener('mousemove', e=>showTip(e, `<div class="h">${r.l}</div>` + (r.tip || `<div class="r"><span>${o.unit||''}</span><b>${o.f?o.f(r.v):fmt(r.v,1)}</b></div>`)));
@@ -243,8 +261,8 @@ const F = EN ? [
 /* Mini-gráfico de cada conclusão: os números que a sustentam, lidos dos mesmos dados. */
 const miniBars = (rows, o={}) => {
   const max = o.max || Math.max(...rows.map(r=>Math.abs(r.v)));
-  /* Cada barra com a sua cor da paleta (ordem fixa), para os valores se distinguirem de relance. */
-  return `<div class="mini">${rows.map((r,i)=>`<div class="mr${r.hl?' hl':''}"><span class="ml">${r.l}</span><span class="mt">${o.ref!=null?`<span class="mref" style="left:${o.ref/max*100}%"></span>`:''}<span class="mb" style="width:${Math.min(100,Math.abs(r.v)/max*100)}%;background:${r.c || css(SER[i % SER.length])}"></span></span><span class="mv">${r.t}</span></div>`).join('')}</div>`;
+  const E = escalaRef(rows.map(r=>r.v), rows.map(r=>r.l), o);
+  return `<div class="mini" title="${tr('Cor: valor face a ','Colour: value against ')+E.nome}">${rows.map((r,i)=>`<div class="mr${r.hl?' hl':''}"><span class="ml">${r.l}</span><span class="mt">${o.ref!=null?`<span class="mref" style="left:${o.ref/max*100}%"></span>`:''}<span class="mb" style="width:${Math.min(100,Math.abs(r.v)/max*100)}%;${tomBarra(r.v,E)}"></span></span><span class="mv">${r.t}</span></div>`).join('')}</div>`;
 };
 const miniDiv = (rows) => {
   const max = Math.max(...rows.map(r=>Math.abs(r.v)));

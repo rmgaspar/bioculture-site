@@ -990,7 +990,7 @@
             fullLoading = Promise.all([
                 read(`/assets/lang/auto/${lang}.json?v=157`),
                 read(`/assets/lang/${lang}.json?v=27`),
-                read(`/assets/lang/display/${lang}.json?v=38`),
+                read(`/assets/lang/display/${lang}.json?v=40`),
             ]).then(([auto, structured, display]) => {
                 dictionary = auto;
                 structuredDictionary = structured;

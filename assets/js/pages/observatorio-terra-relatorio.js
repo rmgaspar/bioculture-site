@@ -55,6 +55,7 @@
       let key = keys[0], dir = o.dir || "top";
       const sel = host.querySelector("select"), c = host.querySelector(".chart");
       if (o.dir === "bottom") { host.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === "bottom")); }
+      const REFV = { pm25: [5, tr("valor-guia da OMS", "WHO guideline value")], stress_hidrico: [100, tr("captação igual aos recursos renováveis (100%)", "withdrawals equal to renewable resources (100%)")], area_protegida_terra: [30, tr("meta de 30% até 2030", "30% target by 2030")], area_protegida_mar: [30, tr("meta de 30% até 2030", "30% target by 2030")] };
       const draw = () => {
         const rows = rowsOf(key).sort((a, b) => (dir === "top" ? b.v - a.v : a.v - b.v));
         const N = o.n || 12, list = rows.slice(0, N), ptI = rows.findIndex((r) => r.c === "PRT");
@@ -62,9 +63,10 @@
         const out = list.map((r) => ({ l: nm(r.c), tl: nm(r.c) + " (" + r.y + ")", v: r.v, hl: r.c === "PRT", y: r.y }));
         if (ptI >= N) out.push({ l: nm("PRT") + " " + (ptI + 1) + ".º", tl: nm("PRT") + " " + (ptI + 1) + ".º (" + rows[ptI].y + ")", v: rows[ptI].v, hl: true, y: rows[ptI].y });
         const cap = key === "stress_hidrico" ? 150 : null;
+        const wl0 = last(key, "WLD"), wld = wl0 && wl0.v != null ? wl0.v : null;
         const col = css(dir === "top" ? "--bar" : "--s2");
         out.forEach((r) => { r.c = r.hl ? css("--s2") : col; r.t = fv(key, r.v); r.tip = `<div class="r"><span>${esc(META[key].n)}</span><b>${r.t}</b></div>` + yearTip(r.y); });
-        hbars(c, out, { max: cap || Math.max(...out.map((r) => r.v)), f: (v) => fv(key, v), unit: META[key].n, ref: key === "stress_hidrico" ? 100 : null, table: [tr("País (último ano)", "Country (latest year)"), tr("Valor", "Value")] });
+        hbars(c, out, { max: cap || Math.max(...out.map((r) => r.v)), f: (v) => fv(key, v), unit: META[key].n, ...(REFV[key] ? { ref: REFV[key][0], refNome: REFV[key][1] } : (wld != null ? { ref: wld, refNome: tr("média mundial", "world average") } : {})), table: [tr("País (último ano)", "Country (latest year)"), tr("Valor", "Value")] });
         host.querySelector(".rknote").textContent = tr(`${rows.length} Estados com dados dos últimos 5 anos. `, `${rows.length} states with data from the last 5 years. `) + (ptI >= 0 ? tr(`Portugal está em ${ptI + 1}.º lugar, do mais alto para o mais baixo.`, `Portugal ranks ${ptI + 1}th, from highest to lowest.`) : "") + (cap ? tr(" Barras cortadas em 150%; o valor está à direita.", " Bars are cut at 150%; the value is shown on the right.") : "");
         host.querySelector(".src span").textContent = tr("Fonte: ", "Source: ") + IND[key].fonte;
       };
