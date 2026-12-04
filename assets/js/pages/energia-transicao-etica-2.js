@@ -140,6 +140,8 @@
                     today = new Date(new Date().toISOString().slice(0, 10) + "T12:00:00"),
                     days = (v) => Math.round((new Date(v + "T12:00:00") - today) / 864e5),
                     byEnd = (dir) => (a, b) => dir * String(a.fim || "").localeCompare(String(b.fim || "")),
+                    // Uma consulta pode fechar antes do fim previsto (desistência do promotor): `encerrada_em` é a data real.
+                    closedEarly = (c.encerradas || []).forEach((x) => { if (x.encerrada_em) { x.fim_previsto = x.fim; x.fim = x.encerrada_em; } }),
                     current = [...(c.abertas || []).slice().sort(byEnd(1)), ...(c.em_analise || []).slice().sort(byEnd(-1)), ...(c.encerradas || [])],
                     recent = current.filter((x) => !x.alerta_qualidade);
                 // Sinais de atenção: factos observáveis, sem pontuação nem juízo sobre o projeto.
@@ -503,7 +505,7 @@
                         ),
                     );
                     try { GEO = await fetch("/data/participa-geo.json").then((r) => (r.ok ? r.json() : null)); } catch (_) { GEO = null; }
-                    try { MAPA = await fetch("/data/consultas-mapa.json?v=4").then((r) => (r.ok ? r.json() : null)); } catch (_) { MAPA = null; }
+                    try { MAPA = await fetch("/data/consultas-mapa.json?v=5").then((r) => (r.ok ? r.json() : null)); } catch (_) { MAPA = null; }
                     renderStats(d);
                     renderConsults(d);
                     renderLocal(d);
