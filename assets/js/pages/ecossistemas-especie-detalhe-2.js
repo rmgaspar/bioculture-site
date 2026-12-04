@@ -342,7 +342,7 @@
                 const invasive = match(invasives);
                 if (invasive) return { ...base, ...invasive, nome: invasive.nome_comum || invasive.nome,
                     grupo: "Flora Invasora", estatuto: "Invasora", invasora: true,
-                    sintese: invasive.descricao || invasive.impacto, sintese_en: undefined };
+                    sintese: invasive.descricao || invasive.impacto, sintese_en: invasive.descricao_en };
                 const fauna = match(faunas);
                 if (fauna) return { ...base, ...fauna, nome: fauna.nome_comum || fauna.nome,
                     grupo: "Fauna Invasora", estatuto: "Invasora", invasora: true,
