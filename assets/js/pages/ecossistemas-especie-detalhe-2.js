@@ -338,15 +338,15 @@
                     (base?.nome_cientifico ? rows.find((x) => x.nome_cientifico === base.nome_cientifico) : null);
                 const pest = match(pests);
                 if (pest) return { ...base, ...pest, nome: pest.nome_comum || pest.nome,
-                    grupo: "Sanidade Vegetal", estatuto: "Praga / Doença", sintese: pest.descricao || pest.sintomas };
+                    grupo: "Sanidade Vegetal", estatuto: "Praga / Doença", sintese: pest.descricao || pest.sintomas, sintese_en: undefined };
                 const invasive = match(invasives);
                 if (invasive) return { ...base, ...invasive, nome: invasive.nome_comum || invasive.nome,
                     grupo: "Flora Invasora", estatuto: "Invasora", invasora: true,
-                    sintese: invasive.descricao || invasive.impacto };
+                    sintese: invasive.descricao || invasive.impacto, sintese_en: undefined };
                 const fauna = match(faunas);
                 if (fauna) return { ...base, ...fauna, nome: fauna.nome_comum || fauna.nome,
                     grupo: "Fauna Invasora", estatuto: "Invasora", invasora: true,
-                    sintese: fauna.descricao || fauna.impacto };
+                    sintese: fauna.descricao || fauna.impacto, sintese_en: undefined };
                 return base;
             }
             const semIndexar = () => { if (document.querySelector('meta[name="robots"]')) return; const m = document.createElement("meta"); m.name = "robots"; m.content = "noindex"; document.head.appendChild(m); };

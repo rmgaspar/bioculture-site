@@ -27,6 +27,8 @@ Auditoria de 2026-12-03 às sínteses de `data/especies_master.json` (5103 com t
 
 ## B. Nota de controlo no lugar da descrição
 
+**Corrigido em 2026-12-04:** 15 fichas com descrição própria na base de espécies; a nota de controlo passou para o campo «combate» (e a de impacto para «ameaças»). Aranhiço-vermelho e Escolitídeo dos pinheiros já tinham uma descrição boa e ficam como estavam. Nota: as páginas das invasoras e das pragas usam os ficheiros próprios (`flora_invasora.json`, `pragas.json`), por isso o texto visível lá continua a ser o desses ficheiros; a descrição nova serve o catálogo e o «Encontro do dia».
+
 | Ficha | Nome científico | Texto atual |
 |---|---|---|
 | [Acácia-de-folhas-estreitas](https://www.bioculture.pt/ecossistemas/especie-detalhe.html?id=acacia-de-folhas-estreitas) | Acacia retinodes | Espécie invasora que compete com a flora nativa, alterando a composição do solo e o regime hídrico local.… |
