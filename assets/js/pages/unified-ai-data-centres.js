@@ -42,8 +42,8 @@
             "Data-centre electricity demand is growing much faster than the rest of global demand. The projection is not destiny: it depends on efficiency, adoption, grids and public decisions.",
         "A carregar dados…": "Loading data…",
         "Como ler:": "How to read:",
-        "2024 é uma estimativa; 2030 é o cenário-base da IEA, não uma medição.":
-            "2024 is an estimate; 2030 is the IEA base case, not a measurement.",
+        "2025 é uma estimativa; 2030 é o cenário-base da IEA, não uma medição.":
+            "2025 is an estimate; 2030 is the IEA base case, not a measurement.",
         Eletricidade: "Electricity",
         "Do consumo atual à projeção": "From current consumption to projection",
         "Valores mundiais para todos os centros de dados; não representam apenas IA.":
@@ -87,11 +87,9 @@
                 g = o.global_metrics;
             $("ai-metrics").innerHTML = [
                 [
-                    tr("Consumo estimado · 2024", "Estimated consumption · 2024"),
-                    fmt(g.electricity_2024_twh, 0) + " TWh",
-                    fmt(g.electricity_2024_global_share_pct, 1) +
-                        "% " +
-                        tr("da eletricidade mundial", "of global electricity"),
+                    tr("Consumo estimado · ", "Estimated consumption · ") + g.latest_year,
+                    fmt(g.electricity_latest_twh, 0) + " TWh",
+                    fmt(g.latest_global_share_pct, 1) + "% " + tr("da eletricidade mundial", "of global electricity"),
                 ],
                 [
                     tr("Cenário-base · 2030", "Base case · 2030"),
@@ -99,9 +97,14 @@
                     tr("projeção IEA", "IEA projection"),
                 ],
                 [
-                    tr("Crescimento anual", "Annual growth"),
-                    fmt(g.annual_growth_2024_2030_pct, 0) + "%",
-                    "2024–2030",
+                    tr("Crescimento em ", "Growth in ") + g.latest_year,
+                    "+" + fmt(g.growth_latest_year_pct, 0) + "%",
+                    tr("centros focados em IA: +", "AI-focused centres: +") + fmt(g.ai_focused_growth_latest_year_pct, 0) + "%",
+                ],
+                [
+                    tr("Água consumida · ", "Water consumed · ") + g.water_reference_year,
+                    fmt(g.water_consumption_bn_litres / 1000, 2) + " km³",
+                    fmt(g.water_consumption_bn_litres, 0) + tr(" mil milhões de litros (IEA); 2030: ", " billion litres (IEA); 2030: ") + fmt(g.water_2030_bn_litres / 1000, 1) + " km³",
                 ],
                 [
                     tr("Casos nacionais com detalhe", "National detailed cases"),
@@ -131,47 +134,40 @@
                     "mais eletricidade implica também mais capacidade de rede, refrigeração e equipamento; a água, o solo e os ecossistemas continuam muito menos transparentes.",
                     "more electricity also means more grid capacity, cooling and equipment; water, land and ecosystems remain far less transparent.",
                 );
-            var observed = o.electricity_series.filter(function (x) {
-                    return x.kind !== "projection";
-                }),
-                projected = o.electricity_series.filter(function (x) {
-                    return x.year >= 2024;
+            var pts = function (keep) {
+                return o.electricity_series.filter(keep).map(function (x) {
+                    return { x: x.year, y: x.twh };
                 });
+            };
             new Chart($("electricity-chart"), {
                 type: "line",
                 data: {
-                    labels: o.electricity_series.map(function (x) {
-                        return x.year;
-                    }),
                     datasets: [
                         {
-                            label: tr("Estimado/histórico", "Estimated/historical"),
-                            data: o.electricity_series.map(function (x) {
-                                return x.kind === "projection" ? null : x.twh;
-                            }),
+                            label: tr("Estimativa", "Estimate"),
+                            data: pts(function (x) { return x.kind !== "projection"; }),
                             borderColor: "#536f82",
                             backgroundColor: "#536f8218",
                             fill: true,
-                            tension: 0.2,
                         },
                         {
                             label: tr("Projeção IEA", "IEA projection"),
-                            data: o.electricity_series.map(function (x) {
-                                return x.year >= 2024 ? x.twh : null;
-                            }),
+                            data: pts(function (x) { return x.year >= g.latest_year; }),
                             borderColor: "#a66e54",
                             borderDash: [7, 5],
-                            tension: 0.2,
                         },
                     ],
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: { legend: { labels: { boxWidth: 10 } } },
+                    plugins: {
+                        legend: { labels: { boxWidth: 10 } },
+                        tooltip: { callbacks: { title: function (i) { return String(i[0].parsed.x); }, label: function (i) { return i.dataset.label + ": " + fmt(i.parsed.y, 0) + " TWh"; } } },
+                    },
                     scales: {
-                        x: { grid: { display: false } },
-                        y: { title: { display: true, text: "TWh" } },
+                        x: { type: "linear", min: 2023, max: 2030, grid: { display: false }, ticks: { stepSize: 1, callback: function (v) { return String(v); } } },
+                        y: { beginAtZero: true, title: { display: true, text: "TWh" } },
                     },
                 },
             });
@@ -248,7 +244,25 @@
                 .join("");
             $("report-grid").innerHTML = [
                 [
-                    "IEA",
+                    "IEA · 2026",
+                    tr("Questões-chave sobre energia e IA", "Key questions on energy and AI"),
+                    tr(
+                        "Números de 2025 e cenários até 2030 para eletricidade, capacidade instalada e redes.",
+                        "2025 figures and scenarios to 2030 for electricity, installed capacity and grids.",
+                    ),
+                    "https://www.iea.org/reports/key-questions-on-energy-and-ai",
+                ],
+                [
+                    "UNU-INWEH · 2026",
+                    tr("Carbono, água e solo da IA", "AI’s carbon, water and land footprints"),
+                    tr(
+                        "Projeta para 2030 uma pegada hídrica de 9,3 biliões de litros associada à eletricidade. É uma medida diferente do consumo estimado pela IEA: não se comparam nem se somam.",
+                        "Projects a 2030 water footprint of 9.3 trillion litres linked to electricity. It is a different measure from the IEA’s estimated consumption: they cannot be compared or added.",
+                    ),
+                    "https://unu.edu/inweh/news/environmental-cost-of-AIs-Enrgy-use-carbon-water-and-land-footprints",
+                ],
+                [
+                    "IEA · 2025",
                     tr("Energia e IA", "Energy and AI"),
                     tr(
                         "Cenários globais para procura elétrica, servidores acelerados, redes e emissões.",
@@ -260,8 +274,8 @@
                     "UE",
                     tr("Relato por centro de dados", "Data-centre reporting"),
                     tr(
-                        "O regime europeu procura tornar comparáveis energia, água, calor residual e eficiência.",
-                        "The European framework seeks comparable energy, water, waste heat and efficiency reporting.",
+                        "O regime europeu procura tornar comparáveis energia, água, calor residual e eficiência. Em setembro de 2026, a Comissão adotou um rótulo de A a G para centros a partir de 500 kW.",
+                        "The European framework seeks comparable energy, water, waste heat and efficiency reporting. In September 2026 the Commission adopted an A-to-G label for centres of 500 kW and above.",
                     ),
                     "https://energy.ec.europa.eu/topics/energy-efficiency/energy-efficiency-targets-directive-and-rules/energy-efficiency-directive/energy-performance-data-centres_en",
                 ],

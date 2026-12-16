@@ -580,18 +580,18 @@
     const DIGI = DG && DP && DC ? {
       consumo: {
         id: "consumo", c: COR.alimento, nome: tr("Eletricidade", "Electricity"),
-        v: fmt(gm.electricity_2024_twh, 0) + " TWh", k: tr("consumo estimado dos centros de dados em 2024, " + fmt(gm.electricity_2024_global_share_pct, 1) + "% da eletricidade mundial", "estimated data-centre consumption in 2024, " + fmt(gm.electricity_2024_global_share_pct, 1) + "% of world electricity"),
+        v: fmt(gm.electricity_latest_twh, 0) + " TWh", k: tr("consumo estimado dos centros de dados em " + gm.latest_year + ", " + fmt(gm.latest_global_share_pct, 1) + "% da eletricidade mundial", "estimated data-centre consumption in " + gm.latest_year + ", " + fmt(gm.latest_global_share_pct, 1) + "% of world electricity"),
         titulo: tr("Quanta eletricidade pedem os centros de dados", "How much electricity data centres ask for"),
         fig: [{
           t: tr("Centros de dados: eletricidade por ano", "Data centres: electricity per year"),
           d: tr("TWh por ano. A linha tracejada é uma projeção (cenário-base da IEA), não consumo observado.", "TWh per year. The dashed line is a projection (IEA base case), not observed consumption."),
-          src: "IEA, Energy and AI",
-          draw: (el) => line(el, { x: seriesY, series: [{ n: tr("Histórico e estimativa", "Historical and estimate"), c: css("--s3"), v: DG.electricity_series.map((x) => (x.kind === "projection" ? null : x.twh)), w: 2.4 }, { n: tr("Projeção (cenário-base)", "Projection (base case)"), c: css("--s2"), dash: true, v: DG.electricity_series.map((x) => (x.kind === "projection" || x.year === 2024 ? x.twh : null)), w: 2.4 }], zero: true, yf: (v) => fmt(v, 0), tf: (se, i) => fmt(se.v[i], 0) + " TWh", points: true, aria: tr("Eletricidade dos centros de dados", "Data-centre electricity"), table: true })
+          src: "IEA, Key Questions on Energy and AI (2026)",
+          draw: (el) => line(el, { x: seriesY, series: [{ n: tr("Histórico e estimativa", "Historical and estimate"), c: css("--s3"), v: DG.electricity_series.map((x) => (x.kind === "projection" ? null : x.twh)), w: 2.4 }, { n: tr("Projeção (cenário-base)", "Projection (base case)"), c: css("--s2"), dash: true, v: DG.electricity_series.map((x) => (x.kind === "projection" || x.year === gm.latest_year ? x.twh : null)), w: 2.4 }], zero: true, yf: (v) => fmt(v, 0), tf: (se, i) => fmt(se.v[i], 0) + " TWh", points: true, aria: tr("Eletricidade dos centros de dados", "Data-centre electricity"), table: true })
         }],
         factos: [
-          tr(`<b>Os centros de dados consumiram cerca de ${fmt(gm.electricity_2024_twh, 0)} TWh em 2024</b>, ${fmt(gm.electricity_2024_global_share_pct, 1)}% da eletricidade mundial (estimativa da IEA).`, `<b>Data centres consumed about ${fmt(gm.electricity_2024_twh, 0)} TWh in 2024</b>, ${fmt(gm.electricity_2024_global_share_pct, 1)}% of world electricity (IEA estimate).`),
-          tr(`<b>O cenário-base da IEA aponta para ${fmt(gm.electricity_2030_twh_base_case, 0)} TWh em 2030</b>, ${fmt(gm.annual_growth_2024_2030_pct, 0)}% ao ano. É uma projeção, não consumo observado nem destino inevitável.`, `<b>The IEA base case points to ${fmt(gm.electricity_2030_twh_base_case, 0)} TWh in 2030</b>, ${fmt(gm.annual_growth_2024_2030_pct, 0)}% a year. It is a projection, neither observed consumption nor an inevitable outcome.`),
-          tr(`<b>Entre ${DG.electricity_series[0].year} e 2024 o consumo passou de ${fmt(DG.electricity_series[0].twh, 0)} para ${fmt(gm.electricity_2024_twh, 0)} TWh</b>, ×${fmt(gm.electricity_2024_twh / DG.electricity_series[0].twh, 1)}.`, `<b>Between ${DG.electricity_series[0].year} and 2024 consumption went from ${fmt(DG.electricity_series[0].twh, 0)} to ${fmt(gm.electricity_2024_twh, 0)} TWh</b>, ×${fmt(gm.electricity_2024_twh / DG.electricity_series[0].twh, 1)}.`),
+          tr(`<b>Os centros de dados consumiram cerca de ${fmt(gm.electricity_latest_twh, 0)} TWh em ${gm.latest_year}</b>, ${fmt(gm.latest_global_share_pct, 1)}% da eletricidade mundial (estimativa da IEA).`, `<b>Data centres consumed about ${fmt(gm.electricity_latest_twh, 0)} TWh in ${gm.latest_year}</b>, ${fmt(gm.latest_global_share_pct, 1)}% of world electricity (IEA estimate).`),
+          tr(`<b>O cenário-base da IEA aponta para ${fmt(gm.electricity_2030_twh_base_case, 0)} TWh em 2030</b>, quase o dobro de ${gm.latest_year}. É uma projeção, não consumo observado nem destino inevitável.`, `<b>The IEA base case points to ${fmt(gm.electricity_2030_twh_base_case, 0)} TWh in 2030</b>, almost double ${gm.latest_year}. It is a projection, neither observed consumption nor an inevitable outcome.`),
+          tr(`<b>Só em ${gm.latest_year} o consumo cresceu ${fmt(gm.growth_latest_year_pct, 0)}%</b>; nos centros focados em IA, ${fmt(gm.ai_focused_growth_latest_year_pct, 0)}%.`, `<b>In ${gm.latest_year} alone consumption grew ${fmt(gm.growth_latest_year_pct, 0)}%</b>; in AI-focused centres, ${fmt(gm.ai_focused_growth_latest_year_pct, 0)}%.`),
           tr(`<b>Calor rejeitado:</b> ${dsy("heat").body_pt}`, `<b>Rejected heat:</b> ${dsy("heat").body_en}`)
         ],
         praticas: [
@@ -604,16 +604,21 @@
       },
       agua: {
         id: "dig-agua", c: COR.agua, nome: tr("Água", "Water"),
-        v: tr("sem padrão", "no standard"), k: tr("global para medir a água dos centros de dados", "worldwide to measure data-centre water"),
-        titulo: tr("A água dos centros de dados ainda não se compara", "Data-centre water cannot yet be compared"),
+        v: fmt(gm.water_consumption_bn_litres / 1000, 2) + " km³", k: tr("de água consumida por ano pelos centros de dados (" + fmt(gm.water_consumption_bn_litres, 0) + " mil milhões de litros, estimativa da IEA)", "of water consumed each year by data centres (" + fmt(gm.water_consumption_bn_litres, 0) + " billion litres, IEA estimate)"),
+        titulo: tr("Quanta água: há estimativas, mas não um padrão", "How much water: there are estimates, but no standard"),
         fig: [{
+          t: tr("Centros de dados: água consumida", "Data centres: water consumed"),
+          d: tr("Mil milhões de litros por ano. 2030 é uma projeção. Inclui a água da eletricidade, do arrefecimento e dos chips.", "Billion litres a year. 2030 is a projection. Includes water for electricity, cooling and chips."),
+          src: "IEA, Energy and AI (2025)",
+          html: miniBars([{ l: String(gm.water_reference_year), v: gm.water_consumption_bn_litres, t: fmt(gm.water_consumption_bn_litres, 0), c: css("--s1") }, { l: tr("2030 (projeção)", "2030 (projection)"), v: gm.water_2030_bn_litres, t: fmt(gm.water_2030_bn_litres, 0), c: css("--s2"), hl: true }])
+        }, {
           t: tr("Stress hídrico", "Water stress"),
           d: tr("Percentagem dos recursos de água doce renováveis que é captada (ano mais recente). Acima de 25% já há stress.", "Share of renewable freshwater resources that is withdrawn (latest year). Above 25% there is already stress."),
           src: "FAO AQUASTAT, ODS 6.4.2",
           html: miniBars([{ l: nm("WLD") + " " + ws.y, v: ws.v, t: fmt(ws.v, 1) + "%", c: css("--s1") }, { l: nm("PRT") + " " + wsP.y, v: wsP.v, t: fmt(wsP.v, 1) + "%", c: css("--s2"), hl: true }, { l: tr("Limite «sem stress»", "“No stress” limit"), v: 25, t: "25%", c: css("--s3") }], { max: 100 })
         }],
         factos: [
-          tr(`<b>Sem padrão global:</b> ${dpr("water").detail_pt}`, `<b>No global standard:</b> ${dpr("water").detail_en}`),
+          tr(`<b>${fmt(gm.water_consumption_bn_litres, 0)} mil milhões de litros:</b> ${dpr("water").detail_pt}`, `<b>${fmt(gm.water_consumption_bn_litres, 0)} billion litres:</b> ${dpr("water").detail_en}`),
           tr(`<b>${dsy("water").title_pt}:</b> ${dsy("water").body_pt}`, `<b>${dsy("water").title_en}:</b> ${dsy("water").body_en}`),
           tr(`<b>Em Portugal, o campus de Sines declara arrefecimento primário com água do mar e WUE 0</b>; os volumes de captação e descarga marinha não estão na página pública do operador.`, `<b>In Portugal, the Sines campus declares primary cooling with seawater and WUE 0</b>; seawater intake and discharge volumes are not on the operator’s public page.`),
           tr(`<b>O stress hídrico de Portugal é ${fmt(wsP.v, 1)}%</b> (${wsP.y}); a média nacional esconde regiões e estações mais secas.`, `<b>Portugal’s water stress is ${fmt(wsP.v, 1)}%</b> (${wsP.y}); the national average hides drier regions and seasons.`)
@@ -636,7 +641,7 @@
           draw: (el) => hbars(el, capRows.map((c) => ({ l: c.nome.replace(/^.*— /, "") + " · " + c.concelho + " (" + c.status.split(/[ ;/]/)[0].toLowerCase() + ")", v: c.capacidade_ti_mw, t: fmt(c.capacidade_ti_mw, 1) + " MW", c: /^Operacional/.test(c.status) ? css("--s3") : /construção/.test(c.status) ? css("--s4") : css("--s5") })), { unit: "MW", table: [tr("Campus", "Campus"), "MW"] })
         }],
         factos: [
-          tr(`<b>O bioCulture documenta ${DC.length} instalações em ${concelhos} concelhos</b> (Sines, Vila Franca de Xira, Oeiras, Loures e Covilhã).`, `<b>bioCulture documents ${DC.length} facilities in ${concelhos} municipalities</b> (Sines, Vila Franca de Xira, Oeiras, Loures and Covilhã).`),
+          tr(`<b>O bioCulture documenta ${DC.length} instalações em ${concelhos} concelhos</b> (Sines, Vila Franca de Xira, Oeiras, Loures, Covilhã e Abrantes).`, `<b>bioCulture documents ${DC.length} facilities in ${concelhos} municipalities</b> (Sines, Vila Franca de Xira, Oeiras, Loures, Covilhã and Abrantes).`),
           tr(`<b>Sines tem ${fmt(sines.capacidade_ti_mw, 1)} MW de TI em operação e prevê ${fmt(sines.capacidade_futura_campus_mw, 0)} MW no campus.</b> O consumo elétrico anual efetivo não está publicado.`, `<b>Sines has ${fmt(sines.capacidade_ti_mw, 1)} MW of IT in operation and plans ${fmt(sines.capacidade_futura_campus_mw, 0)} MW on the campus.</b> Actual annual electricity consumption is not published.`),
           tr(`<b>Solo e ecossistemas:</b> ${dpr("land").detail_pt}`, `<b>Land and ecosystems:</b> ${dpr("land").detail_en}`),
           tr(`<b>Em Sines, o EIA das fases seguintes identifica a ZEC Costa Sudoeste dentro de parte da área de estudo</b>; impactos concretos dependem da AIA e da monitorização.`, `<b>In Sines, the EIA for the following phases identifies the Costa Sudoeste SAC within part of the study area</b>; concrete impacts depend on the EIA conditions and monitoring.`)
