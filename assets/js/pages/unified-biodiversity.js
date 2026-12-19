@@ -103,8 +103,8 @@
                 ],
                 [
                     tr("Espécies avaliadas", "Species assessed"),
-                    tr("mais de 175 900", "over 175,900"),
-                    "IUCN · 2026",
+                    tr("180 090", "180,090"),
+                    tr("50 633 ameaçadas · IUCN, dez. 2026", "50,633 threatened · IUCN, Dec 2026"),
                 ],
             ]
                 .map(function (x) {
@@ -172,8 +172,8 @@
                 },
             });
             $("biodiversity-assessments-context").innerHTML =
-                '<strong class="summary-value">175 900+</strong><p>' +
-                tr("avaliações globais de espécies", "global species assessments") +
+                '<strong class="summary-value">' + tr("180 090", "180,090") + '</strong><p>' +
+                tr("espécies avaliadas; 50 633 ameaçadas (dezembro de 2026)", "species assessed; 50,633 threatened (December 2026)") +
                 "</p>";
             var q = $("country-select");
             q.innerHTML = '<option value="">' + tr("Escolher…", "Choose…") + "</option>";
@@ -252,12 +252,39 @@
                 ],
                 [
                     "CBD",
-                    tr("Recuperar até 2030", "Recover by 2030"),
+                    tr("Fora do caminho para 2030", "Off track for 2030"),
                     tr(
-                        "O Quadro Global de Biodiversidade liga conservação, restauração, uso sustentável e redução das pressões.",
-                        "The Global Biodiversity Framework connects conservation, restoration, sustainable use and pressure reduction.",
+                        "Na COP17 (Erevan, outubro de 2026), o primeiro balanço global concluiu que o mundo não vai cumprir as 23 metas de 2030 sem acelerar. Os países aprovaram um plano de prioridades, o Caminho de Erevan.",
+                        "At COP17 (Yerevan, October 2026) the first global review found the world is off track for the 23 targets for 2030. Countries adopted a set of priorities, the Yerevan Pathway.",
                     ),
-                    "https://www.cbd.int/gbf",
+                    "https://www.cbd.int/article/cop-17-closes",
+                ],
+                [
+                    "UICN",
+                    tr("Recifes: a primeira avaliação global", "Reefs: the first global assessment"),
+                    tr(
+                        "Em 127 ecorregiões, 96% dos recifes de coral de águas pouco profundas ficam classificados como Criticamente em Perigo de colapso até 2075.",
+                        "Across 127 ecoregions, 96% of shallow-water coral reefs are rated Critically Endangered, at risk of collapse by 2075.",
+                    ),
+                    "https://iucn.org/press-release/202610/virtually-all-coral-reef-ecosystems-face-high-risk-collapse-50-years-iucn-red",
+                ],
+                [
+                    "CMS · ONU",
+                    tr("Rotas migratórias em declínio", "Migration routes in decline"),
+                    tr(
+                        "Em 2026, 49% das populações de espécies migratórias abrangidas pela convenção estavam em declínio, mais cinco pontos do que em 2024.",
+                        "In 2026, 49% of migratory species populations covered by the convention were declining, five points more than in 2024.",
+                    ),
+                    "https://www.cms.int/news/new-report-decline-populations-migratory-species-animals-covered-un-treaty-worsens",
+                ],
+                [
+                    "RAMSAR",
+                    tr("Zonas húmidas: 22% perdidas", "Wetlands: 22% lost"),
+                    tr(
+                        "Desde 1970 perderam-se cerca de 411 milhões de hectares, e um quarto do que resta está em mau estado ecológico.",
+                        "Some 411 million hectares have been lost since 1970, and a quarter of what remains is in poor ecological condition.",
+                    ),
+                    "https://global-wetland-outlook.ramsar.org/",
                 ],
             ]
                 .map(function (x) {

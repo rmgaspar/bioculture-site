@@ -63,6 +63,7 @@ VIDA = [
   foto=foto("vida-biodiversidade", "Halictus_bee_on_flower-2.jpg", "Alvesgaspar", "CC BY 2.5", ("Uma abelha numa flor.", "A bee on a flower."), None, "Abelha pousada no centro de uma flor laranja", "A bee resting at the centre of an orange flower"),
   rows=[("/ecossistemas/biodiversidade.html", "Biodiversidade", "Das espécies aos habitats, do mundo a Portugal e às ilhas.", "folha"),
         ("/ecossistemas/biodiversidade.html#panorama-global", "Índice da Lista Vermelha", "A série de 1993 a 2025 do risco de extinção global (ODS 15.5.1).", "grafico"),
+        ("/ecossistemas/biodiversidade.html#em-risco", "Em risco e a recuperar", "Espécies e ecossistemas em alerta, e o que está a resultar, com as fontes.", "alerta"),
         ("/ecossistemas/biodiversidade.html#catalogo", "Catálogo de espécies", "Pesquisa pelo nome comum ou científico, por grupo ou por estado.", "livro"),
         ("/ecossistemas/biodiversidade.html#aplicacao-pratica", "Cuidar sem desequilibrar", "Técnicas que reforçam habitat e soluções biológicas, quando a intervenção é mesmo necessária.", "ferramenta")]),
 ]
@@ -158,6 +159,7 @@ EN_ROWS = {  # PT -> EN das linhas (títulos e descrições)
  "Técnicas de solo e cobertura":"Soil and cover techniques","O catálogo, uma técnica de cada vez.":"The catalogue, one technique at a time.",
  "Biodiversidade":"Biodiversity","Das espécies aos habitats, do mundo a Portugal e às ilhas.":"From species to habitats, from the world to Portugal and the islands.",
  "Índice da Lista Vermelha":"Red List Index","A série de 1993 a 2025 do risco de extinção global (ODS 15.5.1).":"The 1993–2025 series of global extinction risk (SDG 15.5.1).",
+ "Em risco e a recuperar":"At risk and recovering","Espécies e ecossistemas em alerta, e o que está a resultar, com as fontes.":"Species and ecosystems on alert, and what is working, with sources.",
  "Catálogo de espécies":"Species catalogue","Pesquisa pelo nome comum ou científico, por grupo ou por estado.":"Search by common or scientific name, by group or by status.",
  "Cuidar sem desequilibrar":"Caring without unbalancing","Técnicas que reforçam habitat e soluções biológicas, quando a intervenção é mesmo necessária.":"Techniques that strengthen habitat and biological solutions, when intervention is really needed.",
  "Renováveis e território":"Renewables and territory","Parques solares e eólicos: o que ocupam, o que cruzam e o que muda.":"Solar and wind farms: what they take up, what they cross and what changes.",
