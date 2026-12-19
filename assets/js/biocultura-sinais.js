@@ -11,7 +11,13 @@
     "Agência Europeia do Ambiente": "European Environment Agency", "Convenção das Espécies Migradoras (ONU)": "Convention on Migratory Species (UN)", "Convenção sobre as Zonas Húmidas": "Convention on Wetlands" };
   const fonte = (n) => (EN ? FONTES_EN[n] || n : n);
 
+  const foto = (f) => f ? `<figure class="sinal-foto" data-no-signature>
+    <img src="${esc(f.src)}" alt="" width="${esc(f.w)}" height="${esc(f.h)}" loading="lazy" decoding="async">
+    <figcaption>${esc(L(f, "alt"))} ${tr("Foto", "Photo")}: ${esc(f.autor)} · ${f.licenca_url ? `<a href="${esc(f.licenca_url)}" target="_blank" rel="noopener noreferrer">${esc(f.licenca)}</a>` : esc(f.licenca)} · <a href="${esc(f.pagina)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption>
+  </figure>` : "";
+
   const card = (s, rotulo) => `<article class="sinal">
+    ${foto(s.foto)}
     <small>${esc(L(s, "etiqueta"))}</small>
     <strong class="sinal-num">${esc(L(s, "num"))}</strong>
     <h3>${esc(L(s, "titulo"))}</h3>
