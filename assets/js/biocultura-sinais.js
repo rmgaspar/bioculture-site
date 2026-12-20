@@ -11,19 +11,23 @@
     "Agência Europeia do Ambiente": "European Environment Agency", "Convenção das Espécies Migradoras (ONU)": "Convention on Migratory Species (UN)", "Convenção sobre as Zonas Húmidas": "Convention on Wetlands" };
   const fonte = (n) => (EN ? FONTES_EN[n] || n : n);
 
-  const foto = (f) => f ? `<figure class="sinal-foto" data-no-signature>
-    <img src="${esc(f.src)}" alt="" width="${esc(f.w)}" height="${esc(f.h)}" loading="lazy" decoding="async">
-    <figcaption>${esc(L(f, "alt"))} ${tr("Foto", "Photo")}: ${esc(f.autor)} · ${f.licenca_url ? `<a href="${esc(f.licenca_url)}" target="_blank" rel="noopener noreferrer">${esc(f.licenca)}</a>` : esc(f.licenca)} · <a href="${esc(f.pagina)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption>
+  const foto = (f) => f ? `<figure class="sinal-foto" data-no-signature${f.foco ? ` style="--foco:${esc(f.foco)}"` : ""}>
+    <img src="${esc(f.src)}" alt="${esc(L(f, "alt"))}" width="${esc(f.w)}" height="${esc(f.h)}" loading="lazy" decoding="async">
+    ${L(f, "local") ? `<figcaption>${esc(L(f, "local"))}</figcaption>` : ""}
   </figure>` : "";
+  const credito = (f) => f ? `<p><span>${tr("Foto", "Photo")}</span><em>${esc(f.autor)} · ${f.licenca_url ? `<a href="${esc(f.licenca_url)}" target="_blank" rel="noopener noreferrer">${esc(f.licenca)}</a>` : esc(f.licenca)} · <a href="${esc(f.pagina)}" target="_blank" rel="noopener noreferrer" title="Wikimedia Commons">Commons</a></em></p>` : "";
 
   const card = (s, rotulo) => `<article class="sinal">
     ${foto(s.foto)}
     <small>${esc(L(s, "etiqueta"))}</small>
     <strong class="sinal-num">${esc(L(s, "num"))}</strong>
     <h3>${esc(L(s, "titulo"))}</h3>
-    <p>${esc(L(s, "texto"))}</p>
-    <p class="sinal-falta"><b>${esc(rotulo)}</b> ${esc(L(s, "falta"))}</p>
-    <p class="sinal-fontes">${tr("Fonte", "Source")}: ${s.fontes.map((f) => `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(fonte(f.n))}</a>`).join(" · ")}</p>
+    <p class="sinal-texto">${esc(L(s, "texto"))}</p>
+    <div class="sinal-falta"><b>${esc(String(rotulo).replace(/:\s*$/, ""))}</b><p>${esc(L(s, "falta"))}</p></div>
+    <footer class="sinal-meta">
+        <p><span>${tr("Fonte", "Source")}</span><em>${s.fontes.map((f) => `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(fonte(f.n))}</a>`).join(" · ")}</em></p>
+        ${credito(s.foto)}
+      </footer>
   </article>`;
 
   fetch("/data/sinais-positivos.json", { cache: "no-cache" })
@@ -42,7 +46,8 @@
         box.innerHTML = `<header class="sinais-head">
             <span class="sinais-eyebrow">${esc(olho)}</span>
             <h2>${esc(titulo)}</h2>
-            <p>${esc(intro)} ${tr("Situação a ", "Status at ")}${esc(date)}.</p>
+            <p>${esc(intro)}</p>
+            <time class="sinais-data" datetime="${esc(d.atualizado)}">${tr("Situação a ", "Status at ")}${esc(date)}</time>
           </header>
           <div class="sinais-grelha" data-n="${list.length}">${list.map((s) => card(s, rotulo)).join("")}</div>`;
       });
