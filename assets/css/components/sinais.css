@@ -17,8 +17,18 @@
 .sinais-wrap .sinais-grelha[data-n="1"] { grid-template-columns: minmax(0, 640px); --foto-h: 250px; }
 .sinais-wrap .sinais-grelha[data-n="2"] { --foto-h: 240px; }
 .sinais-wrap .sinais-grelha[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); --foto-h: 250px; }
+/* Cinco cartões: três em cima e dois, mais largos, em baixo. */
+.sinais-wrap .sinais-grelha[data-n="5"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.sinais-wrap .sinais-grelha[data-n="5"] .sinal { grid-column: span 2; }
+.sinais-wrap .sinais-grelha[data-n="5"] .sinal:nth-child(n+4) { grid-column: span 3; }
+@media (max-width: 900px) {
+  .sinais-wrap .sinais-grelha[data-n="5"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sinais-wrap .sinais-grelha[data-n="5"] .sinal, .sinais-wrap .sinais-grelha[data-n="5"] .sinal:nth-child(n+4) { grid-column: span 1; }
+  .sinais-wrap .sinais-grelha[data-n="5"] .sinal:last-child { grid-column: 1 / -1; }
+}
 @media (max-width: 700px) {
-  .sinais-wrap .sinais-grelha[data-n="4"] { grid-template-columns: minmax(0, 1fr); }
+  .sinais-wrap .sinais-grelha[data-n="4"], .sinais-wrap .sinais-grelha[data-n="5"] { grid-template-columns: minmax(0, 1fr); }
+  .sinais-wrap .sinais-grelha[data-n="5"] .sinal:last-child { grid-column: auto; }
   .sinais-wrap .sinais-grelha { --foto-h: 210px; }
 }
 
