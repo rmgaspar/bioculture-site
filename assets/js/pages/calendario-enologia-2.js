@@ -107,13 +107,7 @@
                     String(c.maturacao || "").toLowerCase().includes("precoce") ? "precoce" : "tardia"
                 }`;
 
-                const img = isBranco
-                    ? "/images/videira-branca.jpg"
-                    : "/images/videira-tinta.jpg";
-
-                return `<span class="vine-vignette ${cls}" aria-hidden="true">
-                    <img src="${img}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
-                </span>`;
+                return `<span class="vine-vignette ${cls}" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path class="vv-stem" d="M16.5 10.5V6"/><path class="vv-leaf" d="M16.5 7.2c1-2.8 3.9-4 6.8-3.3-.3 2.9-2.9 5-6.8 3.3Z"/><circle cx="11" cy="15" r="3.1"/><circle cx="17.5" cy="15" r="3.1"/><circle cx="24" cy="15" r="3.1"/><circle cx="14.2" cy="21" r="3.1"/><circle cx="20.8" cy="21" r="3.1"/><circle cx="17.5" cy="27" r="3.1"/></svg></span>`;
             }
 
             function grapeCard(c) {
