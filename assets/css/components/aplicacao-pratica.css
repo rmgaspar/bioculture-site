@@ -1,0 +1,27 @@
+/* «Aplicação prática»: cartões descritivos para as páginas de tema (Água, Ar, Solo, Biodiversidade).
+   Cada cartão diz o que a ligação mostra. A cor de destaque segue o tema da página. */
+body { --proj-acc: #3f7a52; }
+body[data-hero-theme="water"] { --proj-acc: #286b76; }
+body[data-hero-theme="air"] { --proj-acc: #557175; }
+body[data-hero-theme="soil"] { --proj-acc: #806448; }
+body[data-hero-theme="biodiversity"] { --proj-acc: #527a60; }
+.project-reference { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 1.4rem 2rem; align-items: start; margin: 3.2rem 0; padding: 1.5rem 1.7rem !important; border: 1px solid var(--line) !important; border-radius: 18px; background: var(--pale); }
+.project-reference h2 { margin: 0 0 .35rem; color: var(--ink); font-family: Georgia, serif; font-size: 1.55rem; }
+.project-reference p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.55; }
+.project-reference .project-reference-head { grid-column: 2; }
+.project-reference .eyebrow { grid-column: 1; grid-row: 1; }
+.project-cards { grid-column: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.project-cards:has(> .project-card:only-child) { grid-template-columns: minmax(0, 440px); }
+.project-reference .project-card { display: flex; flex-direction: column; gap: .4rem; padding: 1.1rem 1.2rem 1rem; border: 1px solid var(--line) !important; border-radius: 14px; background: #fff; color: var(--ink) !important; text-decoration: none !important; transition: border-color .15s, box-shadow .15s; }
+.project-reference .project-card:hover, .project-reference .project-card:focus-visible { border-color: color-mix(in srgb, var(--proj-acc) 55%, #fff) !important; box-shadow: 0 6px 18px rgba(20, 52, 38, .08); }
+.project-card-tag { font-size: .68rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; color: var(--proj-acc); }
+.project-card strong { font-family: Georgia, serif; font-size: 1.2rem; font-weight: 700; line-height: 1.25; color: var(--ink); }
+.project-card-text { font-size: .86rem; line-height: 1.6; color: var(--muted); }
+.project-card-go { margin-top: auto; padding-top: .5rem; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--proj-acc); }
+.project-reference .project-card:hover .project-card-go { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .project-reference { grid-template-columns: 1fr; gap: .65rem; }
+  .project-reference .project-reference-head, .project-cards { grid-column: 1; }
+  .project-reference .eyebrow { grid-row: auto; }
+  .project-cards, .project-cards:has(> .project-card:only-child) { grid-template-columns: minmax(0, 1fr); }
+}
