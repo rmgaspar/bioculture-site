@@ -270,6 +270,86 @@
                     : (isEn() ? `Show all (${all.length})` : `Ver todos (${all.length})`);
             }
 
+            // «Perfil em prova»: forma (radar) e níveis (barras 0-10) com a média das castas da mesma cor do atlas.
+            function perfilCasta(c) {
+                const p = c.perfil || {}, en = isEn(), branco = c.cor === "Branco";
+                const tr = (pt, ing) => (en ? ing : pt);
+                const num = (v) => new Intl.NumberFormat(en ? "en-GB" : "pt-PT", { maximumFractionDigits: 1 }).format(v);
+                const grupo = castasDB.filter((x) => x.cor === c.cor);
+                const media = (k) => grupo.reduce((t, x) => t + Number(x.perfil?.[k] || 0), 0) / (grupo.length || 1);
+                // Nas brancas os taninos quase não contam: ficam na lista, mas fora do gráfico e da comparação.
+                const semTaninos = branco && Number(p.taninos) <= 1;
+                const eixos = [
+                    { k: "acidez", nome: tr("Acidez", "Acidity") },
+                    { k: "taninos", nome: tr("Taninos", "Tannins") },
+                    { k: "alcool", nome: tr("Álcool", "Alcohol") },
+                    { k: "corpo", nome: tr("Corpo", "Body") },
+                ].map((e) => ({ ...e, v: Number(p[e.k]), m: media(e.k) }));
+                const nivel = (k, v) => {
+                    if (k === "taninos" && semTaninos) return tr("Sem expressão", "Negligible");
+                    if (k === "alcool") return v <= 4 ? tr("Baixo", "Low") : v <= 7 ? tr("Médio", "Medium") : tr("Alto", "High");
+                    const passo = v <= 2 ? 0 : v <= 4 ? 1 : v <= 6 ? 2 : v <= 8 ? 3 : 4;
+                    if (k === "corpo") return [tr("Leve", "Light"), tr("Médio-leve", "Medium(-)"), tr("Médio", "Medium"), tr("Médio-encorpado", "Medium(+)"), tr("Encorpado", "Full")][passo];
+                    if (k === "taninos") return [tr("Baixos", "Low"), tr("Médios-baixos", "Medium(-)"), tr("Médios", "Medium"), tr("Médios-altos", "Medium(+)"), tr("Altos", "High")][passo];
+                    return [tr("Baixa", "Low"), tr("Média-baixa", "Medium(-)"), tr("Média", "Medium"), tr("Média-alta", "Medium(+)"), tr("Alta", "High")][passo];
+                };
+                // Radar
+                const radar = eixos.filter((e) => !(semTaninos && e.k === "taninos"));
+                const ang = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / radar.length;
+                const ponto = (i, v, r = 82) => [120 + Math.cos(ang(i)) * r * (v / 10), 120 + Math.sin(ang(i)) * r * (v / 10)];
+                const forma = (valor) => radar.map((e, i) => ponto(i, valor(e)).map((n) => n.toFixed(1)).join(",")).join(" ");
+                const rotulos = radar.map((e, i) => {
+                    const [x, y] = ponto(i, 10, 98), cos = Math.cos(ang(i));
+                    return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${cos > 0.3 ? "start" : cos < -0.3 ? "end" : "middle"}">${e.nome}</text>`;
+                }).join("");
+                const grafico = `<svg class="perfil-radar" viewBox="-42 6 324 ${radar.length === 3 ? 200 : 232}" role="img" aria-label="${tr("Forma do perfil da casta face à média", "Shape of the grape profile against the average")}">
+                    ${[2.5, 5, 7.5, 10].map((n) => `<polygon class="pr-anel" points="${forma(() => n)}"/>`).join("")}
+                    ${radar.map((e, i) => `<line class="pr-eixo" x1="120" y1="120" x2="${ponto(i, 10)[0].toFixed(1)}" y2="${ponto(i, 10)[1].toFixed(1)}"/>`).join("")}
+                    <polygon class="pr-media" points="${forma((e) => e.m)}"/>
+                    <polygon class="pr-casta" points="${forma((e) => e.v)}"/>
+                    ${radar.map((e, i) => `<circle class="pr-ponto" cx="${ponto(i, e.v)[0].toFixed(1)}" cy="${ponto(i, e.v)[1].toFixed(1)}" r="4"><title>${e.nome}: ${num(e.v)}/10</title></circle>`).join("")}
+                    ${rotulos}
+                </svg>`;
+                const grupoNome = branco ? tr("brancas", "white") : tr("tintas", "red");
+                const linhas = eixos.map((e) => {
+                    const fora = semTaninos && e.k === "taninos";
+                    const titulo = fora ? "" : tr(`${e.nome}: ${num(e.v)} em 10. Média das castas ${grupoNome}: ${num(e.m)}.`, `${e.nome}: ${num(e.v)} out of 10. Average of ${grupoNome} grapes: ${num(e.m)}.`);
+                    return `<div class="pe-linha" title="${titulo}">
+                        <span class="pe-nome">${e.nome}</span><span class="pe-nivel">${nivel(e.k, e.v)}</span><strong class="pe-valor">${num(e.v)}</strong>
+                        <span class="pe-barra" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < e.v ? ' class="on"' : ""}></i>`).join("")}${fora ? "" : `<b style="left:${(e.m * 10).toFixed(1)}%"></b>`}</span>
+                    </div>`;
+                }).join("");
+                const comparar = eixos.filter((e) => !(semTaninos && e.k === "taninos"));
+                const lista = (itens) => new Intl.ListFormat(en ? "en-GB" : "pt-PT", { type: "conjunction" }).format(itens.map((e) => e.nome.toLowerCase()));
+                const acima = comparar.filter((e) => e.v - e.m >= 1), abaixo = comparar.filter((e) => e.m - e.v >= 1), perto = comparar.filter((e) => Math.abs(e.v - e.m) < 1);
+                const leitura = [
+                    acima.length ? `<strong>${tr("acima", "above")}</strong> ${tr("em", "for")} ${lista(acima)}` : "",
+                    abaixo.length ? `<strong>${tr("abaixo", "below")}</strong> ${tr("em", "for")} ${lista(abaixo)}` : "",
+                    perto.length ? `<strong>${tr("na média", "close to average")}</strong> ${tr("em", "for")} ${lista(perto)}` : "",
+                ].filter(Boolean).join("; ");
+                // Balança: leitura simplificada das duas forças que se compensam na boca (brancas: só a acidez conta do lado da frescura).
+                const frescura = semTaninos ? Number(p.acidez) : (Number(p.acidez) + Number(p.taninos)) / 2;
+                const volume = (Number(p.alcool) + Number(p.corpo)) / 2;
+                const pende = volume - frescura, grau = Math.abs(pende);
+                const ladoFresco = semTaninos || branco ? tr("a frescura", "freshness") : tr("a frescura e a firmeza", "freshness and grip");
+                const veredicto = grau < 1 ? tr("Forças equilibradas", "Balanced forces")
+                    : `${grau < 2.5 ? tr("Pende ligeiramente para", "Leans slightly towards") : tr("Pende claramente para", "Leans clearly towards")} ${pende < 0 ? ladoFresco : tr("o volume e o calor", "weight and warmth")}`;
+                const posicao = 50 + Math.max(-5, Math.min(5, pende)) * 9;
+                const balanca = `<div class="pc-balanca">
+                    <p class="pb-titulo"><span>${tr("Equilíbrio", "Balance")}</span><strong>${veredicto}</strong></p>
+                    <div class="pb-regua" role="img" aria-label="${veredicto}" title="${tr("Frescura", "Freshness")}: ${num(frescura)} · ${tr("Volume", "Weight")}: ${num(volume)}"><i style="left:${posicao.toFixed(1)}%"></i></div>
+                    <p class="pb-polos"><span>${tr("Frescura", "Freshness")} <small>${semTaninos ? tr("acidez", "acidity") : tr("acidez e taninos", "acidity and tannins")}</small></span><span>${tr("Volume", "Weight")} <small>${tr("álcool e corpo", "alcohol and body")}</small></span></p>
+                </div>`;
+                return `<section class="perfil-casta" aria-labelledby="perfil-titulo" data-no-translate>
+                    <header><h2 id="perfil-titulo">${tr("Perfil em prova", "Tasting profile")}</h2>
+                        <p class="pc-legenda"><span class="pc-l-casta">${tr("Esta casta", "This grape")}</span><span class="pc-l-media">${tr(`Média das ${grupoNome}`, `Average of ${grupoNome} grapes`)}</span></p></header>
+                    <div class="pc-corpo">${grafico}<div class="pc-escalas">${linhas}</div></div>
+                    ${balanca}
+                    <p class="pc-leitura">${tr(`Face à média das castas ${grupoNome} do atlas: `, `Compared with the average ${grupoNome} grape in the atlas: `)}${leitura}.</p>
+                    <p class="pc-nota">${p.ph ? `${tr("pH típico", "Typical pH")} <strong>${num(p.ph)}</strong> · ${tr("quanto mais baixo, mais ácido.", "the lower, the more acidic.")} ` : ""}${tr("Valores indicativos da casta: cada vinho depende da vinha, da colheita e da vinificação. O equilíbrio é uma leitura simplificada, não uma nota de qualidade. Patamares inspirados na", "Indicative values for the grape: each wine depends on vineyard, harvest and winemaking. Balance is a simplified reading, not a quality score. Levels inspired by the")} <a href="https://www.wsetglobal.com/media/11766/wset_l3wines_sat_en_may2022_issue2.pdf" target="_blank" rel="noopener noreferrer">${tr("ficha de prova WSET", "WSET tasting card")}</a>.</p>
+                </section>`;
+            }
+
             function showDetail(id) {
                 const c = castasDB.find((item) => item.id === id);
                 if (!c) return;
@@ -285,16 +365,7 @@
                         escapeHtml(c.nome)
                     }</h1><p class="detail-intro">${
                         escapeHtml(T(c.historia) || "-")
-                    }</p><div class="profile-grid">${
-                        [["Acidez", profile.acidez], ["Corpo", profile.corpo], [
-                            "Taninos",
-                            profile.taninos,
-                        ], ["Álcool", profile.alcool]].map(([l, v]) =>
-                            `<div class="profile-cell"><span>${l}</span><strong>${
-                                v ?? "-"
-                            }/10</strong></div>`
-                        ).join("")
-                    }</div></div><aside class="detail-panel"><h3>Identidade</h3><p><strong>Origem:</strong> ${
+                    }</p>${perfilCasta(c)}</div><aside class="detail-panel"><h3>Identidade</h3><p><strong>Origem:</strong> ${
                         escapeHtml(T(c.origem) || "-")
                     }</p><p><strong>Regiões:</strong> ${
                         escapeHtml((c.regioes || []).map(T).join(", ") || "-")
