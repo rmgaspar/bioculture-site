@@ -310,7 +310,7 @@
                             : "—",
                     )
                 }</b></div><div class="fact"><small>Invasora</small><b>${
-                    esp.invasora === true ? "Sim" : "Não identificada como invasora"
+                    esp.invasora === true ? tr("Sim", "Yes") : tr("Não identificada como invasora", "Not identified as invasive")
                 }</b></div></div></div><div class="hero-figure"><div class="hero-image" data-initial="${
                     esc(String(esp.nome || "?").charAt(0))
                 }">${image}</div>${credit}</div></div><!--ficha-nav-->${

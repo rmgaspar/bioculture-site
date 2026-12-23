@@ -621,6 +621,18 @@
         "Biodiversidade": "Biodiversity",
         "Energia Ética": "Ethical Energy",
         "Pecuária Industrial": "Industrial Livestock",
+        "Agricultura": "Agriculture",
+        "Agricultura biológica": "Organic farming",
+        "Aviação": "Aviation",
+        "Clima": "Climate",
+        "Conhecimento": "Knowledge",
+        "Energia": "Energy",
+        "Enologia": "Oenology",
+        "Oceanos": "Oceans",
+        "Pecuária": "Livestock",
+        "Pressões": "Pressures",
+        "Saúde": "Health",
+        "Território": "Territory",
         "Geral": "General",
     };
 
