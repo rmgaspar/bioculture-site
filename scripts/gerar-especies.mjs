@@ -32,12 +32,18 @@ for (const record of Object.values(master)) {
   const parts = splitSentences(text).map(part => phrasesEn[part.trim()] ?? dictEn[part.trim()]);
   if (parts.every(part => typeof part === 'string' && part)) record.sintese_en = parts.join(' ');
 }
-const slimFields = ['nome', 'nome_cientifico', 'grupo', 'imagem', 'iucn_global', 'estatuto', 'invasora'];
+const slimFields = ['nome', 'nome_en', 'outros_nomes', 'nome_cientifico', 'grupo', 'imagem', 'iucn_global', 'estatuto', 'invasora'];
+// Registos juntos num só (mesma espécie): o identificador antigo continua a abrir a ficha que ficou.
+const alias = JSON.parse(readFileSync('data/especies-alias.json', 'utf8'));
 const index = {};
 const buckets = Array.from({ length: BUCKETS }, () => ({}));
 for (const [id, record] of Object.entries(master)) {
   index[id] = Object.fromEntries(slimFields.filter(key => record[key] !== undefined).map(key => [key, record[key]]));
   buckets[bucket(id)][id] = record;
+}
+for (const [old, kept] of Object.entries(alias)) {
+  if (master[old] || !master[kept]) throw new Error(`especies-alias: ${old} -> ${kept}`);
+  buckets[bucket(old)][old] = { ...master[kept], canonico: kept };
 }
 writeFileSync('data/especies-indice.json', JSON.stringify(index));
 rmSync('data/especies', { recursive: true, force: true });

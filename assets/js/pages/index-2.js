@@ -55,10 +55,11 @@
                         const id = eligible[(Math.abs(day) + attempt) % eligible.length];
                         const x = await window.BioCulturaSpecies.record(id).catch(() => null);
                         if (!x) continue;
+                        const nome = isEnglish && x.nome_en ? x.nome_en : x.nome;
                         const image = x.imagem && x.imagem !== "-"
-                            ? `<img class="species-image" src="${esc(x.imagem)}" alt="${esc(x.nome)}" loading="lazy" onerror="this.style.display='none'">`
+                            ? `<img class="species-image" src="${esc(x.imagem)}" alt="${esc(nome)}" loading="lazy" onerror="this.style.display='none'">`
                             : "";
-                        el("encounter").innerHTML = `<div><small>${isEnglish ? "Today's encounter" : "Encontro do dia"}</small><h3>${esc(x.nome)}</h3><em>${esc(x.nome_cientifico)}</em><p>${
+                        el("encounter").innerHTML = `<div><small>${isEnglish ? "Today's encounter" : "Encontro do dia"}</small><h3>${esc(nome)}</h3><em>${esc(x.nome_cientifico)}</em><p>${
                             esc((isEnglish && x.sintese_en) || x.sintese || x.origem || (isEnglish ? "A species from the bioCulture inventory." : "Uma espécie do inventário bioCulture."))
                         }</p><a href="/ecossistemas/especie-detalhe.html?id=${
                             encodeURIComponent(id)

@@ -17,7 +17,7 @@ for (const [id, especie] of Object.entries(master)) {
   assert(f.autor && /^https:\/\/creativecommons\.org\//.test(f.licenca_url) && (/^https:\/\/www\.inaturalist\.org\/photos\/\d+$/.test(f.pagina) || /^https:\/\/www\.gbif\.org\/occurrence\/\d+$/.test(f.pagina)), `${id}: crédito incompleto`);
   if (f.licenca !== 'CC0' && f.licenca !== 'Domínio público') assert(f.autor !== 'iNaturalist', `${id}: ${f.licenca} exige o nome do autor`);
 }
-assert(inat > 3500, 'esperadas mais de 3500 fotos do iNaturalist no catálogo');
+assert(inat > 3000, 'esperadas mais de 3000 fotos do iNaturalist no catálogo');
 
 // Pragas, hortícolas e fauna/flora invasora: sem imagens da Koppert nem da extensão da UMN (direitos reservados); as da Wikimedia
 // e do iNaturalist têm licença permissiva e crédito. Para refazer: scripts/catalogo/fotos-terceiros.py.

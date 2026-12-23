@@ -249,7 +249,7 @@
                 ].filter(Boolean);
                 const image = valid(esp.imagem)
                     ? `<img src="${esc((esp.foto && esp.foto.grande) || esp.imagem.replace("/medium.", "/large."))}" alt="${
-                        esc(esp.nome)
+                        esc(english() && esp.nome_en ? esp.nome_en : esp.nome)
                     }" data-fallback="${esc(esp.imagem)}" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback}else{this.style.display='none'}">`
                     : "";
                 const credit = valid(esp.imagem) && esp.foto && esp.foto.autor
@@ -261,13 +261,15 @@
                     textPanel("Função ecológica", esp.funcao_ecologica) +
                     (tax ? textPanel("Taxonomia", tax) : "");
                 const hub = isPest ? "/calendario/calendario.html#vigilancia" : "biodiversidade.html";
+                const titulo = english() && esp.nome_en ? esp.nome_en : esp.nome;
+                const outros = !english() && esp.outros_nomes?.length ? `<p class="other-names">Também conhecida como: ${esc(esp.outros_nomes.join(", "))}.</p>` : "";
                 let html = `<div class="hero"><div><span class="eyebrow">${
                     esc(esp.grupo || "Inventário biológico")
-                }</span><h1>${esc(esp.nome)}</h1>${
+                }</span><h1>${esc(titulo)}</h1>${
                     valid(esp.nome_cientifico)
                         ? `<h2 class="scientific"><i>${esc(esp.nome_cientifico)}</i></h2>`
                         : ""
-                }${
+                }${outros}${
                     valid(esp.sintese)
                         ? `<p class="summary">${esc(english() && esp.sintese_en ? esp.sintese_en : esp.sintese)}</p>`
                         : ""
@@ -321,7 +323,7 @@
                         : ""
                 }`;
                 document.getElementById("species").innerHTML = html.replace("<!--ficha-nav-->", fichaNav(html, hub));
-                document.title = `${esp.nome} — bioCulture`;
+                document.title = `${titulo} — bioCulture`;
             }
             // Barra fixa da ficha: «← Voltar» (regressa ao sítio exato, ver biocultura-voltar.js) e as secções que a ficha tem.
             function fichaNav(html, hub) {
@@ -375,9 +377,11 @@
                         fetch("/data/teia-jardim.json?v=6").then((r) => r.json()).catch(() => null),
                     ]);
                     const record = await window.BioCulturaSpecies.record(id).catch(() => undefined);
-                    const esp = resolveSpecies(id, { [id]: record }, pests, invasives, faunas);
+                    // Um identificador antigo (registos juntos) abre a ficha que ficou, com o endereço canónico dela.
+                    const atual = record?.canonico || id;
+                    const esp = resolveSpecies(atual, { [atual]: record }, pests, invasives, faunas);
                     if (!esp) throw Error("not-found");
-                    window.BioCulturaCanonica?.definir(id);
+                    window.BioCulturaCanonica?.definir(atual);
                     render(esp, master, guidance, horticolas, solucoesCatalogo, problemas, teia);
                     const stickyNav = document.createElement("script");
                     stickyNav.src = "/assets/js/biocultura-sticky-nav.js?v=25";

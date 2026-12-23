@@ -31,7 +31,7 @@
             function filtered() {
                 return all.filter((x) => {
                     const q = query.toLocaleLowerCase("pt");
-                    const text = `${x.nome} ${x.nome_cientifico}`.toLocaleLowerCase("pt");
+                    const text = `${x.nome} ${x.nome_cientifico} ${x.nome_en || ""} ${(x.outros_nomes || []).join(" ")}`.toLocaleLowerCase("pt");
                     const matchQ = !q || text.includes(q);
                     let match = true;
                     if (groupMap[mode]) match = groupMap[mode].includes(x.grupo);
@@ -63,17 +63,20 @@
                 if (x.invasora || /invasora/i.test(x.estatuto || "")) return "Invasora";
                 return valid(x.estatuto) ? x.estatuto : "";
             }
+            function nomeDe(x) {
+                return window.BioCultureI18n?.isEnglish && x.nome_en ? x.nome_en : x.nome;
+            }
             function card(x) {
                 return `<a class="species-card" href="especie-detalhe.html?id=${
                     encodeURIComponent(x.id)
-                }"><div class="species-image" data-initial="${esc(String(x.nome || "?").charAt(0))}">${
+                }"><div class="species-image" data-initial="${esc(String(nomeDe(x) || "?").charAt(0))}">${
                     valid(x.imagem)
                         ? `<img src="${esc(x.imagem)}" alt="${
-                            esc(x.nome)
+                            esc(nomeDe(x))
                         }" loading="lazy" onerror="this.remove()">`
                         : ""
                 }</div><div class="species-body"><small>${esc(x.grupo)}</small><h3>${
-                    esc(x.nome)
+                    esc(nomeDe(x))
                 }</h3><em>${esc(x.nome_cientifico)}</em>${
                     status(x) ? `<br><span class="badge">${esc(status(x))}</span>` : ""
                 }</div></a>`;
@@ -147,7 +150,7 @@
                         return `<a class="local-chip" href="especie-detalhe.html?id=${
                             encodeURIComponent(id)
                         }">${valid(x.imagem) ? `<img src="${esc(x.imagem)}" alt="" loading="lazy">` : ""}${
-                            esc(x.nome)
+                            esc(nomeDe(x))
                         }</a>`;
                     }).join("");
                     el("local-actions").hidden = ids.length <= INITIAL;
