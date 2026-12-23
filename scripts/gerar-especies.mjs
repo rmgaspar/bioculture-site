@@ -50,6 +50,29 @@ const lichenGenera = new Set(fungi.filter((record) => /l[íi]quen|liqueniz|liqu�
 for (const record of fungi) {
   if (!lichenGenera.has(genus(record)) && !microFungi.has(genus(record))) record.aviso_cogumelo = true;
 }
+// Espécies tóxicas ou suspeitas: Anexo, parte D, do Real Decreto 30/2009 de Espanha (não se podem comercializar em
+// nenhuma forma; https://www.boe.es/buscar/act.php?id=BOE-A-2009-1110), com os sinónimos atuais dos nomes.
+const toxicGenera = new Set(['Conocybe', 'Cortinarius', 'Galerina', 'Gymnopilus', 'Gyromitra', 'Inocybe', 'Inosperma',
+  'Lepiota', 'Panaeolus', 'Pholiotina', 'Psilocybe', 'Scleroderma']);
+const toxicSpecies = new Set(`Agaricus iodosmus,Agaricus pilatianus,Agaricus moelleri,Agaricus placomyces,Agaricus xanthodermus,
+Amanita gemmata,Amanita junquillea,Amanita muscaria,Amanita pantherina,Amanita phalloides,Amanita porrinensis,Amanita proxima,
+Amanita verna,Amanita virosa,Boletus lupinus,Rubroboletus lupinus,Boletus pulchrotinctus,Rubroboletus pulchrotinctus,
+Boletus rhodoxanthus,Rubroboletus rhodoxanthus,Boletus satanas,Rubroboletus satanas,Choiromyces meandriformis,Clitocybe acromelalga,
+Clitocybe alnetorum,Clitocybe amoenolens,Clitocybe candicans,Clitocybe cerussata,Clitocybe clavipes,Ampulloclitocybe clavipes,
+Clitocybe dealbata,Clitocybe diatreta,Clitocybe ericetorum,Clitocybe festiva,Clitocybe gracilipes,Clitocybe nebularis,
+Lepista nebularis,Clitocybe phyllophila,Clitocybe rivulosa,Coprinus atramentarius,Coprinopsis atramentaria,Coprinus romagnesianus,
+Coprinopsis romagnesiana,Entoloma lividum,Entoloma sinuatum,Entoloma nidorosum,Entoloma niphoides,Entoloma rhodopolium,
+Entoloma vernum,Hebeloma crustuliniforme,Hebeloma sinapizans,Hypholoma fasciculare,Hypholoma sublateritium,Hypholoma lateritium,
+Hygrocybe conica,Lactarius chrysorrheus,Lactarius helvus,Lactarius necator,Lactarius torminosus,Macrolepiota venenata,Mycena pura,
+Mycena rosea,Omphalotus illudens,Omphalotus olearius,Paxillus filamentosus,Paxillus involutus,Pholiota squarrosa,
+Pleurocybella porrigens,Pluteus nigroviridis,Pluteus salicinus,Ramaria formosa,Ramaria pallida,Russula emetica,
+Stropharia aeruginosa,Stropharia coronilla,Stropharia cyanea,Stropharia semiglobata,Stropharia stercoraria,Tricholoma auratum,
+Tricholoma equestre,Tricholoma flavovirens,Tricholoma filamentosum,Tricholoma josserandii,Tricholoma pardinum,
+Tricholoma sulfureum,Tricholoma sulphureum,Tricholoma scioides,Tricholoma sejunctum,Tricholoma virgatum`.split(/,\s*/));
+for (const record of fungi) {
+  const name = String(record.nome_cientifico || '').split(' ').slice(0, 2).join(' ');
+  if (toxicGenera.has(genus(record)) || toxicSpecies.has(name)) record.aviso_toxico = true;
+}
 const slimFields = ['nome', 'nome_en', 'outros_nomes', 'nome_cientifico', 'grupo', 'imagem', 'iucn_global', 'estatuto', 'invasora'];
 // Registos juntos num só (mesma espécie): o identificador antigo continua a abrir a ficha que ficou.
 const alias = JSON.parse(readFileSync('data/especies-alias.json', 'utf8'));

@@ -67,7 +67,11 @@
                                 : ""
                         }${
                             x.aviso_cogumelo
-                                ? `<p class="health-note">${isEnglish ? "Never eat a mushroom identified only from this site." : "Nunca comas um cogumelo identificado só por este site."}</p>`
+                                ? `<p class="health-note">${
+                                    x.aviso_toxico
+                                        ? (isEnglish ? "Toxic or suspected toxic species: do not eat." : "Espécie tóxica ou suspeita de o ser: não consumir.")
+                                        : (isEnglish ? "Never eat a mushroom identified only from this site." : "Nunca comas um cogumelo identificado só por este site.")
+                                }</p>`
                                 : ""
                         }<a href="/ecossistemas/especie-detalhe.html?id=${
                             encodeURIComponent(id)
