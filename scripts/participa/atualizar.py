@@ -283,9 +283,8 @@ def main() -> int:
         if r["url"] in known or r.get("tema"):
             continue
         where = " · ".join(r.get("municipios") or []) or r.get("ambito") or "Portugal"
-        days = (dt.date.fromisoformat(r["fim"]) - TODAY).days
         summary = (f"Está aberta até {date_pt(r['fim'])} a consulta pública «{r['titulo']}» ({where}). "
-                   f"Faltam {days} dias para participar. Qualquer pessoa pode ler os documentos e comentar no portal Participa.")
+                   f"Qualquer pessoa pode ler os documentos e comentar no portal Participa.")
         body = (f"<p>{html.escape(summary)}</p><p><strong>Tipologia:</strong> {html.escape(r.get('tipologia') or '-')}"
                 f"{' · ' + html.escape(r['subtipologia']) if r.get('subtipologia') else ''}. "
                 f"<strong>Promotor:</strong> {html.escape(r.get('promotor_projeto') or '-')}. "

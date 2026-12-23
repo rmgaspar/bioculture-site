@@ -29,14 +29,20 @@
     /* Perfil territorial da localidade escolhida: cada página carrega apenas o seu
        ficheiro (data/regioes/<id>.json) em vez do ficheiro completo com todas as localidades.
        Devolve [] sem localidade escolhida; com fallback devolve o perfil por omissão. */
+    /* Os nomes de concelho e distrito vêm em minúsculas nos dados. */
+    const properName = (value) => String(value || "").replace(/\p{L}+/gu, (word, at) =>
+        at > 0 && /^(a|o|e|de|da|do|das|dos)$/.test(word) ? word : word.charAt(0).toLocaleUpperCase("pt-PT") + word.slice(1));
+    const withProperNames = (row) => (row ? { ...row, concelho: properName(row.concelho), distrito: properName(row.distrito) } : row);
+
     window.BioCultureRegion = {
+        properName,
         load(options) {
             const useDefault = !options || options.fallback !== false;
             let saved = "";
             try { saved = window.localStorage.getItem("biocultura_region") || ""; } catch (_) {}
             const get = (name) => fetch(`/data/regioes/${encodeURIComponent(name)}.json`).then((response) => {
                 if (!response.ok) throw new Error(name);
-                return response.json();
+                return response.json().then(withProperNames);
             });
             const fallback = () => (useDefault ? get("_default").then((row) => [row]).catch(() => []) : Promise.resolve([]));
             return saved ? get(saved).then((row) => [row]).catch(fallback) : fallback();
@@ -491,7 +497,7 @@
     function bootBioCultureShell() {
         if (biocultureShellBooted) return;
         biocultureShellBooted = true;
-        import("/assets/js/biocultura-shell.js?v=21")
+        import("/assets/js/biocultura-shell.js?v=22")
             .then((module) => module.init())
             .catch((error) => {
                 biocultureShellBooted = false;

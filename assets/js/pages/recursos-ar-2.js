@@ -20,7 +20,7 @@
                     ),
                     metric(
                         "Dias Fraco ou Mau",
-                        safe(s.dias_fraco_ou_mau_percent) + "%",
+                        safe(s.dias_fraco_ou_mau_percent).replace(".", window.BioCultureI18n?.isEnglish ? "." : ",") + "%",
                         "Percentagem nacional de dias nestas classes durante 2024.",
                         sourceName(s),
                     ),

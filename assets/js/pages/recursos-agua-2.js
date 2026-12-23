@@ -33,7 +33,7 @@
                 const rainYears = Object.keys(rain?.valores || {}).sort().slice(-2);
                 const rainMetric = (year) => metric(
                     "Precipitação anual",
-                    clean(rain.valores[year]) + " mm",
+                    new Intl.NumberFormat(isEn() ? "en-GB" : "pt-PT", { maximumFractionDigits: 1 }).format(rain.valores[year]) + " mm",
                     isEn() ? `Mainland, ${year}. Isolated annual value.` : `Continente, ${year}. Valor anual isolado.`,
                     sourceName(rain),
                 );

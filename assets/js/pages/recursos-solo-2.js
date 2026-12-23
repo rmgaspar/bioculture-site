@@ -9,12 +9,12 @@
             }
             function metric(x, data) {
                 let value = x.valor !== undefined ? x.valor : x.valor_final;
-                if (typeof value === "number" && !Number.isInteger(value)) {
+                if (typeof value === "number") {
                     value = new Intl.NumberFormat(window.BioCultureI18n?.isEnglish ? "en-GB" : "pt-PT", { maximumFractionDigits: 1 }).format(value);
                 }
                 let unit = x.unidade || "";
                 return `<article class="metric"><h3>${x.titulo}</h3><strong>${safe(value)}${
-                    unit.startsWith("%") ? "%" : ""
+                    unit.startsWith("%") ? "%" : unit === "ha" ? " ha" : ""
                 }</strong><p>${
                     safe(x.leitura || `${unit} · ${x.periodo || `${x.ano_inicial}–${x.ano_final}`}`)
                 }</p><span class="source">${source(data, x.fonte_id)}</span></article>`;

@@ -209,9 +209,10 @@ function search(query) {
                 button.innerHTML = "<strong></strong><small></small>";
 
                 button.querySelector("strong").textContent = item.titulo;
+                const properName = window.BioCultureRegion?.properName || ((value) => value);
                 button.querySelector("small").textContent = [
-                    item.concelho,
-                    item.distrito,
+                    properName(item.concelho),
+                    properName(item.distrito),
                 ]
                     .filter(Boolean)
                     .join(" · ");
