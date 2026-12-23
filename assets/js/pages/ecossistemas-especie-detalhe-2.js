@@ -204,10 +204,10 @@
                         v.nome_cientifico === x.nome_cientifico || v.nome === x.nome
                     );
                     return found
-                        ? `<a href="?id=${encodeURIComponent(found[0])}">${esc(x.nome)} <i>${
+                        ? `<a href="?id=${encodeURIComponent(found[0])}">${esc((english() && x.nome_en) || x.nome)} <i>${
                             esc(x.nome_cientifico)
                         }</i></a>`
-                        : `<span>${esc(x.nome)} <i>${esc(x.nome_cientifico)}</i></span>`;
+                        : `<span>${esc((english() && x.nome_en) || x.nome)} <i>${esc(x.nome_cientifico)}</i></span>`;
                 }).join("");
                 return `<div class="section-block" id="semelhantes"><div class="section-head"><span class="eyebrow">Comparar</span><div><h2>Espécies semelhantes</h2><p>A semelhança visual não confirma uma identificação. Observa forma, habitat, época e caracteres distintivos.</p></div></div><div class="similar">${links}</div></div>`;
             }
@@ -241,6 +241,8 @@
             function render(esp, master, guidance, horticolas, solucoesCatalogo, problemas, teia) {
                 const isPest = esp.grupo === "Sanidade Vegetal";
                 const isInvasive = esp.grupo === "Flora Invasora" || esp.grupo === "Fauna Invasora";
+                // Textos cujo original era inglês: a versão inglesa mostra o original guardado em `<campo>_en`.
+                const orig = (key) => (english() && esp[key + "_en"]) || esp[key];
                 const tax = arr(esp.taxonomia_completa).join(" › ");
                 const conservation = [
                     valid(esp.iucn_global) ? `IUCN: ${esp.iucn_global}` : "",
@@ -255,9 +257,9 @@
                 const credit = valid(esp.imagem) && esp.foto && esp.foto.autor
                     ? `<p class="photo-credit">${tr("Foto", "Photo")}: ${esp.foto.autor && esp.foto.autor !== "iNaturalist" ? `${esc(esp.foto.autor)} · ` : ""}<a href="${esc(esp.foto.licenca_url)}" target="_blank" rel="noopener noreferrer">${esc(esp.foto.licenca)}</a> · <a href="${esc(esp.foto.pagina)}" target="_blank" rel="noopener noreferrer">${esc(esp.foto.origem || "iNaturalist")}</a>${esp.foto.da_especie ? ` · ${tr("imagem da espécie, não da variedade", "image of the species, not the cultivar")}` : ""}</p>`
                     : "";
-                const ecology = textPanel("Origem", esp.origem) +
+                const ecology = textPanel("Origem", orig("origem")) +
                     textPanel("Distribuição", esp.distribuicao) +
-                    listPanel("Habitats", esp.habitats) +
+                    listPanel("Habitats", orig("habitats")) +
                     textPanel("Função ecológica", esp.funcao_ecologica) +
                     (tax ? textPanel("Taxonomia", tax) : "");
                 const hub = isPest ? "/calendario/calendario.html#vigilancia" : "biodiversidade.html";
@@ -280,7 +282,7 @@
                 }</b></div><div class="fact"><small>Sazonalidade</small><b>${
                     esc(
                         valid(esp.sazonalidade)
-                            ? esp.sazonalidade
+                            ? orig("sazonalidade")
                             : valid(esp.sazonalidade_portugal)
                             ? esp.sazonalidade_portugal
                             : "—",
