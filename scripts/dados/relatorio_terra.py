@@ -18,7 +18,7 @@ INDICADORES = {
     "acesso_eletricidade": ("energy-timeseries", "key", "code", "electricity_access_pct", "%", "Banco Mundial EG.ELC.ACCS.ZS (ODS 7.1.1)"),
     "renovavel_final": ("energy-timeseries", "key", "code", "renewable_final_energy_pct", "%", "Banco Mundial EG.FEC.RNEW.ZS (ODS 7.2.1)"),
     "intensidade_energetica": ("energy-timeseries", "key", "code", "energy_intensity_mj_per_usd", "MJ/USD", "Banco Mundial EG.EGY.PRIM.PP.KD (ODS 7.3.1)"),
-    "eletricidade_renovavel": ("renewables-territory-timeseries", "key", "code", "renewable_electricity_pct", "%", "Banco Mundial EG.ELC.RNEW.ZS"),
+    "eletricidade_renovavel": ("renewables-territory-timeseries", "key", "code", "renewable_electricity_pct", "%", "Ember, via Our World in Data (CC BY 4.0)"),
     "area_protegida_terra": ("renewables-territory-timeseries", "key", "code", "terrestrial_protected_pct", "%", "Banco Mundial ER.LND.PTLD.ZS"),
     "area_protegida_mar": ("renewables-territory-timeseries", "key", "code", "marine_protected_pct", "%", "Banco Mundial ER.MRN.PTMR.ZS"),
     "pm25": ("air-timeseries", "indicator_id", "iso3", "pm25_mean_annual_exposure", "µg/m³", "Banco Mundial EN.ATM.PM25.MC.M3 (OMS/IHME)"),

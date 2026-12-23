@@ -57,7 +57,7 @@ def main(destino):
 
     m2.dados_barras(destino, "correr-bem-2.png", PIL, f"{pt(elp[ye], 0)} % da eletricidade é renovável",
                     [(f"Portugal, 1990", elp[1990], m2.SKY), (f"Portugal, {ye}", elp[ye], m2.SAND), (f"Mundo, {ye}", elw[ye], (120, 140, 156))],
-                    f"Fonte: Banco Mundial (EG.ELC.RNEW.ZS) · último ano disponível: {ye}", LINK, fmt=pct,
+                    f"Fonte: Ember, via Our World in Data · último ano disponível: {ye}", LINK, fmt=pct,
                     sub="Parte da eletricidade produzida que vem de fontes renováveis.",
                     nota=f"Quase duplicou desde 1990 e é mais do dobro da média mundial. O valor varia de ano para ano.", tam=78)
 

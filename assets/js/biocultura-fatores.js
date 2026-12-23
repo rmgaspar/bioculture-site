@@ -148,7 +148,7 @@
         titulo: tr("Sem árvores, a parcela fica sozinha", "Without trees, the plot stands alone"),
         fig: [{
           t: tr("Área ardida em Portugal continental", "Area burned in mainland Portugal"),
-          d: tr("Hectares por ano em incêndios rurais. 2025 é provisório.", "Hectares per year in rural fires. 2025 is provisional."),
+          d: tr(`Hectares por ano em incêndios rurais. ${fireYears.at(-1)} é provisório (até 15 de outubro).`, `Hectares per year in rural fires. ${fireYears.at(-1)} is provisional (up to 15 October).`),
           src: "ICNF, estatísticas de incêndios rurais",
           draw: (el) => hbars(el, fireYears.map((y) => ({ l: String(y) + (y === fireYears.at(-1) ? tr(" (provisório)", " (provisional)") : ""), v: fire[y], t: fmt(fire[y], 0) + " ha", hl: y === 2017 || y === fireYears.at(-1) })), { unit: "ha", table: [tr("Ano", "Year"), "ha"] })
         }, {
@@ -469,7 +469,7 @@
     const ghg = ST.emissoes_gases_efeito_estufa.valores, ghgY = Object.keys(ghg).map(Number).sort((a, b) => a - b);
     const REDE = {
       id: "rede", c: COR.alimento, nome: tr("Rede renovável", "Renewable grid"),
-      v: fmt(reP.v, 1) + "%", k: tr("da eletricidade em Portugal é renovável (" + reP.y + "); no mundo, " + fmt(reW.v, 1) + "%", "of electricity in Portugal is renewable (" + reP.y + "); worldwide, " + fmt(reW.v, 1) + "%"),
+      v: fmt(reP.v, 1) + "%", k: tr("da eletricidade produzida em Portugal é de fontes renováveis (" + reP.y + "); no mundo, " + fmt(reW.v, 1) + "%", "of electricity generated in Portugal is renewable (" + reP.y + "); worldwide, " + fmt(reW.v, 1) + "%"),
       titulo: tr("De onde vem a eletricidade", "Where electricity comes from"),
       fig: [{
         t: tr("Eletricidade renovável", "Renewable electricity"),

@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 """Atualiza energia, renováveis/território e ar a partir da API do Banco Mundial.
 
+A quota renovável da eletricidade vem da Ember (via Our World in Data): a série do Banco Mundial
+(EG.ELC.RNEW.ZS) parou em 2021.
+
 Ficheiros: data/{energy,renewables-territory}-{timeseries,countries,overview}.json e
 data/air-{timeseries,countries,overview}.json (+ datas em *-meta/-sources).
 
 Uso: python3 scripts/dados/banco_mundial.py [--dry-run]
 """
 import argparse
+import csv
+import io
 import sys
+import time
+import urllib.request
 from collections import OrderedDict
 
 import comum
@@ -49,10 +56,52 @@ ENERGIA = [
     ("7.3.1", "EG.EGY.PRIM.PP.KD", "energy_intensity_mj_per_usd", "MJ/USD"),
 ]
 RENOVAVEIS = [
-    ("renewable_electricity_pct", "EG.ELC.RNEW.ZS"),
     ("terrestrial_protected_pct", "ER.LND.PTLD.ZS"),
     ("marine_protected_pct", "ER.MRN.PTMR.ZS"),
 ]
+EMBER_CSV = "https://ourworldindata.org/grapher/share-electricity-renewables.csv"
+EMBER_FONTE = "Ember, via Our World in Data"
+EMBER_DESDE = 1990
+# Códigos do Our World in Data que correspondem a agregados já usados no site.
+EMBER_AGREGADOS = {
+    "OWID_WRL": ("WLD", "World"), "OWID_EU27": ("EUU", "European Union"), "OWID_KOS": ("XKX", "Kosovo"),
+    "OWID_HIC": ("", "High income"), "OWID_UMC": ("", "Upper middle income"),
+    "OWID_LMC": ("", "Lower middle income"), "OWID_LIC": ("", "Low income"),
+}
+
+
+def ler_csv(url, tentativas=4, espera=3, timeout=60):
+    ultimo = None
+    for tentativa in range(1, tentativas + 1):
+        try:
+            pedido = urllib.request.Request(url, headers={"User-Agent": comum.USER_AGENT})
+            with urllib.request.urlopen(pedido, timeout=timeout) as resposta:
+                return list(csv.DictReader(io.StringIO(resposta.read().decode("utf-8"))))
+        except OSError as erro:
+            ultimo = erro
+            time.sleep(espera * tentativa)
+    raise ErroDados(f"Não foi possível ler {url}: {ultimo}")
+
+
+def observacoes_ember(nomes):
+    """Quota renovável na eletricidade, com os nomes de país que o Banco Mundial já usa (nomes: ISO3 -> nome)."""
+    saida = []
+    for linha in ler_csv(EMBER_CSV):
+        codigo, ano = linha.get("Code") or "", int(linha["Year"])
+        if ano < EMBER_DESDE or not linha.get("Renewables"):
+            continue
+        if codigo in EMBER_AGREGADOS:
+            codigo, nome = EMBER_AGREGADOS[codigo]
+        elif codigo in nomes:
+            nome = nomes[codigo]
+        else:
+            continue
+        saida.append({"code": codigo, "name": nome, "year": ano, "value": round(float(linha["Renewables"]), 4)})
+    if not any(o["code"] == "WLD" for o in saida):
+        raise ErroDados("renováveis: o Mundo não veio no ficheiro da Ember")
+    return saida
+
+
 AR = [
     ("pm25_mean_annual_exposure", "EN.ATM.PM25.MC.M3"),
     ("air_pollution_mortality_rate", "SH.STA.AIRP.P5"),
@@ -120,17 +169,31 @@ def atualizar_renovaveis():
                 ("year", o["year"]), ("value", o["value"]), ("unit", "%"),
                 ("source", "World Bank Open Data"),
             ]))
+    # Cada fonte é comparada consigo própria: a mudança para a Ember não conta como perda de dados.
+    verificar_perda("renewables-territory-timeseries (Banco Mundial)",
+                    sum(1 for o in antigo if o["key"] != "renewable_electricity_pct"), len(obs))
+    nomes = {o["geography"]["code"]: o["geography"]["name"] for o in obs if o["geography"]["code"]}
+    ember = observacoes_ember(nomes)
+    verificar_perda("renewables-territory-timeseries (Ember)",
+                    sum(1 for o in antigo if o.get("source") == EMBER_FONTE), len(ember))
+    for o in ember:
+        obs.append(OrderedDict([
+            ("key", "renewable_electricity_pct"), ("indicator", "share-electricity-renewables"),
+            ("geography", {"code": o["code"], "name": o["name"]}),
+            ("year", o["year"]), ("value", o["value"]), ("unit", "%"),
+            ("source", EMBER_FONTE),
+        ]))
     obs.sort(key=lambda o: (o["key"], o["geography"]["code"], o["year"]))
-    verificar_perda("renewables-territory-timeseries", len(antigo), len(obs))
-    unidades = {chave: "%" for chave, _w in RENOVAVEIS}
+    chaves = ["renewable_electricity_pct"] + [chave for chave, _w in RENOVAVEIS]
+    unidades = {chave: "%" for chave in chaves}
     ents = entidades(obs, "key", unidades, "code")
     mundo = next((e for e in ents if e["geography"]["code"] == "WLD"), None)
     if mundo is None:
         raise ErroDados("renováveis: o Mundo (WLD) não veio na resposta")
     visao = {
         "geography": "World", "updated": hoje(),
-        "headline_metrics": {chave: mundo["latest"][chave] for chave, _w in RENOVAVEIS if chave in mundo["latest"]},
-        "coverage": {chave: sum(1 for o in obs if o["key"] == chave) for chave, _w in RENOVAVEIS},
+        "headline_metrics": {chave: mundo["latest"][chave] for chave in chaves if chave in mundo["latest"]},
+        "coverage": {chave: sum(1 for o in obs if o["key"] == chave) for chave in chaves},
     }
     alterados = [
         escrever_se_mudou("renewables-territory-timeseries.json", {"observations": obs}, True),
