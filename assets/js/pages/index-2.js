@@ -65,6 +65,10 @@
                             x.aviso_medicinal
                                 ? `<p class="health-note">${isEnglish ? "Medicinal or infusion uses are information, not a recommendation." : "Usos medicinais ou em infusão: informação, não recomendação."}</p>`
                                 : ""
+                        }${
+                            x.aviso_cogumelo
+                                ? `<p class="health-note">${isEnglish ? "Never eat a mushroom identified only from this site." : "Nunca comas um cogumelo identificado só por este site."}</p>`
+                                : ""
                         }<a href="/ecossistemas/especie-detalhe.html?id=${
                             encodeURIComponent(id)
                         }" style="--cap:#4a7a43">${isEnglish ? "Meet this species" : "Conhecer esta espécie"} ↗</a></div>${image}`;

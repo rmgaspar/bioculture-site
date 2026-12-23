@@ -38,6 +38,18 @@ const healthHint = /medicin|medicamento|terapêut|diurétic|laxant|anti-?inflama
 for (const record of Object.values(master)) {
   if (healthHint.test(String(record.sintese || ''))) record.aviso_medicinal = true;
 }
+// Aviso nos cogumelos: todos os fungos menos os líquenes e os microscópicos (ferrugens, oídios, bolores),
+// porque o risco de confundir espécies não depende de a ficha falar em consumo.
+const genus = (record) => String(record.nome_cientifico || record.nome || '').split(' ')[0];
+const microFungi = new Set(['Boeremia', 'Chaetosphaerella', 'Coleosporium', 'Engyodontium', 'Entomophaga', 'Entomophthora',
+  'Erysiphe', 'Golovinomyces', 'Hormiscium', 'Hydropisphaera', 'Laurobasidium', 'Leptotrochila', 'Melampsora', 'Microstroma',
+  'Neocercosporidium', 'Phragmidium', 'Podosphaera', 'Polythrincium', 'Puccinia', 'Ramularia', 'Stilbella', 'Taphrina',
+  'Trichoderma', 'Uromyces', 'Ustilago', 'Venturia']);
+const fungi = Object.values(master).filter((record) => record.grupo === 'Fungi');
+const lichenGenera = new Set(fungi.filter((record) => /l[íi]quen|liqueniz|liquénic/i.test(String(record.sintese || ''))).map(genus));
+for (const record of fungi) {
+  if (!lichenGenera.has(genus(record)) && !microFungi.has(genus(record))) record.aviso_cogumelo = true;
+}
 const slimFields = ['nome', 'nome_en', 'outros_nomes', 'nome_cientifico', 'grupo', 'imagem', 'iucn_global', 'estatuto', 'invasora'];
 // Registos juntos num só (mesma espécie): o identificador antigo continua a abrir a ficha que ficou.
 const alias = JSON.parse(readFileSync('data/especies-alias.json', 'utf8'));

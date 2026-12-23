@@ -280,6 +280,13 @@
                         ? `<p class="summary">${esc(english() && esp.sintese_en ? esp.sintese_en : esp.sintese)}</p>`
                         : ""
                 }${
+                    esp.aviso_cogumelo
+                        ? `<p class="health-note fungi-note">${tr(
+                            '<strong>Nunca comas um cogumelo identificado só com base nesta ficha.</strong> Há espécies mortais muito parecidas com comestíveis: pede a identificação a um micólogo ou a alguém com experiência comprovada. Se suspeitares de intoxicação, liga já para o Centro de Informação Antivenenos (<a href="tel:800250250">800 250 250</a>) ou para o <a href="tel:112">112</a>, mesmo sem sintomas.',
+                            '<strong>Never eat a mushroom identified only from this page.</strong> Some deadly species look very similar to edible ones: have it identified by a mycologist or someone with proven experience. If you suspect poisoning, call the Portuguese Poison Information Centre (<a href="tel:800250250">800 250 250</a>) or <a href="tel:112">112</a> straight away, even without symptoms.',
+                        )}</p>`
+                        : ""
+                }${
                     esp.aviso_medicinal
                         ? `<p class="health-note">${tr(
                             "Os usos medicinais ou em infusão referidos nesta ficha são informação sobre a tradição, não uma recomendação. Há plantas e cogumelos tóxicos ou que interferem com medicamentos: fala com um médico ou farmacêutico antes de consumir.",
