@@ -279,6 +279,13 @@
                     valid(esp.sintese)
                         ? `<p class="summary">${esc(english() && esp.sintese_en ? esp.sintese_en : esp.sintese)}</p>`
                         : ""
+                }${
+                    esp.aviso_medicinal
+                        ? `<p class="health-note">${tr(
+                            "Os usos medicinais ou em infusão referidos nesta ficha são informação sobre a tradição, não uma recomendação. Há plantas e cogumelos tóxicos ou que interferem com medicamentos: fala com um médico ou farmacêutico antes de consumir.",
+                            "Medicinal or infusion uses mentioned on this page are information about tradition, not a recommendation. Some plants and fungi are toxic or interact with medicines: talk to a doctor or pharmacist before consuming them.",
+                        )}</p>`
+                        : ""
                 }<div class="facts"><div class="fact"><small>Estatuto</small><b>${
                     esc(valid(esp.estatuto) ? esp.estatuto : "—")
                 }</b></div><div class="fact"><small>IUCN global</small><b>${

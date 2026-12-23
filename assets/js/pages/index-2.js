@@ -61,7 +61,11 @@
                             : "";
                         el("encounter").innerHTML = `<div><small>${isEnglish ? "Today's encounter" : "Encontro do dia"}</small><h3>${esc(nome)}</h3><em>${esc(x.nome_cientifico)}</em><p>${
                             esc((isEnglish && x.sintese_en) || x.sintese || x.origem || (isEnglish ? "A species from the bioCulture inventory." : "Uma espécie do inventário bioCulture."))
-                        }</p><a href="/ecossistemas/especie-detalhe.html?id=${
+                        }</p>${
+                            x.aviso_medicinal
+                                ? `<p class="health-note">${isEnglish ? "Medicinal or infusion uses are information, not a recommendation." : "Usos medicinais ou em infusão: informação, não recomendação."}</p>`
+                                : ""
+                        }<a href="/ecossistemas/especie-detalhe.html?id=${
                             encodeURIComponent(id)
                         }" style="--cap:#4a7a43">${isEnglish ? "Meet this species" : "Conhecer esta espécie"} ↗</a></div>${image}`;
                         return;

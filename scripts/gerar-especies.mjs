@@ -32,6 +32,12 @@ for (const record of Object.values(master)) {
   const parts = splitSentences(text).map(part => phrasesEn[part.trim()] ?? dictEn[part.trim()]);
   if (parts.every(part => typeof part === 'string' && part)) record.sintese_en = parts.join(' ');
 }
+// Aviso de saúde: as fichas cujo resumo fala de usos medicinais ou em infusão ganham `aviso_medicinal`,
+// e as páginas mostram um aviso junto ao texto.
+const healthHint = /medicin|medicamento|terapêut|diurétic|laxant|anti-?inflamat|antioxid|antimicrob|calmante|infus(?:ão|ões)|(?<!\p{L})chá(?!\p{L})/iu;
+for (const record of Object.values(master)) {
+  if (healthHint.test(String(record.sintese || ''))) record.aviso_medicinal = true;
+}
 const slimFields = ['nome', 'nome_en', 'outros_nomes', 'nome_cientifico', 'grupo', 'imagem', 'iucn_global', 'estatuto', 'invasora'];
 // Registos juntos num só (mesma espécie): o identificador antigo continua a abrir a ficha que ficou.
 const alias = JSON.parse(readFileSync('data/especies-alias.json', 'utf8'));
