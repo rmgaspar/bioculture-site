@@ -200,14 +200,18 @@
                 const a = arr(items).filter((x) => typeof x === "object" && valid(x.nome));
                 if (!a.length) return "";
                 const links = a.map((x) => {
-                    const found = Object.entries(master).find(([, v]) =>
-                        v.nome_cientifico === x.nome_cientifico || v.nome === x.nome
-                    );
+                    // O nome científico manda; o nome comum só serve quando nenhuma ficha tem o mesmo nome científico.
+                    const all = Object.entries(master);
+                    const found = all.find(([, v]) => v.nome_cientifico === x.nome_cientifico) ||
+                        all.find(([, v]) => v.nome === x.nome);
+                    const nome = (english() && x.nome_en) || x.nome;
+                    // Sem nome comum, o nome científico aparece uma só vez.
+                    const label = nome === x.nome_cientifico
+                        ? `<i>${esc(nome)}</i>`
+                        : `${esc(nome)} <i>${esc(x.nome_cientifico)}</i>`;
                     return found
-                        ? `<a href="?id=${encodeURIComponent(found[0])}">${esc((english() && x.nome_en) || x.nome)} <i>${
-                            esc(x.nome_cientifico)
-                        }</i></a>`
-                        : `<span>${esc((english() && x.nome_en) || x.nome)} <i>${esc(x.nome_cientifico)}</i></span>`;
+                        ? `<a href="?id=${encodeURIComponent(found[0])}">${label}</a>`
+                        : `<span>${label}</span>`;
                 }).join("");
                 return `<div class="section-block" id="semelhantes"><div class="section-head"><span class="eyebrow">Comparar</span><div><h2>Espécies semelhantes</h2><p>A semelhança visual não confirma uma identificação. Observa forma, habitat, época e caracteres distintivos.</p></div></div><div class="similar">${links}</div></div>`;
             }
