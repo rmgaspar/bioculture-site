@@ -34,6 +34,7 @@ CARDS = {
     "recursos/ar.html": ("Ar.", "O vínculo invisível."),
     "recursos/solo.html": ("Solo.", "Onde a vida recomeça."),
     "recursos/douro-apoio-vindimas.html": ("Uva por vindimar.", "O que custa ao solo."),
+    "recursos/depois-do-fogo.html": ("Depois do fogo.", "Recuperar a serra."),
     "recursos/mongolia-solo-cop17.html": ("Mongólia.", "Restaurar terra, sustentar vidas."),
     "recursos/google-finlandia-floresta.html": ("Finlândia.", "Floresta cortada antes de avaliar."),
     "recursos/bupi-registo-terrenos.html": ("BUPi.", "Registar o terreno já não é grátis."),
