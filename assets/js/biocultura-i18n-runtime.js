@@ -1006,7 +1006,7 @@
                 .then((response) => response.ok ? response.json() : {})
                 .catch(() => ({}));
             fullLoading = Promise.all([
-                read(`/assets/lang/auto/${lang}.json?v=161`),
+                read(`/assets/lang/auto/${lang}.json?v=162`),
                 read(`/assets/lang/${lang}.json?v=27`),
                 read(`/assets/lang/display/${lang}.json?v=40`),
             ]).then(([auto, structured, display]) => {
