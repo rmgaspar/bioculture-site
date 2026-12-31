@@ -160,3 +160,16 @@ html body #main .metodo-foto figure.foto img { aspect-ratio: 4 / 3; border-radiu
 html body #main .metodo-foto figure.foto figcaption { padding: 0 0.2rem; font-size: 0.78rem; }
 html body #main .method-grid b { margin: 1rem 0.4rem 0.4rem; }
 html body #main .method-grid p { margin: 0 0.4rem; }
+
+/* Práticas: título, texto e «Ver aplicação» à mesma altura em cada fila */
+@supports (grid-template-rows: subgrid) {
+  html body.tema-cor:not(#d1):not(#d2):not(#d3):not(#d4):not(#d5) #main .practice-grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 0 !important; }
+  html body.tema-cor:not(#d1):not(#d2):not(#d3):not(#d4):not(#d5) #main .practice-grid > .practice-card { display: grid !important; grid-template-rows: subgrid; grid-row: span 5; margin: 0 0 .9rem !important; }
+  html body #main .practice-grid > .practice-card > .practice-foto { grid-row: 1; align-self: start; }
+  html body #main .practice-grid > .practice-card > h3 { grid-row: 2; }
+  html body #main .practice-grid > .practice-card > .practice-meta { grid-row: 3; }
+  html body #main .practice-grid > .practice-card > p { grid-row: 4; }
+  html body #main .practice-grid > .practice-card > details { grid-row: 5; align-self: start; }
+  @media (max-width: 1100px) { html body.tema-cor:not(#d1):not(#d2):not(#d3):not(#d4):not(#d5) #main .practice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { html body.tema-cor:not(#d1):not(#d2):not(#d3):not(#d4):not(#d5) #main .practice-grid { grid-template-columns: minmax(0, 1fr); } }
+}
