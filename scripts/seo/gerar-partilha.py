@@ -22,6 +22,7 @@ CLAY = (214, 160, 128)
 # Título e subtítulo do cartão (os mesmos dos topos das páginas).
 CARDS = {
     "index.html": ("Ler o planeta.", "Cuidar do lugar."),
+    "observatorio/relatorio-2026.html": ("2026.", "O primeiro ano."),
     "observatorio/observatorio-terra.html": ("Observatório da Terra.", "Mundo, Portugal e ilhas."),
     "observatorio/producao-agricola.html": ("Produção agrícola.", "O que o mundo cultiva e troca."),
     "observatorio/bioweb.html": ("A teia.", "Clima, vida, invasoras e pesticidas."),
